@@ -1,0 +1,27 @@
+{
+  "general": {
+    "auto_backup": true,
+    "backup_interval_hours": 24,
+    "max_backups": 10,
+    "validate_on_load": true,
+    "log_level": "INFO",
+    "backup_compression": false
+  },
+  "file_paths": {
+    "config_dir": "/Users/galthran2027/.openclaw/workspace/configs",
+    "backup_dir": "/Users/galthran2027/.openclaw/workspace/skills/config-manager-skill/backups",
+    "templates_dir": "/Users/galthran2027/.openclaw/workspace/skills/config-manager-skill/templates"
+  },
+  "validation": {
+    "check_syntax": true,
+    "check_structure": true,
+    "check_required_fields": true,
+    "custom_validators": []
+  },
+  "security": {
+    "backup_encryption": false,
+    "file_permissions": "600",
+    "hash_verification": true,
+    "auto_cleanup": true
+  }
+}

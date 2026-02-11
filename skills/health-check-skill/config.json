@@ -1,0 +1,107 @@
+{
+  "general": {
+    "check_interval": 60,
+    "auto_repair": true,
+    "log_level": "INFO",
+    "retention_days": 30,
+    "enable_monitoring": true,
+    "max_history_records": 1000
+  },
+  
+  "alert_thresholds": {
+    "cpu_percent": 80,
+    "memory_percent": 85,
+    "disk_percent": 90,
+    "network_response_time": 5.0,
+    "system_load_threshold": 0.8,
+    "import_time_threshold": 2.0
+  },
+  
+  "components": {
+    "system": {
+      "enabled": true,
+      "checks": ["cpu", "memory", "disk", "network", "load"],
+      "critical_processes": ["launchd", "WindowServer"],
+      "monitor_interval": 30
+    },
+    
+    "applications": {
+      "enabled": true,
+      "checks": ["finder", "terminal", "safari", "chrome"],
+      "timeout_seconds": 10,
+      "restart_on_failure": true
+    },
+    
+    "skills": {
+      "enabled": true,
+      "checks": ["status", "dependencies", "performance", "memory_usage"],
+      "required_skills": [
+        "system_launcher_skill",
+        "asr_skill", 
+        "gmail_skill",
+        "tts_skill",
+        "health_check_skill"
+      ],
+      "performance_tracking": true
+    },
+    
+    "services": {
+      "enabled": true,
+      "checks": ["http", "https", "ssh", "database"],
+      "port_checks": [80, 443, 22, 3306],
+      "service_timeout": 5
+    }
+  },
+  
+  "notifications": {
+    "email_alerts": false,
+    "webhook_url": null,
+    "slack_webhook": null,
+    "alert_on_critical": true,
+    "alert_on_warning": false,
+    "max_alert_frequency": 300
+  },
+  
+  "auto_repair": {
+    "enabled": true,
+    "memory_cleanup": true,
+    "temp_file_cleanup": true,
+    "process_restart": true,
+    "system_commands": [
+      "killall -9 Safari",
+      "killall -9 Chrome", 
+      "purge"
+    ],
+    "max_repair_attempts": 3
+  },
+  
+  "reporting": {
+    "generate_daily_report": true,
+    "report_format": "json",
+    "include_recommendations": true,
+    "include_historical_data": true,
+    "include_performance_trends": true,
+    "report_retention_days": 90
+  },
+  
+  "security": {
+    "enable_audit_logging": true,
+    "require_admin_privileges": false,
+    "allowed_commands": [
+      "kill",
+      "purge",
+      "rm",
+      "mkdir",
+      "chmod"
+    ],
+    "command_timeout": 30
+  },
+  
+  "database": {
+    "type": "sqlite",
+    "backup_enabled": true,
+    "backup_interval": 86400,
+    "max_backups": 7,
+    "vacuum_interval": 604800
+  }
+}

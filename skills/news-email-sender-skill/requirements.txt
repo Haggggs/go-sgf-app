@@ -1,0 +1,8 @@
+requests>=2.25.0
+ssl
+email
+json
+datetime
+pathlib
+typing
+smtplib

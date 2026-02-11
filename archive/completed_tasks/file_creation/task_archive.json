@@ -1,0 +1,30 @@
+{
+  "archived_at": "2026-02-09T02:56:33.220090",
+  "task_info": {
+    "task_id": "file_creation",
+    "title": "文件创建 任务",
+    "completed_at": "2026-02-09T02:56:33.220073",
+    "results": {
+      "key_achievements": [
+        "任务已完成",
+        "相关文件已创建"
+      ],
+      "files_created": [],
+      "next_steps": []
+    },
+    "context_size": "Medium",
+    "cleanup_priority": "Medium"
+  },
+  "workspace_stats": {
+    "total_files": 75,
+    "total_size_mb": 0.4973154067993164,
+    "python_files": 26,
+    "memory_files": 2,
+    "analysis_timestamp": "2026-02-09T02:56:33.222053"
+  },
+  "context_info": {
+    "context_size": "Medium",
+    "cleanup_priority": "Medium",
+    "related_files": []
+  }
+}

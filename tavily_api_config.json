@@ -1,0 +1,61 @@
+{
+  "tavily_config": {
+    "api_key": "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",
+    "api_endpoint": "https://api.tavily.ai/v1/search",
+    "provider": "Tavily Search API",
+    "key_type": "Development Key"
+  },
+  "api_settings": {
+    "timeout": 30,
+    "max_retries": 3,
+    "max_results": 10,
+    "language": "auto",
+    "country": "auto",
+    "freshness": null,
+    "safe_search": false
+  },
+  "headers": {
+    "Content-Type": "application/json",
+    "User-Agent": "OpenClaw VoiceBot"
+  },
+  "authentication": {
+    "type": "Bearer",
+    "token": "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",
+    "auth_header": "Authorization"
+  },
+  "search_parameters": {
+    "query": "",
+    "max_results": 10,
+    "search_type": "web",
+    "domains": [],
+    "not_domains": [],
+    "time_range": null
+  },
+  "response_settings": {
+    "format": "json",
+    "include_raw_content": false,
+    "include_answer": false,
+    "include_images": false
+  },
+  "error_handling": {
+    "retry_codes": [429, 500, 502, 503, 504],
+    "max_retries": 3,
+    "retry_delay": 1,
+    "timeout_codes": [408, 504]
+  },
+  "security_settings": {
+    "api_key_storage": "file_based",
+    "file_permissions": "600",
+    "backup_count": 3,
+    "encryption_required": false
+  },
+  "metadata": {
+    "created_time": "2026-02-10 20:20",
+    "updated_time": "2026-02-10 20:20",
+    "version": "1.0",
+    "description": "Tavily API配置",
+    "status": "active",
+    "last_test": null,
+    "test_result": null
+  }
+}

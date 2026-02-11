@@ -1,0 +1,5 @@
+requests>=2.25.1
+tavily-python>=0.2.0
+# 可选依赖，用于高级功能
+beautifulsoup4>=4.9.3
+lxml>=4.6.3

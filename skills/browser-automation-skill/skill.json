@@ -1,0 +1,28 @@
+{
+  "name": "browser-automation-skill",
+  "description": "Browser automation skill for web scraping, form filling, and web testing",
+  "version": "1.0.0",
+  "author": "OpenClaw Team",
+  "main": "browser_automation.py",
+  "agents": [
+    "OpenClaw"
+  ],
+  "dependencies": {
+    "python": ">=3.8",
+    "playwright": ">=1.30.0"
+  },
+  "keywords": [
+    "browser",
+    "automation",
+    "web-scraping",
+    "testing",
+    "playwright"
+  ],
+  "files": [
+    "SKILL.md",
+    "browser_automation.py",
+    "examples/*",
+    "templates/*",
+    "config/*"
+  ]
+}

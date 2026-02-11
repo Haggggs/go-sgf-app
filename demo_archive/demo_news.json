@@ -1,0 +1,19 @@
+{
+  "date": "2026-02-09",
+  "international": [
+    {
+      "title": "国际新闻1",
+      "content": "内容1"
+    },
+    {
+      "title": "国际新闻2",
+      "content": "内容2"
+    }
+  ],
+  "domestic": [
+    {
+      "title": "国内新闻1",
+      "content": "内容1"
+    }
+  ]
+}

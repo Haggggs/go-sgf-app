@@ -1,0 +1,53 @@
+{
+  "smtp_settings": {
+    "smtp_server": "smtp.gmail.com",
+    "smtp_port": 587,
+    "sender_email": "qrqrrqqe@gmail.com",
+    "sender_password": "btyk xful jmmd olzk",
+    "use_tls": true,
+    "connection_timeout": 30,
+    "retry_count": 3
+  },
+  "news_settings": {
+    "max_news_per_category": 20,
+    "deduplication": true,
+    "language_filter": ["zh", "en"],
+    "time_filter": "24h",
+    "output_format": "html"
+  },
+  "api_settings": {
+    "newsapi": {
+      "enabled": true,
+      "api_key": "509cf83cad714347a2c319ff227b16fe",
+      "base_url": "https://newsapi.org/v2",
+      "max_results": 10,
+      "timeout": 15,
+      "languages": ["zh", "en"]
+    },
+    "tavily": {
+      "enabled": true,
+      "api_key": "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",
+      "base_url": "https://api.tavily.ai/v1/search",
+      "max_results": 10,
+      "timeout": 15,
+      "domains": ["bbc.com", "reuters.com", "ap.org", "cnn.com", "theguardian.com"]
+    }
+  },
+  "email_settings": {
+    "default_subject": "📰 实时新闻汇总",
+    "content_type": "multipart/alternative",
+    "encoding": "utf-8",
+    "auto_cleanup": true,
+    "save_reports": true
+  },
+  "categories": {
+    "international": {"name": "🌍 国际新闻", "keywords": ["国际", "world", "global", "international"]},
+    "politics": {"name": "📰 政治新闻", "keywords": ["政治", "politics", "政府", "government", "policy"]},
+    "tech": {"name": "💻 科技新闻", "keywords": ["科技", "tech", "technology", "AI", "digital", "computer"]},
+    "business": {"name": "💼 商业财经", "keywords": ["商业", "business", "finance", "经济", "market", "stock"]},
+    "sports": {"name": "⚽ 体育新闻", "keywords": ["体育", "sports", "足球", "篮球", "奥运", "game"]},
+    "entertainment": {"name": "🎬 娱乐新闻", "keywords": ["娱乐", "entertainment", "电影", "music", "celebrity"]},
+    "health": {"name": "🏥 健康医疗", "keywords": ["健康", "health", "医疗", "医学", "covid", "vaccine"]},
+    "science": {"name": "🔬 科学研究", "keywords": ["科学", "science", "研究", "research", "discovery", "太空"]}
+  }
+}

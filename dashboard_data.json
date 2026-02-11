@@ -1,0 +1,92 @@
+{
+  "overview": {
+    "total_phases": 3,
+    "completed_tasks": 0,
+    "total_tasks": 10,
+    "overall_progress": 0.0
+  },
+  "phases": {
+    "短期规划": {
+      "status": "未开始",
+      "tasks": {
+        "SMTP/IMAP基础功能": {
+          "status": "未开始",
+          "progress": 0
+        },
+        "定时任务系统": {
+          "status": "未开始",
+          "progress": 0
+        },
+        "用户界面优化": {
+          "status": "未开始",
+          "progress": 0
+        }
+      },
+      "progress": 0.0
+    },
+    "中期规划": {
+      "status": "未开始",
+      "tasks": {
+        "智能邮件处理": {
+          "status": "未开始",
+          "progress": 0
+        },
+        "高级自动化功能": {
+          "status": "未开始",
+          "progress": 0
+        },
+        "安全和性能优化": {
+          "status": "未开始",
+          "progress": 0
+        }
+      },
+      "progress": 0.0
+    },
+    "长期规划": {
+      "status": "未开始",
+      "tasks": {
+        "企业级功能": {
+          "status": "未开始",
+          "progress": 0
+        },
+        "生态系统建设": {
+          "status": "未开始",
+          "progress": 0
+        },
+        "AI智能化升级": {
+          "status": "未开始",
+          "progress": 0
+        },
+        "商业化和部署": {
+          "status": "未开始",
+          "progress": 0
+        }
+      },
+      "progress": 0.0
+    }
+  },
+  "milestones": {
+    "3个月": {
+      "目标": "基础功能完整",
+      "状态": "未完成"
+    },
+    "6个月": {
+      "目标": "高级功能实现",
+      "状态": "未完成"
+    },
+    "9个月": {
+      "目标": "AI智能化完成",
+      "状态": "未完成"
+    },
+    "12个月": {
+      "目标": "商业化运营",
+      "状态": "未完成"
+    }
+  },
+  "timeline": {
+    "start_date": "2026-02-09",
+    "current_date": "2026-02-09",
+    "total_duration": "365天",
+    "elapsed_days": 0
+  }
+}

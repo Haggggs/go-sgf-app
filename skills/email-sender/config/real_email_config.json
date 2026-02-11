@@ -1,0 +1,13 @@
+{
+  "smtp_settings": {
+    "smtp_server": "smtp.sina.com",
+    "smtp_port": 587,
+    "username": "gc666666@sina.com",
+    "password": "",
+    "use_tls": true
+  },
+  "email_settings": {
+    "from_email": "gc666666@sina.com",
+    "from_name": "Browser Relay 测试"
+  }
+}

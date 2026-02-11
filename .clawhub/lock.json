@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "skills": {
+    "find-skills": {
+      "version": "0.1.0",
+      "installedAt": 1770651371761
+    },
+    "proactive-agent": {
+      "version": "3.1.0",
+      "installedAt": 1770651744819
+    }
+  }
+}

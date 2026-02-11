@@ -1,0 +1,19 @@
+
+📊 API配置记忆 (已强制应用)
+========================
+✅ Tavily API: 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
+✅ NewsAPI: 509cf83cad714347a2c319ff227b16fe  
+✅ Exa API: 1d85c212-e535-4606-a452-1625f85820e3
+
+配置文件:
+- 主配置: .env
+- API密钥: .env_api_keys
+- 测试脚本: test_all_apis.sh
+
+使用方法:
+- 加载配置: source .env 或 source .env_api_keys
+- 验证连接: 运行测试脚本
+- 备份机制: 多重备份已建立
+
+状态: ✅ 已强制激活
+更新时间: 2026-02-11 12:56:38

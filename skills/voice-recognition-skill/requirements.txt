@@ -1,0 +1,52 @@
+# 语音识别技能依赖包
+# 基础依赖
+pathlib2>=2.3.0; python_version < "3.4"  # Python 3.4+ 已内置pathlib
+
+# 音频处理依赖
+librosa>=0.10.0          # 音频分析和处理
+soundfile>=0.12.0        # 音频文件读写
+numpy>=1.24.0           # 数值计算
+scipy>=1.10.0           # 科学计算
+
+# 语音识别依赖（可选，根据实际使用的ASR服务安装）
+# 如果使用百度语音识别
+baidu-aip>=4.16.0        # 百度AI平台SDK
+
+# 如果使用科大讯飞语音识别
+xunfei-sdk>=1.0.0       # 科大讯飞SDK
+
+# 如果使用腾讯云语音识别
+tencentcloud-sdk-python>=3.0.0  # 腾讯云SDK
+
+# 如果使用Google Speech-to-Text
+google-cloud-speech>=2.20.0      # Google Cloud Speech-to-Text
+
+# 通用AI/ML依赖（可选）
+torch>=2.0.0            # PyTorch（用于本地模型）
+torchaudio>=2.0.0       # 音频处理
+transformers>=4.30.0     # Hugging Face Transformers
+
+# 配置和数据处理
+pydantic>=2.0.0         # 数据验证
+PyYAML>=6.0.0           # YAML配置文件支持
+toml>=0.10.2           # TOML配置文件支持
+
+# 异步处理（可选）
+asyncio-mqtt>=0.13.0    # 异步MQTT（用于实时处理）
+aiohttp>=3.8.0          # 异步HTTP客户端
+
+# 工具依赖
+tqdm>=4.65.0           # 进度条显示
+click>=8.1.0           # 命令行工具
+python-dotenv>=1.0.0   # 环境变量管理
+
+# 开发依赖（可选）
+pytest>=7.4.0          # 测试框架
+pytest-asyncio>=0.21.0  # 异步测试支持
+black>=23.0.0           # 代码格式化
+flake8>=6.0.0          # 代码检查
+mypy>=1.5.0            # 类型检查
+
+# 日志和监控
+structlog>=23.0.0       # 结构化日志
+prometheus-client>=0.17.0  # Prometheus监控

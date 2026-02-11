@@ -1,0 +1,30 @@
+#!/usr/bin/env zsh
+# 简化的 exa-search 命令包装器
+# 用法: exa <command> [options]
+
+# 获取技能脚本路径
+EXA_SCRIPT="$HOME/.agents/skills/exa-search/exa-api.cjs"
+
+# 检查 Node.js
+if ! command -v node &> /dev/null; then
+    echo "❌ Error: Node.js is not installed"
+    exit 1
+fi
+
+# 检查技能脚本
+if [ ! -f "$EXA_SCRIPT" ]; then
+    echo "❌ Error: exa-search skill not installed"
+    echo "请运行: npx skills add benedictking/exa-search@exa-search -g -y"
+    exit 1
+fi
+
+# 检查 API 密钥
+if [ ! -f "$HOME/.agents/skills/exa-search/.env" ]; then
+    echo "⚠️ Warning: Exa API 密钥未设置"
+    echo "请运行: setup_exa_api_key.sh your-api-key"
+    echo ""
+    echo "获取免费 API 密钥: https://exa.ai/"
+fi
+
+# 执行命令
+node "$EXA_SCRIPT" "$@"

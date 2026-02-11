@@ -1,0 +1,15 @@
+{
+  "email_settings": {
+    "gmail_url": "https://mail.google.com",
+    "wait_timeout": 30,
+    "retry_attempts": 3,
+    "default_sender": "your-google-account@gmail.com",
+    "attachment_max_size": "25MB",
+    "enable_tracking": false
+  },
+  "templates": {
+    "greeting": "您好，\n\n",
+    "closing": "\n\n祝好，\n发件人",
+    "signature": "此致\n敬礼"
+  }
+}

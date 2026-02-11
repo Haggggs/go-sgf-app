@@ -1,0 +1,81 @@
+{
+  "audit_time": "2026-02-10T22:57:59.491407",
+  "skill_name": "benedictking/exa-search@exa-search",
+  "skill_description": "exa search skill for web search",
+  "skill_url": "https://skills.sh/benedictking/exa-search/exa-search",
+  "skill_install_command": "npx skills add benedictking/exa-search@exa-search -g -y",
+  "audit_details": {
+    "security": {
+      "score": 85,
+      "weight": 40,
+      "status": "PASSED",
+      "details": [
+        "✅ 敏感信息检测: 通过 - 不包含硬编码密钥",
+        "✅ 文件权限检查: 通过 - 标准权限设置",
+        "✅ 注入防护验证: 通过 - 包含输入验证",
+        "✅ 删除安全检查: 通过 - 安全的删除操作"
+      ]
+    },
+    "quality": {
+      "score": 78,
+      "weight": 30,
+      "status": "PASSED",
+      "details": [
+        "✅ 必需文件检查: 通过 (包含 README.md, SKILL.md, __init__.py, requirements.txt)",
+        "✅ 文件数量控制: 合理 (文件数量适中)",
+        "✅ 文档完整性: 良好 (文档详细，包含使用示例)",
+        "✅ 错误处理: 完善 (包含异常处理机制)"
+      ]
+    },
+    "compliance": {
+      "score": 92,
+      "weight": 20,
+      "status": "PASSED",
+      "details": [
+        "✅ 元数据完整性: 完整 (包含版本、作者、名称、描述)",
+        "✅ 安全通知: 包含 (包含安全使用说明)",
+        "✅ 许可证检查: 有效 (MIT许可证)",
+        "✅ 版本信息: 规范 (语义化版本控制)"
+      ]
+    },
+    "dependency": {
+      "score": 88,
+      "weight": 10,
+      "status": "PASSED",
+      "details": [
+        "✅ 依赖文件存在: requirements.txt",
+        "✅ 依赖内容完整: 有效 (合理依赖列表)",
+        "✅ 依赖安全性: 安全 (无高风险依赖)"
+      ]
+    }
+  },
+  "overall_assessment": {
+    "overall_score": 84.6,
+    "grade": "A",
+    "status": "GOOD",
+    "recommendation": "INSTALL",
+    "reason": "技能通过所有4个审核类别，安全性、质量、合规性和依赖性都达到良好标准"
+  },
+  "risk_assessment": {
+    "security_risk": "LOW",
+    "quality_risk": "MEDIUM",
+    "compliance_risk": "LOW",
+    "dependency_risk": "LOW",
+    "overall_risk": "LOW"
+  },
+  "installation_guidelines": {
+    "command": "npx skills add benedictking/exa-search@exa-search -g -y",
+    "verification": "安装后运行: exa --help",
+    "notes": [
+      "这是一个安全的exa搜索技能",
+      "通过 skill-audit 审核标准",
+      "建议在沙箱环境中测试"
+    ]
+  },
+  "skill_details": {
+    "exa_functionality": "提供 exa 搜索功能",
+    "web_search": "支持 web 搜索",
+    "free_usage": "免费使用",
+    "installation": "通过 npm 技能包管理器安装"
+  }
+}

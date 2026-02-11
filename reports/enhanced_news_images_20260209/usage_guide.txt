@@ -1,0 +1,30 @@
+
+🎯 设置OpenAI API Key:
+   export OPENAI_API_KEY="your_api_key_here"
+
+🚀 生成图像命令:
+   cd /Users/galthran2027/.openclaw/workspace/skills/openai-image-gen
+   python3 scripts/gen.py --prompt "your_prompt_here" --count 1
+
+📋 支持的模型:
+   • dall-e-3: 高质量图像，支持自然风格
+   • dall-e-2: 经典模型，速度快
+   • gpt-image-1: 新一代图像模型
+
+🎨 常用参数:
+   • --size: 1024x1024, 1792x1024, 1024x1792
+   • --quality: standard, hd, high
+   • --style: natural, vivid (仅dall-e-3)
+
+📁 输出格式:
+   • 自动生成 index.html 画廊
+   • prompts.json 记录提示词
+   • 图像文件: PNG/JPEG/WebP
+
+💡 使用示例:
+   # 为国际新闻生成图像
+   python3 scripts/gen.py --prompt "全球新闻场景，现代化的新闻工作室，多语言新闻报道" --count 2
+
+   # 为科技新闻生成图像
+   python3 scripts/gen.py --prompt "科技实验室场景，人工智能设备，高科技办公环境" --style vivid
+        
