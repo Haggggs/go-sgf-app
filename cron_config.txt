@@ -1,0 +1,7 @@
+# Devvi-阿毛小时级管理脚本配置
+
+# 每小时整点执行Devvi-阿毛协作脚本
+0 * * * * /Users/galthran2027/.openclaw/workspace/devvi_amao_hourly_script.sh >> /tmp/devvi_amao_cron.log 2>&1
+
+# 系统启动时自动执行一次（防止遗漏）
+@reboot sleep 60 && /Users/galthran2027/.openclaw/workspace/devvi_amao_hourly_script.sh >> /tmp/devvi_amao_cron.log 2>&1
