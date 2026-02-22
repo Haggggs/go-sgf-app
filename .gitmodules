@@ -1,0 +1,4 @@
+[submodule "agents/amao_workspace"]
+	path = agents/amao_workspace
+	url = https://github.com/Haggggs/openclaw-workspace-private.git
+	branch = master
