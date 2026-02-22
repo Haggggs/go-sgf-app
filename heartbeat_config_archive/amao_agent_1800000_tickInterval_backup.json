@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "profiles": {
+    "zai:default": {
+      "type": "api_key",
+      "provider": "zai",
+      "key": "b1172d8984504e19a688b6dad6c3b0b9.pJx3m4VJHeP5fsrn"
+    }
+  },
+  "lastGood": {
+    "zai": "zai:default"
+  },
+  "usageStats": {
+    "zai:default": {
+      "lastUsed": 1770889684704,
+      "errorCount": 0,
+      "lastFailureAt": 1770877799393
+    }
+  },
+  "heartbeat": {
+    "enabled": true,
+    "tickInterval": 1800000,
+    "checkInterval": 1800000,
+    "autoRecovery": true,
+    "maxRetries": 3,
+    "timeout": 30000,
+    "logging": true,
+    "timestamps": true,
+    "checkpoints": [
+      "00:00", "01:00", "02:00", "03:00", "04:00", "05:00",
+      "06:00", "07:00", "08:00", "09:00", "10:00", "11:00",
+      "12:00", "13:00", "14:00", "15:00", "16:00", "17:00",
+      "18:00", "19:00", "20:00", "21:00", "22:00", "23:00"
+    ],
+    "settings": {
+      "autoRecovery": true,
+      "maxRetries": 3,
+      "timeout": 30000,
+      "logging": true
+    }
+  },
+  "tasks": {
+    "current": "T003",
+    "project": "围棋Web App",
+    "dedicated": true,
+    "qualityStandards": {
+      "typescript": "100%",
+      "eslint": "0 errors",
+      "performance": "60fps",
+      "responseTime": "<16ms"
+    },
+    "progress": {
+      "hourlyReports": true,
+      "checkpointIntervals": "hourly",
+      "supervision": "active"
+    }
+  },
+  "identity": {
+    "name": "阿毛",
+    "role": "技术负责人",
+    "emoji": "👨‍💻",
+    "workspace": "/Users/galthran2027/.openclaw/workspace/agents/amao_workspace"
+  }
+}

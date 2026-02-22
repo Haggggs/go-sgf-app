@@ -421,3 +421,218 @@ export class ChineseRuleEngine implements RuleEngine {
     ) : 0;
   }
 }
+/**
+ * T014 - 在线抓取功能集成
+ * 集成在线抓取服务到规则引擎
+ */
+
+import { IntegratedOnlineScrapingService } from './integratedScraping';
+import { ScrapingResult, GameRecord, GameData, PlayerInfo } from '../types/game';
+
+/**
+ * 集成在线抓取到规则引擎
+ */
+export class IntegratedRuleService extends RuleEngine {
+  private scrapingService: IntegratedOnlineScrapingService;
+
+  constructor() {
+    super();
+    this.scrapingService = new IntegratedOnlineScrapingService();
+  }
+
+  /**
+   * 通过在线抓取补充规则引擎数据
+   */
+  async enhanceGameData(gameId: string, source?: string): Promise<GameData | null> {
+    try {
+      const scrapingResult = await this.scrapingService.getGame(gameId, source);
+      
+      if (scrapingResult.success && scrapingResult.data) {
+        return {
+          ...scrapingResult.data,
+          enhanced: true,
+          enhancementTime: new Date().toISOString(),
+          source: 'online-scraping'
+        };
+      }
+      
+      return null;
+    } catch (error) {
+      console.warn('Failed to enhance game data from online sources:', error);
+      return null;
+    }
+  }
+
+  /**
+   * 搜索历史对局数据
+   */
+  async searchHistoricalGames(params: {
+    player?: string;
+    dateRange?: { start: string; end: string };
+    tournament?: string;
+  }): Promise<GameRecord[]> {
+    try {
+      const query: any = {};
+      if (params.player) {
+        query.playerName = params.player;
+      }
+      if (params.dateRange) {
+        query.dateFrom = params.dateRange.start;
+        query.dateTo = params.dateRange.end;
+      }
+      if (params.tournament) {
+        query.tournament = params.tournament;
+      }
+
+      const result = await this.scrapingService.searchGames(query);
+      
+      if (result.success) {
+        return result.data;
+      }
+      
+      return [];
+    } catch (error) {
+      console.warn('Failed to search historical games:', error);
+      return [];
+    }
+  }
+
+  /**
+   * 获取玩家统计数据
+   */
+  async getPlayerStatistics(playerName: string): Promise<{
+    wins: number;
+    losses: number;
+    draws: number;
+    winRate: number;
+    recentGames: GameRecord[];
+  }> {
+    try {
+      // 搜索玩家的历史对局
+      const playerGames = await this.searchHistoricalGames({ player: playerName });
+      
+      // 统计胜负
+      let wins = 0;
+      let losses = 0;
+      let draws = 0;
+      
+      playerGames.forEach(game => {
+        if (game.result.includes('黑')) {
+          wins++;
+        } else if (game.result.includes('白')) {
+          losses++;
+        } else if (game.result.includes('和')) {
+          draws++;
+        }
+      });
+
+      const total = wins + losses + draws;
+      const winRate = total > 0 ? (wins / total) * 100 : 0;
+
+      return {
+        wins,
+        losses,
+        draws,
+        winRate,
+        recentGames: playerGames.slice(0, 10)
+      };
+    } catch (error) {
+      console.warn('Failed to get player statistics:', error);
+      return {
+        wins: 0,
+        losses: 0,
+        draws: 0,
+        winRate: 0,
+        recentGames: []
+      };
+    }
+  }
+
+  /**
+   * 验证棋谱数据的完整性
+   */
+  async validateGameIntegrity(gameData: GameData): Promise<{
+    isValid: boolean;
+    warnings: string[];
+    suggestions: string[];
+  }> {
+    const warnings: string[] = [];
+    const suggestions: string[] = [];
+
+    try {
+      // 基础验证
+      if (!gameData.sgf || gameData.sgf.length < 100) {
+        warnings.push('SGF数据可能不完整');
+        suggestions.push('尝试从其他来源获取完整的SGF数据');
+      }
+
+      // 棋谱长度验证
+      if (gameData.moves.length < 10) {
+        warnings.push('棋谱可能太短');
+        suggestions.push('验证是否包含完整的对局过程');
+      }
+
+      // 重复对局检查
+      const similarGames = await this.searchHistoricalGames({
+        player: gameData.metadata.title.split(' vs ')[0]
+      });
+
+      const isDuplicate = similarGames.some(similarGame => 
+        similarGame.title === gameData.metadata.title
+      );
+
+      if (isDuplicate) {
+        warnings.push('检测到可能的重复对局');
+        suggestions.push('使用唯一的游戏ID或日期来区分');
+      }
+
+      return {
+        isValid: warnings.length === 0,
+        warnings,
+        suggestions
+      };
+    } catch (error) {
+      return {
+        isValid: false,
+        warnings: ['验证过程中发生错误'],
+        suggestions: ['请检查网络连接后重试']
+      };
+    }
+  }
+
+  /**
+   * 从URL获取并验证棋谱
+   */
+  async getAndValidateGameFromUrl(url: string): Promise<GameData | null> {
+    try {
+      const scrapingResult = await this.scrapingService.scrapeGameFromUrl(url);
+      
+      if (scrapingResult.success && scrapingResult.data) {
+        const validation = await this.validateGameIntegrity(scrapingResult.data);
+        
+        if (validation.isValid) {
+          return {
+            ...scrapingResult.data,
+            validated: true,
+            validation: validation
+          };
+        } else {
+          console.warn('Game validation failed:', validation.warnings);
+          return {
+            ...scrapingResult.data,
+            validated: false,
+            validation: validation
+          };
+        }
+      }
+      
+      return null;
+    } catch (error) {
+      console.warn('Failed to get and validate game from URL:', error);
+      return null;
+    }
+  }
+}
+
+// 导出集成规则服务
+export const integratedRuleService = new IntegratedRuleService();
