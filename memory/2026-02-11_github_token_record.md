@@ -3,7 +3,7 @@
 ### 🎯 记录信息
 - **时间**: 2026年2月11日 18:18
 - **类型**: GitHub个人访问令牌 (Personal Access Token)
-- **Token**: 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
+- **Token**: `[已移除敏感信息]`
 - **状态**: ✅ 已安全记录到记忆系统
 
 ### 🔒 安全处理

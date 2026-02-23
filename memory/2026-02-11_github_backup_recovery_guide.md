@@ -16,7 +16,7 @@
 - **权限级别**: 完整权限Token (包括repo、workflow、codespace等)
 
 #### 认证Token
-- **Token**: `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`
+- **Token**: `[已移除敏感信息]`
 - **权限范围**: 
   - `repo`: 仓库读写
   - `workflow`: GitHub Actions
