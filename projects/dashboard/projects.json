@@ -1,0 +1,95 @@
+{
+  "projects": [
+    {
+      "name": "个人仪表盘",
+      "folder": "dashboard",
+      "port": 5190,
+      "icon": "🎯",
+      "desc": "控制台",
+      "status": "running",
+      "category": "web"
+    },
+    {
+      "name": "五子棋游戏",
+      "folder": "gomoku-game",
+      "port": 5180,
+      "icon": "♟️",
+      "desc": "动物皮肤版",
+      "status": "running",
+      "category": "web"
+    },
+    {
+      "name": "围棋名人堂",
+      "folder": "gomoku-web",
+      "port": 5173,
+      "icon": "🏛️",
+      "desc": "棋手数据展示",
+      "status": "running",
+      "category": "web"
+    },
+    {
+      "name": "战略看板",
+      "folder": "kanban-board",
+      "port": 5185,
+      "icon": "📋",
+      "desc": "待办事项管理",
+      "status": "running",
+      "category": "web"
+    },
+    {
+      "name": "Sabaki死活题",
+      "folder": "sabaki-lifedeath",
+      "port": null,
+      "icon": "🧱",
+      "desc": "围棋AI分析",
+      "status": "paused",
+      "category": "development"
+    },
+    {
+      "name": "围棋死活验证器",
+      "folder": "life-death-validator",
+      "port": null,
+      "icon": "🔬",
+      "desc": "LDV开发计划",
+      "status": "paused",
+      "category": "development"
+    }
+  ],
+  "services": [
+    {"name": "Gmail邮件系统", "icon": "📧", "status": "running"},
+    {"name": "语音交互系统", "icon": "🎤", "status": "running"},
+    {"name": "持久化记忆系统", "icon": "🧠", "status": "running"},
+    {"name": "Cron调度", "icon": "⏰", "status": "running"}
+  ],
+  "collaboration": [
+    {"role": "你", "name": "需求方", "task": "提出仪表盘整合需求", "icon": "👤"},
+    {"role": "Devi", "name": "指挥官", "task": "需求分析、配置、HTML开发", "icon": "🤖"},
+    {"role": "阿毛", "name": "主开发", "task": "待命（本次未调用）", "icon": "👨‍💻"},
+    {"role": "OpenCode", "name": "执行者", "task": "待命（本次未调用）", "icon": "⚡"}
+  ],
+  "sops": [
+    {"name": "000-SOP总纲", "file": "000-总纲.md", "icon": "⚠️", "desc": "核心三原则"},
+    {"name": "001-协作分工", "file": "001-collaboration.md", "icon": "📋", "desc": "角色定义+开发流程"},
+    {"name": "002-GitHub同步", "file": "002-github-sync.md", "icon": "🔄", "desc": "代码存档+同步"},
+    {"name": "003-进度同步", "file": "003-progress-sync.md", "icon": "📊", "desc": "项目→仪表盘"},
+    {"name": "004-公共库", "file": "004-library-manager.md", "icon": "📚", "desc": "复用管理"},
+    {"name": "005-新项目", "file": "005-new-project.md", "icon": "🚀", "desc": "启动流程"},
+    {"name": "006-项目重启", "file": "006-project-restart.md", "icon": "🔃", "desc": "暂停项目重启"},
+    {"name": "007-SOP维护", "file": "007-sop-maintenance.md", "icon": "🔧", "desc": "SOP同步与更新"}
+  ],
+  "completed": [
+    "看板系统", "Cron任务", "知识库", "Gmail邮件", 
+    "语音交互", "记忆系统", "五子棋游戏", "个人仪表盘"
+  ],
+  "cron": [
+    {"time": "05:00", "name": "每日待办"},
+    {"time": "08:00", "name": "阿狗早安"},
+    {"time": "09:30", "name": "早运动"},
+    {"time": "10:00", "name": "医学研究"},
+    {"time": "12:00", "name": "午餐建议"},
+    {"time": "16:00", "name": "下午运动"},
+    {"time": "20:00", "name": "晚间总结"},
+    {"time": "00:15", "name": "晚安建议"}
+  ],
+  "lastUpdated": "2026-02-27"
+}
