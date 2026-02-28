@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>围棋打谱 - 完整版</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{font-family:system-ui;background:#1a1a2e;color:#eee;display:flex;flex-direction:column;align-items:center;padding:20px}
+    h1{color:#00fff2;margin-bottom:20px}
+    .controls{margin-bottom:20px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+    .btn{padding:10px 16px;border:1px solid #00fff2;background:transparent;color:#00fff2;border-radius:4px;cursor:pointer;font-size:14px}
+    .btn:hover{background:#00fff2;color:#1a1a2e}
+    .btn.active{background:#00fff2;color:#1a1a2e}
+    .btn:disabled{opacity:0.5;cursor:not-allowed}
+    #board{background:#deb887;border:3px solid #8b4513;cursor:pointer}
+    .status{margin-top:15px;display:flex;gap:30px;align-items:center;flex-wrap:wrap}
+    .status span{font-size:16px}
+    .file-input{display:none}
+    .replay-controls{margin-top:15px;display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    .replay-btn{padding:8px 12px;border:1px solid #ff6b6b;background:transparent;color:#ff6b6b;border-radius:4px;cursor:pointer;font-size:13px}
+    .replay-btn:hover{background:#ff6b6b;color:#1a1a2e}
+    .replay-btn:disabled{opacity:0.4;cursor:not-allowed}
+    .progress-bar{width:300px;height:8px;background:#16213e;border-radius:4px;margin-top:10px;overflow:hidden}
+    .progress-fill{height:100%;background:#00fff2;transition:width 0.2s}
+    .capture-info{color:#ff6b6b;font-size:14px;margin-left:10px}
+  </style>
+</head>
+<body>
+  <h1>🏁 围棋打谱</h1>
+  <div class="controls">
+    <select id="rule">
+      <option value="chinese">中国规则</option>
+      <option value="japanese">日本规则</option>
+    </select>
+    <label class="btn">📥 导入SGF
+      <input type="file" id="sgfInput" class="file-input" accept=".sgf">
+    </label>
+    <button class="btn" id="exportBtn">📤 导出SGF</button>
+    <button class="btn" onclick="undoMove()">↩️ 悔棋</button>
+    <button class="btn" onclick="clearBoard()">🗑️ 清空</button>
+    <button class="btn" id="toggleNumbers">🔢 步数</button>
+  </div>
+  
+  <!-- 复盘控制 -->
+  <div class="replay-controls">
+    <button class="replay-btn" id="btnStart" title="回到开始">⏮️ 开始</button>
+    <button class="replay-btn" id="btnPrev10" title="后退10步">⏪ -10</button>
+    <button class="replay-btn" id="btnPrev" title="上一步">◀️ 退1</button>
+    <button class="replay-btn" id="btnNext" title="下一步">▶️ 进1</button>
+    <button class="replay-btn" id="btnNext10" title="前进10步">⏩ +10</button>
+    <button class="replay-btn" id="btnEnd" title="跳到结束">⏭️ 结束</button>
+  </div>
+  <div class="progress-bar">
+    <div class="progress-fill" id="progressFill" style="width:0%"></div>
+  </div>
+  
+  <canvas id="board" width="570" height="570"></canvas>
+  <div class="status">
+    <span>🔴 黑: <span id="black">0</span></span>
+    <span>⚪ 白: <span id="white">0</span></span>
+    <span>当前: <span id="turn">黑棋</span></span>
+    <span>手数: <span id="moveCount">0</span>/<span id="totalMoves">0</span></span>
+    <span class="capture-info">🐊 黑提子: <span id="blackCaptures">0</span> | 白提子: <span id="whiteCaptures">0</span></span>
+  </div>
+
+  <script>
+    // ============ GAME ENGINE ============
+    const SIZE = 19, CELL = 30, PAD = 15;
+    const canvas = document.getElementById('board');
+    const ctx = canvas.getContext('2d');
+    
+    let board = Array(SIZE).fill(0).map(() => Array(SIZE).fill(0));
+    let moves = [], color = 1;
+    let rule = 'chinese';
+    let showNumbers = false;
+    
+    // 提子计数
+    let blackCaptures = 0;
+    let whiteCaptures = 0;
+    
+    // 复盘相关
+    let currentMove = 0;
+    let allMoves = [];
+    
+    // 打劫相关
+    let koPosition = null;
+
+    // ============ 核心函数 ============
+    
+    // 获取位置的相邻位置
+    function getNeighbors(x, y) {
+      let result = [];
+      if (x > 0) result.push({x: x-1, y: y});
+      if (x < SIZE-1) result.push({x: x+1, y: y});
+      if (y > 0) result.push({x: x, y: y-1});
+      if (y < SIZE-1) result.push({x: x, y: y+1});
+      return result;
+    }
+    
+    // 获取某位置所在棋子块的所有气数
+    function countLiberties(x, y, stoneColor) {
+      if (board[x][y] !== stoneColor) return 0;
+      
+      let visited = new Set();
+      let queue = [{x, y}];
+      let liberties = new Set();
+      
+      while (queue.length > 0) {
+        let pos = queue.shift();
+        let key = pos.x + ',' + pos.y;
+        
+        if (visited.has(key)) continue;
+        visited.add(key);
+        
+        let neighbors = getNeighbors(pos.x, pos.y);
+        for (let nb of neighbors) {
+          let nbKey = nb.x + ',' + nb.y;
+          let nbColor = board[nb.x][nb.y];
+          
+          if (nbColor === 0) {
+            liberties.add(nbKey);
+          } else if (nbColor === stoneColor && !visited.has(nbKey)) {
+            queue.push(nb);
+          }
+        }
+      }
+      
+      return liberties.size;
+    }
+    
+    // 移除某位置的棋子块
+    function removeStone(x, y) {
+      let stoneColor = board[x][y];
+      if (stoneColor === 0) return 0;
+      
+      let visited = new Set();
+      let queue = [{x, y}];
+      let count = 0;
+      
+      while (queue.length > 0) {
+        let pos = queue.shift();
+        let key = pos.x + ',' + pos.y;
+        
+        if (visited.has(key)) continue;
+        visited.add(key);
+        
+        if (board[pos.x][pos.y] !== stoneColor) continue;
+        
+        board[pos.x][pos.y] = 0;
+        count++;
+        
+        let neighbors = getNeighbors(pos.x, pos.y);
+        for (let nb of neighbors) {
+          if (!visited.has(nb.x + ',' + nb.y) && board[nb.x][nb.y] === stoneColor) {
+            queue.push(nb);
+          }
+        }
+      }
+      
+      return count;
+    }
+    
+    // 执行提子
+    function captureStones(x, y, playerColor) {
+      let opponentColor = playerColor === 1 ? 2 : 1;
+      let captured = 0;
+      
+      let neighbors = getNeighbors(x, y);
+      for (let nb of neighbors) {
+        if (board[nb.x][nb.y] === opponentColor) {
+          let lib = countLiberties(nb.x, nb.y, opponentColor);
+          if (lib === 0) {
+            let removed = removeStone(nb.x, nb.y);
+            captured += removed;
+            
+            // 更新全局提子计数
+            if (playerColor === 1) blackCaptures += removed;
+            else whiteCaptures += removed;
+          }
+        }
+      }
+      
+      return captured;
+    }
+
+    // ============ 绘制棋盘 ============
+    function draw() {
+      ctx.fillStyle = '#deb887';
+      ctx.fillRect(0, 0, 570, 570);
+      
+      ctx.strokeStyle = '#000';
+      ctx.lineWidth = 1;
+      for(let i=0;i<SIZE;i++){
+        ctx.beginPath();
+        ctx.moveTo(PAD, PAD+i*CELL);
+        ctx.lineTo(PAD+(SIZE-1)*CELL, PAD+i*CELL);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(PAD+i*CELL, PAD);
+        ctx.lineTo(PAD+i*CELL, PAD+(SIZE-1)*CELL);
+        ctx.stroke();
+      }
+      
+      const stars = [3,9,15];
+      for(let i of stars)for(let j of stars){
+        ctx.beginPath();
+        ctx.arc(PAD+i*CELL, PAD+j*CELL, 4, 0, 6.28);
+        ctx.fillStyle='#000';ctx.fill();
+      }
+      
+      // 棋子
+      for(let i=0;i<SIZE;i++)for(let j=0;j<SIZE;j++){
+        if(board[i][j]){
+          drawStone(i,j,board[i][j]);
+          if(showNumbers){
+            const moveNum = getMoveNumber(i,j);
+            if(moveNum > 0){
+              drawMoveNumber(i,j,moveNum,board[i][j]);
+            }
+          }
+        }
+      }
+      
+      // 最后落子标记
+      if(currentMove > 0 && currentMove <= allMoves.length){
+        const m = allMoves[currentMove-1];
+        if(m && m.x>=0){
+          ctx.beginPath();
+          ctx.arc(PAD+m.x*CELL, PAD+m.y*CELL, 6, 0, 6.28);
+          ctx.strokeStyle=m.color===1?'#fff':'#000';
+          ctx.lineWidth=2;ctx.stroke();
+        }
+      }
+      
+      // 打劫标记
+      if(koPosition){
+        ctx.strokeStyle='red';
+        ctx.lineWidth=2;
+        ctx.strokeRect(PAD+koPosition.x*CELL-15, PAD+koPosition.y*CELL-15, 30, 30);
+      }
+    }
+    
+    function drawStone(x,y,c){
+      const cx=PAD+x*CELL,cy=PAD+y*CELL;
+      ctx.beginPath();
+      ctx.arc(cx,cy,13,0,6.28);
+      const g=ctx.createRadialGradient(cx-3,cy-3,2,cx,cy,13);
+      g.addColorStop(0,c===1?'#444':'#fff');
+      g.addColorStop(1,c===1?'#111':'#ddd');
+      ctx.fillStyle=g;ctx.fill();
+    }
+    
+    function drawMoveNumber(x,y,num,c){
+      const cx=PAD+x*CELL,cy=PAD+y*CELL;
+      ctx.fillStyle=c===1?'#fff':'#000';
+      ctx.font='10px Arial';
+      ctx.textAlign='center';
+      ctx.textBaseline='middle';
+      ctx.fillText(num,cx,cy);
+    }
+    
+    function getMoveNumber(x,y){
+      for(let i=0;i<allMoves.length;i++){
+        if(allMoves[i] && allMoves[i].x===x && allMoves[i].y===y) return i+1;
+      }
+      return 0;
+    }
+    
+    // ============ 落子 ============
+    function play(x,y){
+      if(board[x][y]){alert('已有棋子');return;}
+      if(koPosition && x===koPosition.x && y===koPosition.y){
+        alert('打劫！请先找劫材');
+        return;
+      }
+      
+      // 放置棋子
+      board[x][y]=color;
+      
+      // 执行提子（captureStones会自动更新计数）
+      let captured = captureStones(x, y, color);
+      
+      // 检查自杀
+      let myLiberties = countLiberties(x, y, color);
+      if(myLiberties === 0 && captured === 0){
+        board[x][y]=0;
+        alert('禁手！');
+        return;
+      }
+      
+      // 打劫判断
+      if(captured === 1) {
+        // 检查是否形成打劫
+        if(myLiberties === 1) {
+          // 获取提子位置
+          let neighbors = getNeighbors(x, y);
+          for(let nb of neighbors) {
+            if(board[nb.x][nb.y] === 0) {
+              koPosition = nb;
+              break;
+            }
+          }
+        }
+      } else {
+        koPosition = null;
+      }
+      
+      moves.push({x,y,color});
+      allMoves.push({x,y,color});
+      currentMove = allMoves.length;
+      color = color === 1 ? 2 : 1;
+      draw();update();
+    }
+    
+    function undoMove(){
+      if(!moves.length)return;
+      const m=moves.pop();
+      if(m.x>=0)board[m.x][m.y]=0;
+      koPosition = null;
+      if(allMoves.length>0)allMoves.pop();
+      currentMove = allMoves.length;
+      // 简化处理：重新计算提子数
+      recalculateCaptures();
+      color=m.color;
+      draw();update();
+    }
+    
+    function recalculateCaptures() {
+      // 重新开始，模拟所有步来计算提子
+      let tempBoard = Array(SIZE).fill(0).map(() => Array(SIZE).fill(0));
+      let bCap = 0, wCap = 0;
+      
+      for(let i=0; i<allMoves.length; i++) {
+        let m = allMoves[i];
+        if(m.x < 0) continue;
+        
+        tempBoard[m.x][m.y] = m.color;
+        
+        // 检查提子
+        let opp = m.color === 1 ? 2 : 1;
+        let neighbors = getNeighbors(m.x, m.y);
+        for(let nb of neighbors) {
+          if(tempBoard[nb.x][nb.y] === opp) {
+            let lib = countLiberties.call({board: tempBoard}, nb.x, nb.y, opp);
+            if(lib === 0) {
+              let removed = removeStone.call({board: tempBoard}, nb.x, nb.y);
+              if(m.color === 1) bCap += removed;
+              else wCap += removed;
+            }
+          }
+        }
+      }
+      
+      // 复制回当前棋盘
+      for(let i=0;i<SIZE;i++)for(let j=0;j<SIZE;j++){
+        board[i][j] = tempBoard[i][j];
+      }
+      blackCaptures = bCap;
+      whiteCaptures = wCap;
+    }
+    
+    function clearBoard(){
+      board=Array(SIZE).fill(0).map(()=>Array(SIZE).fill(0));
+      moves=[];allMoves=[];color=1;koPosition=null;currentMove=0;
+      blackCaptures=0;whiteCaptures=0;
+      draw();update();
+    }
+    
+    function update(){
+      let b=0,w=0;
+      for(let i=0;i<SIZE;i++)for(let j=0;j<SIZE;j++){
+        if(board[i][j]===1)b++;
+        if(board[i][j]===2)w++;
+      }
+      document.getElementById('black').textContent=b;
+      document.getElementById('white').textContent=w;
+      document.getElementById('turn').textContent=color===1?'黑棋':'白棋';
+      document.getElementById('moveCount').textContent=currentMove;
+      document.getElementById('totalMoves').textContent=allMoves.length;
+      
+      document.getElementById('blackCaptures').textContent=blackCaptures;
+      document.getElementById('whiteCaptures').textContent=whiteCaptures;
+      
+      const pct = allMoves.length > 0 ? (currentMove / allMoves.length * 100) : 0;
+      document.getElementById('progressFill').style.width = pct + '%';
+      
+      document.getElementById('btnStart').disabled = currentMove === 0;
+      document.getElementById('btnPrev').disabled = currentMove === 0;
+      document.getElementById('btnPrev10').disabled = currentMove === 0;
+      document.getElementById('btnNext').disabled = currentMove >= allMoves.length;
+      document.getElementById('btnNext10').disabled = currentMove >= allMoves.length;
+      document.getElementById('btnEnd').disabled = currentMove >= allMoves.length;
+    }
+    
+    canvas.onclick=e=>{
+      const r=canvas.getBoundingClientRect();
+      const x=Math.round((e.clientX-r.left-PAD)/CELL);
+      const y=Math.round((e.clientY-r.top-PAD)/CELL);
+      if(x>=0&&x<SIZE&&y>=0&&y<SIZE)play(x,y);
+    };
+    
+    // ============ 步数显示 ============
+    document.getElementById('toggleNumbers').onclick=function(){
+      showNumbers=!showNumbers;
+      this.classList.toggle('active',showNumbers);
+      draw();
+    };
+    
+    // ============ 复盘功能 ============
+    function goToMove(n){
+      currentMove = Math.max(0, Math.min(n, allMoves.length));
+      
+      // 重新计算棋盘状态 - 直接使用board变量
+      board = Array(SIZE).fill(0).map(() => Array(SIZE).fill(0));
+      blackCaptures = 0;
+      whiteCaptures = 0;
+      
+      for(let i=0; i<currentMove; i++) {
+        let m = allMoves[i];
+        if(m.x < 0) continue;
+        
+        // 放置棋子
+        board[m.x][m.y] = m.color;
+        
+        // 检查并执行提子
+        let opp = m.color === 1 ? 2 : 1;
+        let neighbors = getNeighbors(m.x, m.y);
+        for(let nb of neighbors) {
+          if(board[nb.x][nb.y] === opp) {
+            // 检查这口气
+            let lib = getGroupLiberties(nb.x, nb.y, opp, board);
+            if(lib === 0) {
+              // 提子
+              let removed = removeGroup(nb.x, nb.y, board);
+              if(m.color === 1) blackCaptures += removed;
+              else whiteCaptures += removed;
+            }
+          }
+        }
+      }
+      
+      if(currentMove > 0){
+        color = allMoves[currentMove-1].color === 1 ? 2 : 1;
+      }else{
+        color = 1;
+      }
+      
+      draw();update();
+    }
+    
+    // 获取某位置的棋子块的 气
+    function getGroupLiberties(x, y, stoneColor, bd) {
+      if (bd[x][y] !== stoneColor) return 0;
+      
+      let visited = new Set();
+      let queue = [{x, y}];
+      let liberties = new Set();
+      
+      while (queue.length > 0) {
+        let pos = queue.shift();
+        let key = pos.x + ',' + pos.y;
+        
+        if (visited.has(key)) continue;
+        visited.add(key);
+        
+        let neighbors = getNeighbors(pos.x, pos.y);
+        for (let nb of neighbors) {
+          let nbKey = nb.x + ',' + nb.y;
+          let nbColor = bd[nb.x][nb.y];
+          
+          if (nbColor === 0) {
+            liberties.add(nbKey);
+          } else if (nbColor === stoneColor && !visited.has(nbKey)) {
+            queue.push(nb);
+          }
+        }
+      }
+      
+      return liberties.size;
+    }
+    
+    // 移除某位置的棋子块
+    function removeGroup(x, y, bd) {
+      let stoneColor = bd[x][y];
+      if (stoneColor === 0) return 0;
+      
+      let visited = new Set();
+      let queue = [{x, y}];
+      let count = 0;
+      
+      while (queue.length > 0) {
+        let pos = queue.shift();
+        let key = pos.x + ',' + pos.y;
+        
+        if (visited.has(key)) continue;
+        visited.add(key);
+        
+        if (bd[pos.x][pos.y] !== stoneColor) continue;
+        
+        bd[pos.x][pos.y] = 0;
+        count++;
+        
+        let neighbors = getNeighbors(pos.x, pos.y);
+        for (let nb of neighbors) {
+          if (!visited.has(nb.x + ',' + nb.y) && bd[nb.x][nb.y] === stoneColor) {
+            queue.push(nb);
+          }
+        }
+      }
+      
+      return count;
+    }
+    
+    document.getElementById('btnStart').onclick = () => goToMove(0);
+    document.getElementById('btnEnd').onclick = () => goToMove(allMoves.length);
+    document.getElementById('btnPrev').onclick = () => goToMove(currentMove - 1);
+    document.getElementById('btnNext').onclick = () => goToMove(currentMove + 1);
+    document.getElementById('btnPrev10').onclick = () => goToMove(currentMove - 10);
+    document.getElementById('btnNext10').onclick = () => goToMove(currentMove + 10);
+    
+    // ============ SGF Import/Export ============
+    document.getElementById('sgfInput').addEventListener('change',function(e){
+      const file=e.target.files[0];
+      if(!file)return;
+      const reader=new FileReader();
+      reader.onload=function(event){
+        importSGF(event.target.result);
+      };
+      reader.readAsText(file);
+    });
+    
+    function importSGF(sgf){
+      clearBoard();
+      
+      // 辅助函数：计算字符串中括号数量
+      function countParens(str, char){
+        let count = 0;
+        for(let i=0; i<str.length; i++){
+          if(str[i] === char) count++;
+        }
+        return count;
+      }
+      
+      const re=/;([BW])\[([a-s]{2})\]/g;
+      let m;
+      
+      // 收集所有棋步
+      let allMovesList = [];
+      while((m=re.exec(sgf))!==null){
+        allMovesList.push({
+          color: m[1],
+          pos: m[2],
+          index: m.index
+        });
+      }
+      
+      // 按深度分组
+      let movesByDepth = {};
+      for(let move of allMovesList){
+        let segment = sgf.substring(0, move.index);
+        let depth = countParens(segment, '(') - countParens(segment, ')');
+        if(depth in movesByDepth){
+          movesByDepth[depth].push(move);
+        } else {
+          movesByDepth[depth] = [move];
+        }
+      }
+      
+      let depthCount = Object.keys(movesByDepth).length;
+      let mainLineMoves;
+      
+      if(depthCount <= 2){
+        // 标准SGF：检查是否需要过滤
+        // 如果棋步总数>500且唯一序贯<=350，可能是多游戏/变着
+        let seenPositions = new Set();
+        let uniqueSequential = 0;
+        for(let move of allMovesList){
+          if(!seenPositions.has(move.pos)){
+            seenPositions.add(move.pos);
+            uniqueSequential++;
+          }
+        }
+        
+        // 如果唯一序贯远小于总数，使用唯一序贯
+        if(allMovesList.length > 500 && uniqueSequential <= 350){
+          seenPositions = new Set();
+          mainLineMoves = [];
+          for(let move of allMovesList){
+            if(!seenPositions.has(move.pos)){
+              seenPositions.add(move.pos);
+              mainLineMoves.push(move);
+            }
+            if(mainLineMoves.length >= 350) break;
+          }
+        } else {
+          // 正常导入所有棋步
+          mainLineMoves = allMovesList;
+        }
+      } else {
+        // 非标准SGF：取每个深度的第一个棋步
+        mainLineMoves = [];
+        for(let depth in movesByDepth){
+          if(movesByDepth[depth].length > 0){
+            mainLineMoves.push(movesByDepth[depth][0]);
+          }
+        }
+        mainLineMoves.sort((a, b) => {
+          let depthA = countParens(sgf.substring(0, a.index), '(') - countParens(sgf.substring(0, a.index), ')');
+          let depthB = countParens(sgf.substring(0, b.index), '(') - countParens(sgf.substring(0, b.index), ')');
+          return depthA - depthB;
+        });
+      }
+      
+      // 构建主变着SGF
+      let mainLineSgf = '(;FF[4]GM[1]SZ[19]';
+      for(let move of mainLineMoves){
+        mainLineSgf += ';' + move.color + '[' + move.pos + ']';
+      }
+      mainLineSgf += ')';
+      
+      sgf = mainLineSgf;
+      
+      // 解析
+      const re2=/;([BW])\[([a-s]{2})\]/g;
+      m = null;
+      let tempColor = 1;
+      
+      while((m=re.exec(sgf))!==null){
+        const c=m[1]==='B'?1:2;
+        const x=m[2].charCodeAt(0)-97;
+        const y=m[2].charCodeAt(1)-97;
+        
+        if(x>=0&&x<SIZE&&y>=0&&y<SIZE){
+          // 放置棋子
+          board[x][y]=c;
+          
+          // 执行提子检查（captureStones会自动更新计数）
+          let captured = captureStones(x, y, c);
+          
+          moves.push({x,y,color:c});
+          allMoves.push({x,y,color:c});
+          tempColor = c === 1 ? 2 : 1;
+        }
+      }
+      
+      currentMove = allMoves.length;
+      color = currentMove > 0 ? (allMoves[currentMove-1].color === 1 ? 2 : 1) : 1;
+      draw();update();
+      alert('导入成功！'+allMoves.length+'手\n黑提子: '+blackCaptures+'\n白提子: '+whiteCaptures);
+    }
+    
+    document.getElementById('exportBtn').onclick=function(){
+      if(!moves.length){alert('没有棋谱');return;}
+      
+      let s='(;FF[4]GM[1]SZ[19]';
+      for(const m of moves)if(m.x>=0){
+        s+=';'+(m.color===1?'B':'W')+'['+String.fromCharCode(97+m.x)+String.fromCharCode(97+m.y)+']';
+      }
+      s+=')';
+      
+      if(window.showSaveFilePicker){
+        const opts = {
+          suggestedName: 'game.sgf',
+          types: [{description: 'SGF文件', accept: {'application/x-go-sgf': ['.sgf']}}]
+        };
+        window.showSaveFilePicker(opts).then(handle=>{
+          handle.createWritable().then(writable=>{
+            writable.write(s);
+            writable.close();
+            alert('保存成功！');
+          });
+        }).catch(e=>{
+          if(e.name!=='AbortError')alert('保存失败: '+e.message);
+        });
+      }else{
+        const filename = prompt('请输入文件名:', 'game.sgf');
+        if(filename){
+          const blob = new Blob([s],{type:'text/plain'});
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          a.click();
+          URL.revokeObjectURL(url);
+        }
+      }
+    };
+    
+    draw();
+  </script>
+</body>
+</html>
