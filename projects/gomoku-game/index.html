@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>五子棋 - 动物版</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-family: 'Microsoft YaHei', sans-serif;
+      }
+      h1 { color: #fff; margin-bottom: 15px; font-size: 2.5rem; }
+      .skin-selector {
+        margin-bottom: 15px;
+        display: flex;
+        gap: 20px;
+        align-items: center;
+      }
+      .skin-selector label { color: #fff; font-size: 1rem; }
+      .skin-selector select {
+        padding: 8px 16px;
+        font-size: 1rem;
+        border-radius: 8px;
+        border: none;
+        cursor: pointer;
+      }
+      .game-info {
+        display: flex;
+        gap: 30px;
+        margin-bottom: 15px;
+        color: #fff;
+        font-size: 1.2rem;
+      }
+      .current-player {
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .player-icon { font-size: 1.5rem; }
+      .black { background: #333; }
+      .white { background: #fff; color: #333; }
+      canvas {
+        background: #deb887;
+        border-radius: 4px;
+        box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        cursor: pointer;
+      }
+      .winner {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0,0,0,0.9);
+        color: #fff;
+        padding: 40px 60px;
+        border-radius: 16px;
+        text-align: center;
+        font-size: 1.5rem;
+        z-index: 100;
+      }
+      .winner h2 { margin-bottom: 20px; color: #ffd700; }
+      .winner button {
+        padding: 12px 30px;
+        font-size: 1rem;
+        background: #4CAF50;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        margin: 5px;
+      }
+      .winner button:hover { background: #45a049; }
+      .instructions {
+        color: #aaa;
+        margin-top: 15px;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>🎮 五子棋 - 动物版</h1>
+    
+    <div class="skin-selector">
+      <label>🐯 黑方:</label>
+      <select id="blackSkin" onchange="changeSkin()">
+        <option value="classic">⚫ 经典黑子</option>
+        <option value="tiger" selected>🐯 老虎</option>
+        <option value="lion">🦁 狮子</option>
+        <option value="wolf">🐺 狼</option>
+        <option value="bear">🐻 熊</option>
+        <option value="eagle">🦅 鹰</option>
+        <option value="dragon">🐲 龙</option>
+        <option value="turtle">🐢 乌龟</option>
+      </select>
+      
+      <label>🐰 白方:</label>
+      <select id="whiteSkin" onchange="changeSkin()">
+        <option value="rabbit" selected>🐰 兔子</option>
+        <option value="panda">🐼 熊猫</option>
+        <option value="fox">🦊 狐狸</option>
+        <option value="deer">🦌 鹿</option>
+        <option value="swan">🦢 天鹅</option>
+        <option value="owl">🦉 猫头鹰</option>
+        <option value="cat">🐱 猫</option>
+        <option value="dog">🐶 狗</option>
+        <option value="classic">⚪ 经典白子</option>
+      </select>
+      
+      <button onclick="undoMove()" style="padding: 8px 16px; font-size: 1rem; border-radius: 8px; cursor: pointer; background: #ff9800; color: #fff; border: none;">↩️ 悔棋</button>
+      <button onclick="restartGame()" style="padding: 8px 16px; font-size: 1rem; border-radius: 8px; cursor: pointer; background: #4CAF50; color: #fff; border: none;">🔄 重新开始</button>
+    </div>
+    
+    <div class="game-info">
+      <div class="current-player black" id="playerIndicator">
+        <span class="player-icon" id="playerEmoji">🐯</span>
+        <span id="playerText">黑方回合</span>
+      </div>
+    </div>
+    
+    <canvas id="board" width="600" height="600"></canvas>
+    
+    <div class="instructions">点击棋盘落子，五连同色获胜！</div>
+    
+    <div id="winnerModal" class="winner" style="display: none;">
+      <h2 id="winnerText">🎉 老虎队获胜！</h2>
+      <button onclick="restartGame()">再来一局</button>
+      <button onclick="restartGame('black')">黑方先行</button>
+      <button onclick="restartGame('white')">白方先行</button>
+    </div>
+    
+    <script>
+      const canvas = document.getElementById('board');
+      const ctx = canvas.getContext('2d');
+      const BOARD_SIZE = 15;
+      const CELL_SIZE = 40;
+      const PADDING = 20;
+      
+      const SKINS = {
+        // 黑方皮肤
+        classic: { black: '⚫', white: '⚪' },
+        tiger: { black: '🐯', white: '🐰' },
+        lion: { black: '🦁', white: '🦊' },
+        wolf: { black: '🐺', white: '🦌' },
+        bear: { black: '🐻', white: '🐼' },
+        eagle: { black: '🦅', white: '🦢' },
+        dragon: { black: '🐲', white: '🐟' },
+        turtle: { black: '🐢', white: '🐇' },
+        // 白方额外皮肤
+        rabbit: { black: '🐯', white: '🐰' },
+        panda: { black: '🐻', white: '🐼' },
+        fox: { black: '🦁', white: '🦊' },
+        deer: { black: '🐺', white: '🦌' },
+        swan: { black: '🦅', white: '🦢' },
+        owl: { black: '🦉', white: '🦉' },
+        cat: { black: '🐱', white: '🐱' },
+        dog: { black: '🐶', white: '🐶' }
+      };
+      
+      let board = Array(BOARD_SIZE).fill(null).map(() => Array(BOARD_SIZE).fill(0));
+      let history = []; // 记录每一步
+      let currentPlayer = 1;
+      let gameOver = false;
+      let blackSkin = 'tiger';
+      let whiteSkin = 'rabbit';
+      
+      function getSkin(player, isEmoji = false) {
+        if (player === 1) {
+          const skin = SKINS[blackSkin] || SKINS.classic;
+          return isEmoji ? skin.black : (blackSkin === 'classic' ? null : skin.black);
+        } else {
+          const skin = SKINS[whiteSkin] || SKINS.rabbit;
+          return isEmoji ? skin.white : (whiteSkin === 'classic' ? null : skin.white);
+        }
+      }
+      
+      function drawBoard() {
+        ctx.fillStyle = '#deb887';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        
+        ctx.strokeStyle = '#8b4513';
+        ctx.lineWidth = 1;
+        
+        for (let i = 0; i < BOARD_SIZE; i++) {
+          ctx.beginPath();
+          ctx.moveTo(PADDING, PADDING + i * CELL_SIZE);
+          ctx.lineTo(PADDING + (BOARD_SIZE - 1) * CELL_SIZE, PADDING + i * CELL_SIZE);
+          ctx.stroke();
+          
+          ctx.beginPath();
+          ctx.moveTo(PADDING + i * CELL_SIZE, PADDING);
+          ctx.lineTo(PADDING + i * CELL_SIZE, PADDING + (BOARD_SIZE - 1) * CELL_SIZE);
+          ctx.stroke();
+        }
+        
+        const stars = [[3,3], [3,11], [11,3], [11,11], [7,7]];
+        ctx.fillStyle = '#000';
+        stars.forEach(([x, y]) => {
+          ctx.beginPath();
+          ctx.arc(PADDING + x * CELL_SIZE, PADDING + y * CELL_SIZE, 4, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+      
+      function drawStone(row, col, player) {
+        const x = PADDING + col * CELL_SIZE;
+        const y = PADDING + row * CELL_SIZE;
+        const emoji = getSkin(player, true);
+        
+        // 绘制圆形背景
+        ctx.beginPath();
+        ctx.arc(x, y, 18, 0, Math.PI * 2);
+        
+        const gradient = ctx.createRadialGradient(x - 4, y - 4, 2, x, y, 18);
+        if (player === 1) {
+          gradient.addColorStop(0, '#666');
+          gradient.addColorStop(1, '#000');
+        } else {
+          gradient.addColorStop(0, '#fff');
+          gradient.addColorStop(1, '#ddd');
+        }
+        ctx.fillStyle = gradient;
+        ctx.fill();
+        
+        // 绘制emoji
+        ctx.font = '24px Arial';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(emoji, x, y + 1);
+      }
+      
+      function drawStones() {
+        for (let i = 0; i < BOARD_SIZE; i++) {
+          for (let j = 0; j < BOARD_SIZE; j++) {
+            if (board[i][j] !== 0) {
+              drawStone(i, j, board[i][j]);
+            }
+          }
+        }
+      }
+      
+      function updateIndicator() {
+        const emoji = getSkin(currentPlayer, true);
+        const indicator = document.getElementById('playerIndicator');
+        const playerEmoji = document.getElementById('playerEmoji');
+        const playerText = document.getElementById('playerText');
+        
+        playerEmoji.textContent = emoji;
+        playerText.textContent = currentPlayer === 1 ? '黑方回合' : '白方回合';
+        
+        if (currentPlayer === 1) {
+          indicator.className = 'current-player black';
+        } else {
+          indicator.className = 'current-player white';
+        }
+      }
+      
+      function changeSkin() {
+        blackSkin = document.getElementById('blackSkin').value;
+        whiteSkin = document.getElementById('whiteSkin').value;
+        drawBoard();
+        drawStones();
+        updateIndicator();
+      }
+      
+      function checkWin(row, col) {
+        const directions = [[0, 1], [1, 0], [1, 1], [1, -1]];
+        
+        for (const [dr, dc] of directions) {
+          let count = 1;
+          
+          for (let d = 1; d < 5; d++) {
+            const r = row + dr * d;
+            const c = col + dc * d;
+            if (r >= 0 && r < BOARD_SIZE && c >= 0 && c < BOARD_SIZE && board[r][c] === currentPlayer) {
+              count++;
+            } else break;
+          }
+          
+          for (let d = 1; d < 5; d++) {
+            const r = row - dr * d;
+            const c = col - dc * d;
+            if (r >= 0 && r < BOARD_SIZE && c >= 0 && c < BOARD_SIZE && board[r][c] === currentPlayer) {
+              count++;
+            } else break;
+          }
+          
+          if (count >= 5) return true;
+        }
+        return false;
+      }
+      
+      function handleClick(e) {
+        if (gameOver) return;
+        
+        const rect = canvas.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        
+        const col = Math.round((x - PADDING) / CELL_SIZE);
+        const row = Math.round((y - PADDING) / CELL_SIZE);
+        
+        if (row >= 0 && row < BOARD_SIZE && col >= 0 && col < BOARD_SIZE) {
+          if (board[row][col] === 0) {
+            // 记录这一步
+            history.push({ row, col, player: currentPlayer });
+            board[row][col] = currentPlayer;
+            
+            if (checkWin(row, col)) {
+              gameOver = true;
+              const winnerEmoji = getSkin(currentPlayer, true);
+              document.getElementById('winnerText').textContent = 
+                `🎉 ${winnerEmoji}获胜！`;
+              document.getElementById('winnerModal').style.display = 'block';
+            } else {
+              currentPlayer = currentPlayer === 1 ? 2 : 1;
+            }
+            
+            drawBoard();
+            drawStones();
+            updateIndicator();
+          }
+        }
+      }
+      
+      function restartGame(firstPlayer = null) {
+        board = Array(BOARD_SIZE).fill(null).map(() => Array(BOARD_SIZE).fill(0));
+        currentPlayer = firstPlayer === 'white' ? 2 : 1;
+        gameOver = false;
+        document.getElementById('winnerModal').style.display = 'none';
+        drawBoard();
+        updateIndicator();
+      }
+      
+      canvas.addEventListener('click', handleClick);
+      
+      function undoMove() {
+        if (history.length === 0) {
+          alert('没有可以悔的棋！');
+          return;
+        }
+        
+        const lastMove = history.pop();
+        board[lastMove.row][lastMove.col] = 0;
+        currentPlayer = lastMove.player;
+        gameOver = false;
+        
+        drawBoard();
+        drawStones();
+        updateIndicator();
+      }
+      
+      function restartGame(firstPlayer = null) {
+        board = Array(BOARD_SIZE).fill(null).map(() => Array(BOARD_SIZE).fill(0));
+        history = [];
+        currentPlayer = firstPlayer === 'white' ? 2 : 1;
+        gameOver = false;
+        document.getElementById('winnerModal').style.display = 'none';
+        drawBoard();
+        updateIndicator();
+      }
+      
+      drawBoard();
+      updateIndicator();
+    </script>
+  </body>
+</html>

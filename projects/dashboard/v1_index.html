@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>个人仪表盘 - Devi's Dashboard</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { min-height: 100vh; background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); font-family: 'Microsoft YaHei', sans-serif; color: #fff; padding: 20px; }
+    .header { text-align: center; padding: 20px 0; }
+    .header h1 { font-size: 2rem; background: linear-gradient(90deg, #00d9ff, #00ff88); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .header p { color: #888; font-size: 0.9rem; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px; margin-bottom: 20px; }
+    .stat-card { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 12px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
+    .stat-card .number { font-size: 1.5rem; font-weight: bold; color: #00d9ff; }
+    .stat-card .label { color: #888; font-size: 0.75rem; margin-top: 5px; }
+    .section { margin-bottom: 20px; }
+    .section h2 { font-size: 1.1rem; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid rgba(0,217,255,0.3); }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+    .card { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 12px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: all 0.2s; }
+    .card:hover { background: rgba(0,217,255,0.1); border-color: #00d9ff; }
+    .card .icon { font-size: 1.5rem; margin-bottom: 8px; }
+    .card .name { font-size: 0.9rem; font-weight: bold; margin-bottom: 4px; }
+    .card .desc { color: #888; font-size: 0.75rem; }
+    .card .status { display: inline-block; margin-top: 8px; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; }
+    .status.running { background: #00ff88; color: #000; }
+    .status.paused { background: #ffa500; color: #000; }
+    .status.stopped { background: #ff4444; color: #fff; }
+    .task-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+    .task-item { background: rgba(255,255,255,0.05); border-radius: 8px; padding: 10px; display: flex; align-items: center; gap: 8px; }
+    .task-item.done { opacity: 0.6; }
+    .task-item .check { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #00d9ff; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; }
+    .task-item.done .check { background: #00ff88; border-color: #00ff88; }
+    .cron-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; }
+    .cron-item { background: rgba(255,255,255,0.05); border-radius: 8px; padding: 10px; text-align: center; }
+    .cron-item .time { font-size: 1rem; font-weight: bold; color: #00d9ff; }
+    .cron-item .name { color: #888; font-size: 0.7rem; margin-top: 5px; }
+    .footer { text-align: center; padding: 20px 0; color: #666; font-size: 0.8rem; }
+    .refresh-btn { background: rgba(0,217,255,0.2); border: 1px solid #00d9ff; color: #00d9ff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
+    .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 1000; padding: 30px; overflow: auto; }
+    .modal.show { display: block; }
+    .modal-content { max-width: 700px; margin: 0 auto; background: #1a1a2e; border-radius: 16px; padding: 20px; border: 1px solid rgba(255,255,255,0.1); }
+    .modal h3 { color: #00d9ff; margin-bottom: 15px; }
+    .detail-item { background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; margin-bottom: 8px; }
+    .detail-label { color: #00d9ff; font-size: 0.8rem; }
+    .detail-value { font-size: 0.85rem; margin-top: 4px; }
+    .detail-actions { display: flex; gap: 10px; margin-top: 15px; }
+    .detail-btn { flex: 1; padding: 10px; border-radius: 8px; border: none; cursor: pointer; font-size: 0.85rem; }
+    .detail-btn.open { background: linear-gradient(135deg, #00d9ff, #00ff88); color: #000; }
+    .detail-btn.close { background: #ff4444; color: #fff; }
+    .preview-frame { width: 100%; height: 450px; border: none; border-radius: 8px; margin-top: 15px; background: #fff; display: none; }
+    .preview-frame.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>🎯 个人仪表盘</h1>
+    <p>Devi's Command Center | <button class="refresh-btn" onclick="loadData()">🔄 刷新</button></p>
+  </div>
+  
+  <div class="stats" id="stats"></div>
+  
+  <div class="section">
+    <h2>🌐 项目</h2>
+    <div class="card-grid" id="projects"></div>
+  </div>
+  
+  <div class="section">
+    <h2>🔌 系统服务</h2>
+    <div class="card-grid" id="services"></div>
+  </div>
+  
+  <div class="section">
+    <h2>👥 协作框架</h2>
+    <div class="card-grid" id="collaboration"></div>
+  </div>
+  
+  <div class="section">
+    <h2>📋 SOP规范</h2>
+    <div class="card-grid" id="sops"></div>
+  </div>
+  
+  <div class="section">
+    <h2>✅ 已完成任务</h2>
+    <div class="task-list" id="completed"></div>
+  </div>
+  
+  <div class="section">
+    <h2>⏰ Cron任务</h2>
+    <div class="cron-grid" id="cron"></div>
+  </div>
+  
+  <div class="footer">
+    <p>🤖 Powered by Devi</p>
+  </div>
+  
+  <div class="modal" id="modal">
+    <div class="modal-content" id="modalContent"></div>
+  </div>
+  
+  <script>
+    let data = null;
+    
+    const projectDetails = {
+      "五子棋游戏": {"端口": "5180", "技术": "HTML/CSS/JS", "功能": "双人对战、动物皮肤、悔棋功能", "状态": "运行中"},
+      "围棋名人堂": {"端口": "5173", "技术": "React+TypeScript", "功能": "棋手数据展示", "状态": "运行中"},
+      "战略看板": {"端口": "5185", "技术": "Next.js", "功能": "待办事项管理", "状态": "运行中"},
+      "个人仪表盘": {"端口": "5190", "技术": "HTML/CSS/JS", "功能": "项目总览", "状态": "运行中"},
+      "Sabaki死活题": {"技术": "Electron+React", "功能": "围棋AI分析", "状态": "Phase 1"},
+      "围棋死活验证器": {"技术": "Python+KataGo", "功能": "死活题验证", "状态": "暂停"}
+    };
+    
+    const sopDetails = {
+      "000-SOP总纲": {"编号": "SOP-000", "内容": "核心三原则：执行>一切、职责>分工、流程>形式", "位置": "amao/knowledge/devi/notes/SOPs/"},
+      "001-协作分工": {"编号": "SOP-001", "内容": "角色定义：需求方、Devi，阿毛、OpenCode", "位置": "amao/knowledge/devi/notes/SOPs/"},
+      "002-GitHub同步": {"编号": "SOP-002", "内容": "开发前pull→开发中commit→开发后push", "位置": "amao/knowledge/devi/notes/SOPs/"},
+      "003-进度同步": {"编号": "SOP-003", "内容": "更新projects.json→刷新仪表盘", "位置": "amao/knowledge/devi/notes/SOPs/"},
+      "004-公共库": {"编号": "SOP-004", "内容": "先搜后做、存到本地库", "位置": "amao/knowledge/devi/notes/SOPs/"},
+      "005-新项目": {"编号": "SOP-005", "内容": "需求→搜库→计划→创建→开发", "位置": "amao/knowledge/devi/notes/SOPs/"},
+      "006-项目重启": {"编号": "SOP-006", "内容": "回顾→搜库→评估架构→继续开发", "位置": "amao/knowledge/devi/notes/SOPs/"},
+      "007-SOP维护": {"编号": "SOP-007", "内容": "Review时机：项目结束/进行中/定期", "位置": "amao/knowledge/devi/notes/SOPs/"}
+    };
+    
+    async function loadData() {
+      try {
+        const resp = await fetch('projects.json');
+        data = await resp.json();
+        render();
+      } catch(e) { console.error('加载失败:', e); }
+    }
+    
+    function render() {
+      if (!data) return;
+      
+      document.getElementById('stats').innerHTML = 
+        '<div class="stat-card"><div class="number">' + data.projects.filter(function(p){return p.category==='web'}).length + '</div><div class="label">Web</div></div>' +
+        '<div class="stat-card"><div class="number">' + data.projects.filter(function(p){return p.category==='development'}).length + '</div><div class="label">开发</div></div>' +
+        '<div class="stat-card"><div class="number">' + data.completed.length + '</div><div class="label">完成</div></div>' +
+        '<div class="stat-card"><div class="number">' + data.cron.length + '</div><div class="label">Cron</div></div>' +
+        '<div class="stat-card"><div class="number">' + data.sops.length + '</div><div class="label">SOP</div></div>';
+      
+      document.getElementById('projects').innerHTML = data.projects.map(function(p) {
+        return '<div class="card" onclick="showProject(\''+p.name+'\')">' +
+        '<div class="icon">'+p.icon+'</div><div class="name">'+p.name+'</div>' +
+        '<div class="desc">'+p.desc+'</div>' +
+        '<span class="status '+p.status+'">'+(p.status==='running'?'运行中':p.status==='paused'?'暂停':'停止')+'</span></div>';
+      }).join('');
+      
+      document.getElementById('services').innerHTML = data.services.map(function(s) {
+        return '<div class="card"><div class="icon">'+s.icon+'</div><div class="name">'+s.name+'</div>' +
+        '<span class="status '+s.status+'">'+(s.status==='running'?'运行中':'停止')+'</span></div>';
+      }).join('');
+      
+      document.getElementById('collaboration').innerHTML = data.collaboration.map(function(c) {
+        return '<div class="card"><div class="icon">'+c.icon+'</div><div class="name">'+c.role+' '+c.name+'</div>' +
+        '<div class="desc">'+c.task+'</div></div>';
+      }).join('');
+      
+      document.getElementById('sops').innerHTML = data.sops.map(function(s) {
+        return '<div class="card" onclick="showSOP(\''+s.name+'\')">' +
+        '<div class="icon">'+s.icon+'</div><div class="name">'+s.name+'</div>' +
+        '<div class="desc">'+s.desc+'</div></div>';
+      }).join('');
+      
+      document.getElementById('completed').innerHTML = data.completed.map(function(t) {
+        return '<div class="task-item done"><div class="check">✓</div>'+t+'</div>';
+      }).join('');
+      
+      document.getElementById('cron').innerHTML = data.cron.map(function(c) {
+        return '<div class="cron-item"><div class="time">'+c.time+'</div><div class="name">'+c.name+'</div></div>';
+      }).join('');
+    }
+    
+    function showProject(name) {
+      var details = projectDetails[name] || {};
+      var html = '<h3>'+name+'</h3>';
+      for (var k in details) {
+        html += '<div class="detail-item"><div class="detail-label">'+k+'</div><div class="detail-value">'+details[k]+'</div></div>';
+      }
+      
+      var port = details["端口"];
+      if (port) {
+        html += '<div class="detail-actions">' +
+          '<button class="detail-btn open" onclick="togglePreview('+port+')">🚀 在仪表盘打开</button>' +
+          '<button class="detail-btn close" onclick="window.open(\'http://localhost:'+port+'/\');return false;">🌐 新窗口打开</button>' +
+          '</div>' +
+          '<iframe class="preview-frame" id="preview'+port+'" src="http://localhost:'+port+'/"></iframe>';
+      }
+      html += '<button class="detail-btn close" onclick="closeModal()" style="margin-top:15px">关闭</button>';
+      
+      document.getElementById('modalContent').innerHTML = html;
+      document.getElementById('modal').classList.add('show');
+    }
+    
+    function togglePreview(port) {
+      var frame = document.getElementById('preview'+port);
+      if (frame) {
+        if (frame.style.display === 'none' || frame.style.display === '') {
+          frame.style.display = 'block';
+        } else {
+          frame.style.display = 'none';
+        }
+      }
+    }
+    
+    function showSOP(name) {
+      var details = sopDetails[name] || {};
+      var html = '<h3>'+name+'</h3>';
+      for (var k in details) {
+        html += '<div class="detail-item"><div class="detail-label">'+k+'</div><div class="detail-value">'+details[k]+'</div></div>';
+      }
+      html += '<button class="detail-btn close" onclick="closeModal()" style="margin-top:15px">关闭</button>';
+      document.getElementById('modalContent').innerHTML = html;
+      document.getElementById('modal').classList.add('show');
+    }
+    
+    function closeModal() { document.getElementById('modal').classList.remove('show'); }
+    
+    loadData();
+  </script>
+</body>
+</html>

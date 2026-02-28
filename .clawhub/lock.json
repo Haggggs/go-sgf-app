@@ -16,6 +16,54 @@
     "cron-scheduling": {
       "version": "1.0.0",
       "installedAt": 1770828388857
+    },
+    "opencode": {
+      "version": "1.1.0",
+      "installedAt": 1772016816310
+    },
+    "opencode-controller": {
+      "version": "1.0.0",
+      "installedAt": 1772032286406
+    },
+    "raini-skill-audit": {
+      "version": "1.0.0",
+      "installedAt": 1772079017524
+    },
+    "skill-audit": {
+      "version": "1.0.0",
+      "installedAt": 1772079364615
+    },
+    "agent-task-tracker": {
+      "version": "1.1.0",
+      "installedAt": 1772079793311
+    },
+    "todo-tracker": {
+      "version": "1.0.0",
+      "installedAt": 1772080597973
+    },
+    "code-mentor": {
+      "version": "1.0.2",
+      "installedAt": 1772081166788
+    },
+    "playwright": {
+      "version": "1.0.0",
+      "installedAt": 1772081390456
+    },
+    "agent-browser": {
+      "version": "0.2.0",
+      "installedAt": 1772081439962
+    },
+    "firecrawl-search": {
+      "version": "1.0.0",
+      "installedAt": 1772081607813
+    },
+    "deep-research-pro": {
+      "version": "1.0.2",
+      "installedAt": 1772081669817
+    },
+    "perplexity": {
+      "version": "1.0.0",
+      "installedAt": 1772081780401
     }
   }
 }

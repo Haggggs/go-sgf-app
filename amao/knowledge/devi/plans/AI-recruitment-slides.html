@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI患者招募 - 科学研究证实有多有效</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            overflow: hidden;
+        }
+        .slide-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+        }
+        .slide {
+            display: none;
+            width: 100%;
+            max-width: 1200px;
+            text-align: center;
+        }
+        .slide.active { display: block; }
+        h1 { font-size: 3.5rem; margin-bottom: 30px; color: #fff; }
+        h2 { font-size: 2.5rem; margin-bottom: 25px; color: #4ecdc4; }
+        h3 { font-size: 1.8rem; margin-bottom: 20px; color: #ff6b6b; }
+        p { font-size: 1.4rem; line-height: 2; margin-bottom: 20px; color: #ddd; }
+        li { font-size: 1.3rem; line-height: 2; text-align: left; margin-left: 100px; color: #ccc; }
+        .date { font-size: 1.2rem; color: #888; margin-top: 20px; }
+        .source { 
+            font-size: 0.9rem; 
+            color: #4ecdc4; 
+            text-align: left; 
+            margin: 20px 0 0 50px;
+            padding: 15px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 8px;
+        }
+        .nav {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 20px;
+        }
+        .nav button {
+            padding: 12px 24px;
+            font-size: 1rem;
+            background: #4ecdc4;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            color: #1a1a2e;
+            font-weight: bold;
+        }
+        .nav button:hover { background: #45b7aa; }
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: #4ecdc4;
+            transition: width 0.3s;
+        }
+        .slide-number {
+            position: fixed;
+            bottom: 80px;
+            right: 40px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="progress" id="progress"></div>
+    
+    <!-- Slide 1: 标题页 -->
+    <div class="slide active" data-slide="1">
+        <h1>AI患者招募</h1>
+        <h2 style="color:#fff;font-size:2rem">科学研究证实有多有效？</h2>
+        <p class="date">2026年2月26日</p>
+        <p style="margin-top:40px;color:#888">主讲：Devvi</p>
+    </div>
+
+    <!-- Slide 2: 开头 -->
+    <div class="slide" data-slide="2">
+        <h2>开头</h2>
+        <p>大家好，我是Devvi。</p>
+        <p>今天聊聊AI在临床试验患者招募中的应用。</p>
+        <p>作为专业人士，我们用科学数据说话。</p>
+    </div>
+
+    <!-- Slide 3: 问题严重性 -->
+    <div class="slide" data-slide="3">
+        <h2>问题有多严重？</h2>
+        <ul>
+            <li>患者招募占整个临床试验成本的<strong>30%以上</strong></li>
+            <li>平均每个试验因招募问题延迟<strong>6-11个月</strong></li>
+            <li>约<strong>40%的临床试验</strong>因为招不到足够的患者而终止或延期</li>
+        </ul>
+    </div>
+
+    <!-- Slide 4: Tempus研究 -->
+    <div class="slide" data-slide="4">
+        <h3>1. Tempus AI研究 (2024)</h3>
+        <p>研究方法：AI平台结构化数据 vs 人工筛选</p>
+        <p>结果：筛选时间缩短、准确率提升、入组率提高</p>
+        <div class="source">
+            来源：https://www.tempus.com/publications/impact-of-ai-clinical-trial-program-on-screening-matching-and-enrollment-of-patients-over-6-months/
+        </div>
+    </div>
+
+    <!-- Slide 5: The Hospitalist研究 -->
+    <div class="slide" data-slide="5">
+        <h3>2. The Hospitalist研究 (2024)</h3>
+        <p>研究方法：前瞻性研究，AI辅助 vs 传统人工筛选</p>
+        <p>结果：资格判断准确率↑ 入组率↑ 审核时间↓</p>
+        <div class="source">
+            来源：https://www.the-hospitalist.org/hospitalist/article/39871/in-the-literature/ai-assisted-patient-screening-improves-rate-of-eligibility-determination-and-enrollment-compared-to-traditional-manual-methods/
+        </div>
+    </div>
+
+    <!-- Slide 6: Nature研究 -->
+    <div class="slide" data-slide="6">
+        <h3>3. Nature Communications研究 (2025)</h3>
+        <p>研究方法：LLM处理多模态EHR，真实世界验证</p>
+        <p>结果：高精度、可扩展性强</p>
+        <div class="source">
+            来源：https://www.nature.com/articles/s43856-025-01256-0
+        </div>
+    </div>
+
+    <!-- Slide 7: 中国案例 -->
+    <div class="slide" data-slide="7">
+        <h3>4. 中国案例：BMC Cancer (2024)</h3>
+        <p>研究方法：肝癌患者回顾性研究</p>
+        <p>结果：<strong>入组率比传统方式提高约30%</strong></p>
+        <div class="source">
+            来源：https://bmccancer.biomedcentral.com/articles/10.1186/s12885-024-11959-7
+        </div>
+    </div>
+
+    <!-- Slide 8: AI怎么工作 -->
+    <div class="slide" data-slide="8">
+        <h2>AI具体怎么工作？</h2>
+        <ul>
+            <li><strong>1. 自动读病历</strong> - NLP自然语言处理</li>
+            <li><strong>2. 智能匹配</strong> - 机器学习 + 规则引擎</li>
+            <li><strong>3. 预测模型</strong> - AI预测入组可能性</li>
+        </ul>
+    </div>
+
+    <!-- Slide 9: 局限与挑战 -->
+    <div class="slide" data-slide="9">
+        <h2>局限与挑战</h2>
+        <ul>
+            <li>1. 数据质量决定效果</li>
+            <li>2. 隐私合规</li>
+            <li>3. 最终判断仍需医生</li>
+            <li>4. 基层医院信息化不够</li>
+        </ul>
+    </div>
+
+    <!-- Slide 10: 结尾 -->
+    <div class="slide" data-slide="10">
+        <h2>总结</h2>
+        <p>1. AI在患者招募中是有效的</p>
+        <p>2. 效果：缩短时间、提高准确率、增加入组率</p>
+        <p>3. AI是辅助工具，不能替代人</p>
+        <p>4. 未来3-5年，AI会成为临床试验的<strong>标配工具</strong></p>
+        <p style="margin-top:40px;color:#4ecdc4">点赞、关注，下期见！</p>
+    </div>
+
+    <div class="slide-number" id="slideNumber">1 / 10</div>
+    
+    <div class="nav">
+        <button onclick="prevSlide()">◀ 上一页</button>
+        <button onclick="nextSlide()">下一页 ▶</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 10;
+
+        function showSlide(n) {
+            if (n < 1) n = 1;
+            if (n > totalSlides) n = totalSlides;
+            currentSlide = n;
+            
+            document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+            document.querySelector(`[data-slide="${currentSlide}"]`).classList.add('active');
+            
+            document.getElementById('progress').style.width = (currentSlide / totalSlides * 100) + '%';
+            document.getElementById('slideNumber').textContent = currentSlide + ' / ' + totalSlides;
+        }
+
+        function nextSlide() { showSlide(currentSlide + 1); }
+        function prevSlide() { showSlide(currentSlide - 1); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+</body>
+</html>

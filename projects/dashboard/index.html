@@ -1,222 +1,300 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>个人仪表盘 - Devi's Dashboard</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仪表盘 2.2</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
   <style>
+    :root { --bg: #0a0a0f; --card: rgba(20,20,35,0.7); --cyan: #00fff2; --green: #39ff14; --text: #fff; --text2: #a0a0b0; }
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    body { min-height: 100vh; background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); font-family: 'Microsoft YaHei', sans-serif; color: #fff; padding: 20px; }
-    .header { text-align: center; padding: 20px 0; }
-    .header h1 { font-size: 2rem; background: linear-gradient(90deg, #00d9ff, #00ff88); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
-    .header p { color: #888; font-size: 0.9rem; }
-    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); gap: 10px; margin-bottom: 20px; }
-    .stat-card { background: rgba(255,255,255,0.1); border-radius: 12px; padding: 12px; text-align: center; border: 1px solid rgba(255,255,255,0.1); }
-    .stat-card .number { font-size: 1.5rem; font-weight: bold; color: #00d9ff; }
-    .stat-card .label { color: #888; font-size: 0.75rem; margin-top: 5px; }
-    .section { margin-bottom: 20px; }
-    .section h2 { font-size: 1.1rem; margin-bottom: 12px; padding-bottom: 8px; border-bottom: 2px solid rgba(0,217,255,0.3); }
-    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
-    .card { background: rgba(255,255,255,0.05); border-radius: 10px; padding: 12px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; transition: all 0.2s; }
-    .card:hover { background: rgba(0,217,255,0.1); border-color: #00d9ff; }
-    .card .icon { font-size: 1.5rem; margin-bottom: 8px; }
-    .card .name { font-size: 0.9rem; font-weight: bold; margin-bottom: 4px; }
-    .card .desc { color: #888; font-size: 0.75rem; }
-    .card .status { display: inline-block; margin-top: 8px; padding: 2px 8px; border-radius: 10px; font-size: 0.7rem; }
-    .status.running { background: #00ff88; color: #000; }
-    .status.paused { background: #ffa500; color: #000; }
-    .status.stopped { background: #ff4444; color: #fff; }
-    .task-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
-    .task-item { background: rgba(255,255,255,0.05); border-radius: 8px; padding: 10px; display: flex; align-items: center; gap: 8px; }
-    .task-item.done { opacity: 0.6; }
-    .task-item .check { width: 16px; height: 16px; border-radius: 50%; border: 2px solid #00d9ff; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; }
-    .task-item.done .check { background: #00ff88; border-color: #00ff88; }
-    .cron-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 8px; }
-    .cron-item { background: rgba(255,255,255,0.05); border-radius: 8px; padding: 10px; text-align: center; }
-    .cron-item .time { font-size: 1rem; font-weight: bold; color: #00d9ff; }
-    .cron-item .name { color: #888; font-size: 0.7rem; margin-top: 5px; }
-    .footer { text-align: center; padding: 20px 0; color: #666; font-size: 0.8rem; }
-    .refresh-btn { background: rgba(0,217,255,0.2); border: 1px solid #00d9ff; color: #00d9ff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 0.8rem; }
-    .modal { display: none; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 1000; padding: 30px; overflow: auto; }
-    .modal.show { display: block; }
-    .modal-content { max-width: 700px; margin: 0 auto; background: #1a1a2e; border-radius: 16px; padding: 20px; border: 1px solid rgba(255,255,255,0.1); }
-    .modal h3 { color: #00d9ff; margin-bottom: 15px; }
-    .detail-item { background: rgba(255,255,255,0.05); padding: 10px; border-radius: 8px; margin-bottom: 8px; }
-    .detail-label { color: #00d9ff; font-size: 0.8rem; }
-    .detail-value { font-size: 0.85rem; margin-top: 4px; }
-    .detail-actions { display: flex; gap: 10px; margin-top: 15px; }
-    .detail-btn { flex: 1; padding: 10px; border-radius: 8px; border: none; cursor: pointer; font-size: 0.85rem; }
-    .detail-btn.open { background: linear-gradient(135deg, #00d9ff, #00ff88); color: #000; }
-    .detail-btn.close { background: #ff4444; color: #fff; }
-    .preview-frame { width: 100%; height: 450px; border: none; border-radius: 8px; margin-top: 15px; background: #fff; display: none; }
-    .preview-frame.show { display: block; }
+    body { font-family: 'Rajdhani', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .bg { position: fixed; inset: 0; background: linear-gradient(90deg, rgba(0,255,242,0.03) 1px, transparent 1px), linear-gradient(rgba(0,255,242,0.03) 1px, transparent 1px), radial-gradient(ellipse at 20% 20%, rgba(0,255,242,0.15), transparent 50%), radial-gradient(ellipse at 80% 80%, rgba(139,0,255,0.1), transparent 50%), var(--bg); background-size: 50px 50px, 50px 50px, 100%, 100%, 100%; z-index: -1; }
+    .container { display: grid; grid-template-columns: 60px 1fr; min-height: 100vh; }
+    .sidebar { background: rgba(10,10,20,0.9); border-right: 1px solid rgba(0,255,242,0.2); padding: 20px 10px; display: flex; flex-direction: column; align-items: center; gap: 30px; position: fixed; height: 100vh; }
+    .logo { font-family: 'Orbitron'; font-size: 1.5rem; color: var(--cyan); text-shadow: 0 0 20px rgba(0,255,242,0.5); writing-mode: vertical-rl; }
+    .main { margin-left: 60px; padding: 30px; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 20px; }
+    .right-sidebar { grid-column: 3; display: flex; flex-direction: column; gap: 20px; }
+    .header { grid-column: 1/-1; display: flex; justify-content: space-between; align-items: center; }
+    .welcome { font-family: 'Orbitron'; font-size: 2rem; background: linear-gradient(90deg, var(--cyan), var(--green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .greeting { color: var(--text2); }
+    .btn { padding: 10px 20px; border-radius: 8px; border: 1px solid var(--cyan); background: rgba(0,255,242,0.1); color: var(--cyan); cursor: pointer; font-family: 'Rajdhani'; transition: 0.3s; }
+    .btn:hover { background: var(--cyan); color: var(--bg); }
+    .card { background: var(--card); backdrop-filter: blur(20px); border-radius: 20px; border: 1px solid rgba(0,255,242,0.15); padding: 20px; }
+    .card:hover { border-color: rgba(0,255,242,0.3); }
+    .card-title { font-family: 'Orbitron'; font-size: 0.95rem; color: var(--cyan); margin-bottom: 15px; }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kpi-item { text-align: center; padding: 12px; background: rgba(0,0,0,0.3); border-radius: 12px; }
+    .kpi-value { font-family: 'Orbitron'; font-size: 1.5rem; color: var(--green); }
+    .kpi-label { font-size: 0.7rem; color: var(--text2); }
+    .project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 15px; }
+    .project-card { background: rgba(0,0,0,0.4); border-radius: 16px; padding: 18px; border: 1px solid rgba(0,255,242,0.1); cursor: pointer; transition: 0.3s; position: relative; }
+    .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--cyan), var(--green)); border-radius: 16px 16px 0 0; }
+    .project-card:hover { border-color: var(--cyan); }
+    .project-status { position: absolute; top: 12px; right: 12px; padding: 3px 8px; border-radius: 20px; font-size: 0.65rem; background: rgba(57,255,20,0.2); color: var(--green); }
+    .kanban-board { display: flex; gap: 12px; }
+    .kanban-column { flex: 1; background: rgba(0,0,0,0.3); border-radius: 12px; padding: 12px; min-height: 120px; }
+    .kanban-item { background: rgba(255,255,255,0.05); padding: 8px; border-radius: 6px; margin-bottom: 8px; cursor: grab; font-size: 0.8rem; }
+    .action-list { display: flex; flex-direction: column; gap: 8px; }
+    .action-item { padding: 12px; background: rgba(0,0,0,0.3); border-radius: 10px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.3s; }
+    .action-item:hover { border: 1px solid var(--cyan); }
+    .radar-container { height: 180px; }
+    .heatmap-grid { display: grid; grid-template-columns: repeat(52, 1fr); gap: 2px; }
+    .heatmap-week { display: flex; flex-direction: column; gap: 2px; }
+    .heatmap-day { width: 8px; height: 8px; border-radius: 2px; }
+    .countdown-display { text-align: center; padding: 20px; }
+    .countdown-time { font-family: 'Orbitron'; font-size: 2rem; color: var(--cyan); }
+    .inspiration-list { display: flex; flex-direction: column; gap: 8px; }
+    .inspiration-item { padding: 10px; background: rgba(139,0,255,0.1); border-radius: 8px; border-left: 3px solid #8b00ff; font-size: 0.85rem; }
+    .quote-card { background: linear-gradient(135deg, rgba(0,255,242,0.1), rgba(139,0,255,0.1)); border-radius: 16px; padding: 20px; text-align: center; border: 1px solid rgba(0,255,242,0.2); }
+    .quote-text { font-size: 1.1rem; font-style: italic; color: var(--text); line-height: 1.6; }
+    .quote-author { font-size: 0.85rem; color: var(--text2); margin-top: 10px; }
+    .notes-panel { background: rgba(0,0,0,0.3); border-radius: 12px; padding: 15px; }
+    .notes-textarea { width: 100%; height: 100px; background: rgba(0,0,0,0.5); border: 1px solid rgba(0,255,242,0.2); border-radius: 8px; color: var(--text); padding: 10px; font-family: 'Rajdhani'; resize: none; }
+    .notes-textarea:focus { outline: none; border-color: var(--cyan); }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 1000; align-items: center; justify-content: center; flex-direction: column; }
+    .modal.show { display: flex; }
+    .pomodoro-timer { font-family: 'Orbitron'; font-size: 5rem; color: var(--cyan); }
+    .pomodoro-controls { display: flex; gap: 15px; margin-top: 25px; }
+    .pomodoro-btn { padding: 12px 30px; border-radius: 25px; border: 2px solid var(--cyan); background: transparent; color: var(--cyan); font-size: 1rem; cursor: pointer; }
+    .pomodoro-btn:hover { background: var(--cyan); color: var(--bg); }
+    .close-btn { position: absolute; top: 25px; right: 25px; font-size: 1.8rem; cursor: pointer; color: var(--text2); }
   </style>
 </head>
 <body>
-  <div class="header">
-    <h1>🎯 个人仪表盘</h1>
-    <p>Devi's Command Center | <button class="refresh-btn" onclick="loadData()">🔄 刷新</button></p>
+  <div class="bg"></div>
+  <div class="container">
+    <nav class="sidebar">
+      <div class="logo">CMD</div>
+      <div class="nav-item" onclick="window.open('http://localhost:5190','_blank')">🎯</div>
+      <div class="nav-item">📋</div>
+      <div class="nav-item">⚡</div>
+      <div class="nav-item">📊</div>
+    </nav>
+    <main class="main">
+      <header class="header">
+        <div>
+          <div class="welcome" id="greeting">晚安，指挥官</div>
+          <div class="greeting" id="dateTime">Loading...</div>
+        </div>
+        <button class="btn" onclick="document.getElementById('pomodoroModal').classList.add('show')">🍅 番茄钟</button>
+      </header>
+      <div class="card">
+        <div class="card-title">📊 关键指标</div>
+        <div class="kpi-grid">
+          <div class="kpi-item"><div class="kpi-value">4</div><div class="kpi-label">运行项目</div></div>
+          <div class="kpi-item"><div class="kpi-value">8</div><div class="kpi-label">Cron任务</div></div>
+          <div class="kpi-item"><div class="kpi-value">7</div><div class="kpi-label">SOPs</div></div>
+          <div class="kpi-item"><div class="kpi-value">68%</div><div class="kpi-label">日进度</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🌐 项目导航</div>
+        <div class="project-grid">
+          <div class="project-card" onclick="window.open('http://localhost:5180','_blank')">
+            <div class="project-status">运行中</div>
+            <div style="font-size:1.8rem">♟️</div>
+            <div style="font-weight:600">五子棋游戏</div>
+            <div style="font-size:0.8rem;color:var(--text2)">动物皮肤版</div>
+          </div>
+          <div class="project-card" onclick="window.open('http://localhost:5173','_blank')">
+            <div class="project-status">运行中</div>
+            <div style="font-size:1.8rem">🏛️</div>
+            <div style="font-weight:600">围棋名人堂</div>
+            <div style="font-size:0.8rem;color:var(--text2)">棋手数据</div>
+          </div>
+          <div class="project-card" onclick="window.open('http://localhost:5185','_blank')">
+            <div class="project-status">运行中</div>
+            <div style="font-size:1.8rem">📋</div>
+            <div style="font-weight:600">战略看板</div>
+            <div style="font-size:0.8rem;color:var(--text2)">待办管理</div>
+          </div>
+          <div class="project-card" onclick="window.open('http://localhost:5197','_blank')">
+            <div class="project-status">运行中</div>
+            <div style="font-size:1.8rem">🧱</div>
+            <div style="font-weight:600">围棋打谱</div>
+            <div style="font-size:0.8rem;color:var(--text2)">SGF棋谱复盘</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📋 任务看板</div>
+        <div class="kanban-board">
+          <div class="kanban-column"><div style="font-size:0.85rem;color:var(--cyan);margin-bottom:12px">待办</div><div class="kanban-item">竞品调研</div><div class="kanban-item">Sabaki</div></div>
+          <div class="kanban-column"><div style="font-size:0.85rem;color:var(--cyan);margin-bottom:12px">进行中</div><div class="kanban-item">仪表盘2.0</div></div>
+          <div class="kanban-column"><div style="font-size:0.85rem;color:var(--cyan);margin-bottom:12px">已完成</div><div class="kanban-item">五子棋</div><div class="kanban-item">知识库</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">⚡ 快捷操作</div>
+        <div class="action-list">
+          <div class="action-item" onclick="document.getElementById('pomodoroModal').classList.add('show')"><span>🍅</span><span>番茄钟</span><span>→</span></div>
+          <div class="action-item" onclick="setCountdown()"><span>⏱️</span><span>倒计时</span><span id="countdownDisplay">--:--:--</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📡 技能投入</div>
+        <div class="radar-container"><canvas id="radarChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">🔥 工作热力图</div>
+        <select id="heatmapSelect" onchange="updateHeatmap()" style="width:100%;padding:8px;background:rgba(0,0,0,0.5);border:1px solid rgba(0,255,242,0.3);border-radius:8px;color:var(--text);margin-bottom:10px;font-family:'Rajdhani'">
+          <option value="coding">开发时间</option>
+          <option value="tasks">任务完成</option>
+          <option value="learning">学习时长</option>
+          <option value="cron">Cron执行</option>
+        </select>
+        <div class="heatmap-grid" id="heatmap"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">💡 灵感暂存</div>
+        <div class="inspiration-list">
+          <div class="inspiration-item">接入KataGo到Sabaki</div>
+          <div class="inspiration-item">健康数据Apple Watch</div>
+        </div>
+      </div>
+      <div class="right-sidebar">
+        <div class="card" style="flex:1">
+          <div class="card-title">💬 每日格言</div>
+          <div class="quote-card">
+            <div class="quote-text" id="quoteText">"代码是写给人看的，顺便能在机器上运行。"</div>
+            <div class="quote-author" id="quoteAuthor">— Donald Knuth</div>
+          </div>
+        </div>
+        <div class="card" style="flex:1">
+          <div class="card-title">📝 速记面板</div>
+          <div class="notes-panel">
+            <textarea class="notes-textarea" id="quickNotes" placeholder="快速记录想法... (自动保存)"></textarea>
+          </div>
+        </div>
+      </div>
+    </main>
   </div>
-  
-  <div class="stats" id="stats"></div>
-  
-  <div class="section">
-    <h2>🌐 项目</h2>
-    <div class="card-grid" id="projects"></div>
+  <div class="modal" id="pomodoroModal">
+    <div class="close-btn" onclick="document.getElementById('pomodoroModal').classList.remove('show')">✕</div>
+    <div class="pomodoro-timer" id="pomodoroTimer">25:00</div>
+    <div class="pomodoro-controls">
+      <button class="pomodoro-btn" onclick="startPomodoro()">开始</button>
+      <button class="pomodoro-btn" onclick="pausePomodoro()">暂停</button>
+      <button class="pomodoro-btn" onclick="resetPomodoro()">重置</button>
+    </div>
   </div>
-  
-  <div class="section">
-    <h2>🔌 系统服务</h2>
-    <div class="card-grid" id="services"></div>
-  </div>
-  
-  <div class="section">
-    <h2>👥 协作框架</h2>
-    <div class="card-grid" id="collaboration"></div>
-  </div>
-  
-  <div class="section">
-    <h2>📋 SOP规范</h2>
-    <div class="card-grid" id="sops"></div>
-  </div>
-  
-  <div class="section">
-    <h2>✅ 已完成任务</h2>
-    <div class="task-list" id="completed"></div>
-  </div>
-  
-  <div class="section">
-    <h2>⏰ Cron任务</h2>
-    <div class="cron-grid" id="cron"></div>
-  </div>
-  
-  <div class="footer">
-    <p>🤖 Powered by Devi</p>
-  </div>
-  
-  <div class="modal" id="modal">
-    <div class="modal-content" id="modalContent"></div>
-  </div>
-  
   <script>
-    let data = null;
-    
-    const projectDetails = {
-      "五子棋游戏": {"端口": "5180", "技术": "HTML/CSS/JS", "功能": "双人对战、动物皮肤、悔棋功能", "状态": "运行中"},
-      "围棋名人堂": {"端口": "5173", "技术": "React+TypeScript", "功能": "棋手数据展示", "状态": "运行中"},
-      "战略看板": {"端口": "5185", "技术": "Next.js", "功能": "待办事项管理", "状态": "运行中"},
-      "个人仪表盘": {"端口": "5190", "技术": "HTML/CSS/JS", "功能": "项目总览", "状态": "运行中"},
-      "Sabaki死活题": {"技术": "Electron+React", "功能": "围棋AI分析", "状态": "Phase 1"},
-      "围棋死活验证器": {"技术": "Python+KataGo", "功能": "死活题验证", "状态": "暂停"}
-    };
-    
-    const sopDetails = {
-      "000-SOP总纲": {"编号": "SOP-000", "内容": "核心三原则：执行>一切、职责>分工、流程>形式", "位置": "amao/knowledge/devi/notes/SOPs/"},
-      "001-协作分工": {"编号": "SOP-001", "内容": "角色定义：需求方、Devi，阿毛、OpenCode", "位置": "amao/knowledge/devi/notes/SOPs/"},
-      "002-GitHub同步": {"编号": "SOP-002", "内容": "开发前pull→开发中commit→开发后push", "位置": "amao/knowledge/devi/notes/SOPs/"},
-      "003-进度同步": {"编号": "SOP-003", "内容": "更新projects.json→刷新仪表盘", "位置": "amao/knowledge/devi/notes/SOPs/"},
-      "004-公共库": {"编号": "SOP-004", "内容": "先搜后做、存到本地库", "位置": "amao/knowledge/devi/notes/SOPs/"},
-      "005-新项目": {"编号": "SOP-005", "内容": "需求→搜库→计划→创建→开发", "位置": "amao/knowledge/devi/notes/SOPs/"},
-      "006-项目重启": {"编号": "SOP-006", "内容": "回顾→搜库→评估架构→继续开发", "位置": "amao/knowledge/devi/notes/SOPs/"},
-      "007-SOP维护": {"编号": "SOP-007", "内容": "Review时机：项目结束/进行中/定期", "位置": "amao/knowledge/devi/notes/SOPs/"}
-    };
-    
-    async function loadData() {
-      try {
-        const resp = await fetch('projects.json');
-        data = await resp.json();
-        render();
-      } catch(e) { console.error('加载失败:', e); }
+    // Time
+    function updateTime() {
+      var h = new Date().getHours();
+      var g = h>=5&&h<12?'早安':h>=12&&h<14?'午安':h>=18&&h<22?'晚安':'夜深了';
+      document.getElementById('greeting').textContent = g + '，指挥官';
+      var n = new Date();
+      document.getElementById('dateTime').textContent = n.getFullYear()+'年'+(n.getMonth()+1)+'月'+n.getDate()+'日 '+n.getHours()+':'+n.getMinutes().toString().padStart(2,'0');
     }
+    updateTime();
+    setInterval(updateTime, 60000);
     
-    function render() {
-      if (!data) return;
-      
-      document.getElementById('stats').innerHTML = 
-        '<div class="stat-card"><div class="number">' + data.projects.filter(function(p){return p.category==='web'}).length + '</div><div class="label">Web</div></div>' +
-        '<div class="stat-card"><div class="number">' + data.projects.filter(function(p){return p.category==='development'}).length + '</div><div class="label">开发</div></div>' +
-        '<div class="stat-card"><div class="number">' + data.completed.length + '</div><div class="label">完成</div></div>' +
-        '<div class="stat-card"><div class="number">' + data.cron.length + '</div><div class="label">Cron</div></div>' +
-        '<div class="stat-card"><div class="number">' + data.sops.length + '</div><div class="label">SOP</div></div>';
-      
-      document.getElementById('projects').innerHTML = data.projects.map(function(p) {
-        return '<div class="card" onclick="showProject(\''+p.name+'\')">' +
-        '<div class="icon">'+p.icon+'</div><div class="name">'+p.name+'</div>' +
-        '<div class="desc">'+p.desc+'</div>' +
-        '<span class="status '+p.status+'">'+(p.status==='running'?'运行中':p.status==='paused'?'暂停':'停止')+'</span></div>';
-      }).join('');
-      
-      document.getElementById('services').innerHTML = data.services.map(function(s) {
-        return '<div class="card"><div class="icon">'+s.icon+'</div><div class="name">'+s.name+'</div>' +
-        '<span class="status '+s.status+'">'+(s.status==='running'?'运行中':'停止')+'</span></div>';
-      }).join('');
-      
-      document.getElementById('collaboration').innerHTML = data.collaboration.map(function(c) {
-        return '<div class="card"><div class="icon">'+c.icon+'</div><div class="name">'+c.role+' '+c.name+'</div>' +
-        '<div class="desc">'+c.task+'</div></div>';
-      }).join('');
-      
-      document.getElementById('sops').innerHTML = data.sops.map(function(s) {
-        return '<div class="card" onclick="showSOP(\''+s.name+'\')">' +
-        '<div class="icon">'+s.icon+'</div><div class="name">'+s.name+'</div>' +
-        '<div class="desc">'+s.desc+'</div></div>';
-      }).join('');
-      
-      document.getElementById('completed').innerHTML = data.completed.map(function(t) {
-        return '<div class="task-item done"><div class="check">✓</div>'+t+'</div>';
-      }).join('');
-      
-      document.getElementById('cron').innerHTML = data.cron.map(function(c) {
-        return '<div class="cron-item"><div class="time">'+c.time+'</div><div class="name">'+c.name+'</div></div>';
-      }).join('');
-    }
-    
-    function showProject(name) {
-      var details = projectDetails[name] || {};
-      var html = '<h3>'+name+'</h3>';
-      for (var k in details) {
-        html += '<div class="detail-item"><div class="detail-label">'+k+'</div><div class="detail-value">'+details[k]+'</div></div>';
+    // Countdown
+    var countdownTarget = new Date('2026-03-01T00:00:00');
+    var countdownInterval = null;
+    function updateCountdown() {
+      var now = new Date();
+      var diff = countdownTarget - now;
+      if (diff > 0) {
+        var d = Math.floor(diff / 86400000);
+        var hr = Math.floor((diff % 86400000) / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+        document.getElementById('countdownDisplay').textContent = d + '天 ' + hr + ':' + m.toString().padStart(2,'0') + ':' + s.toString().padStart(2,'0');
       }
-      
-      var port = details["端口"];
-      if (port) {
-        html += '<div class="detail-actions">' +
-          '<button class="detail-btn open" onclick="togglePreview('+port+')">🚀 在仪表盘打开</button>' +
-          '<button class="detail-btn close" onclick="window.open(\'http://localhost:'+port+'/\');return false;">🌐 新窗口打开</button>' +
-          '</div>' +
-          '<iframe class="preview-frame" id="preview'+port+'" src="http://localhost:'+port+'/"></iframe>';
-      }
-      html += '<button class="detail-btn close" onclick="closeModal()" style="margin-top:15px">关闭</button>';
-      
-      document.getElementById('modalContent').innerHTML = html;
-      document.getElementById('modal').classList.add('show');
     }
+    function setCountdown() {
+      var input = prompt('请输入目标日期 (格式: 2026-03-01 或 YYYY-MM-DD):', '2026-03-01');
+      if (input) {
+        countdownTarget = new Date(input + 'T00:00:00');
+        updateCountdown();
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
     
-    function togglePreview(port) {
-      var frame = document.getElementById('preview'+port);
-      if (frame) {
-        if (frame.style.display === 'none' || frame.style.display === '') {
-          frame.style.display = 'block';
-        } else {
-          frame.style.display = 'none';
+    // Radar - Auto load
+    new Chart(document.getElementById('radarChart'), {
+      type: 'radar',
+      data: { labels: ['开发','沟通','调研','设计','测试','文档'], datasets: [{ data: [85,60,45,70,30,55], backgroundColor: 'rgba(0,255,242,0.2)', borderColor: '#00fff2', pointBackgroundColor: '#00fff2' }] },
+      options: { scales: { r: { beginAtZero: true, max: 100, ticks: {display:false}, grid: {color:'rgba(255,255,255,0.1)'}, pointLabels: {color:'#a0a0b0',font:{size:10}}}}, plugins: { legend: {display:false} } }
+    });
+    
+    // Heatmap
+    var heatmapShown = false;
+    var heatmapData = {
+      coding: [3,5,2,6,4,7,3,5,2,4,6,3,5,7,4,2,6,3,5,4,7,3,6,4,5,3,7,2,6,4,5,3,6,4,7,3,5,6,4,2,7,3,5,6,4,3,7,5,6,4,3,5],
+      tasks: [2,3,1,4,2,3,1,2,4,1,3,2,4,3,1,2,3,1,4,2,3,1,2,4,3,1,2,3,4,1,2,3,2,4,3,1,2,3,1,4,2,3,1,2,4,3,1,2,3],
+      learning: [1,2,0,3,1,2,0,1,2,0,3,1,2,3,0,1,2,1,3,0,2,1,2,3,1,0,2,1,3,0,2,1,2,3,0,1,2,1,3,0,2,1,2,3,1,0,2,1,3],
+      cron: [8,8,8,7,8,8,6,8,8,8,7,8,8,8,6,7,8,8,8,7,8,8,6,8,8,7,8,8,6,7,8,8,8,7,8,8,6,8,8,7,8,8,6,7,8,8,8,7,8]
+    };
+    function updateHeatmap() {
+      var type = document.getElementById('heatmapSelect').value;
+      var data = heatmapData[type];
+      var html = '';
+      for (var w = 0; w < 52; w++) {
+        html += '<div class="heatmap-week">';
+        for (var d = 0; d < 7; d++) {
+          var idx = w * 7 + d;
+          var val = data[idx] || 0;
+          var lvl = val === 0 ? 0 : Math.min(5, Math.ceil(val / 2));
+          html += '<div class="heatmap-day" style="background:rgba(57,255,20,'+(lvl * 0.2)+')"></div>';
         }
+        html += '</div>';
       }
+      document.getElementById('heatmap').innerHTML = html;
+      heatmapShown = true;
     }
+    updateHeatmap();
     
-    function showSOP(name) {
-      var details = sopDetails[name] || {};
-      var html = '<h3>'+name+'</h3>';
-      for (var k in details) {
-        html += '<div class="detail-item"><div class="detail-label">'+k+'</div><div class="detail-value">'+details[k]+'</div></div>';
-      }
-      html += '<button class="detail-btn close" onclick="closeModal()" style="margin-top:15px">关闭</button>';
-      document.getElementById('modalContent').innerHTML = html;
-      document.getElementById('modal').classList.add('show');
+    // Daily Quotes
+    var quotes = [
+      { text: "代码是写给人看的，顺便能在机器上运行。", author: "Donald Knuth" },
+      { text: "简单是可靠的先决条件。", author: "Edsger Dijkstra" },
+      { text: "过早优化是万恶之源。", author: "Donald Knuth" },
+      { text: "好的代码本身就是最好的文档。", author: "Steve McConnell" },
+      { text: "Talk is cheap. Show me the code.", author: "Linus Torvalds" },
+      { text: "先让它工作，再让它更快。", author: "Donald Knuth" },
+      { text: "代码写的次数比写的速度更重要。", author: "Martin Fowler" }
+    ];
+    var today = new Date().getDate();
+    var quote = quotes[today % quotes.length];
+    document.getElementById('quoteText').textContent = '"' + quote.text + '"';
+    document.getElementById('quoteAuthor').textContent = '— ' + quote.author;
+    
+    // Quick Notes - Auto save
+    var notes = document.getElementById('quickNotes');
+    notes.value = localStorage.getItem('quickNotes') || '';
+    notes.addEventListener('input', function() {
+      localStorage.setItem('quickNotes', this.value);
+    });
+    
+    // Pomodoro
+    var pomodoroTime = 25 * 60;
+    var pomodoroInterval = null;
+    function updatePomodoro() {
+      var m = Math.floor(pomodoroTime / 60);
+      var s = pomodoroTime % 60;
+      document.getElementById('pomodoroTimer').textContent = m.toString().padStart(2,'0') + ':' + s.toString().padStart(2,'0');
     }
+    function startPomodoro() {
+      if (pomodoroInterval) return;
+      pomodoroInterval = setInterval(function() {
+        if (pomodoroTime > 0) { pomodoroTime--; updatePomodoro(); }
+        else { clearInterval(pomodoroInterval); pomodoroInterval = null; alert('时间到！'); }
+      }, 1000);
+    }
+    function pausePomodoro() { clearInterval(pomodoroInterval); pomodoroInterval = null; }
+    function resetPomodoro() { clearInterval(pomodoroInterval); pomodoroInterval = null; pomodoroTime = 25 * 60; updatePomodoro(); }
     
-    function closeModal() { document.getElementById('modal').classList.remove('show'); }
-    
-    loadData();
+    // Kanban
+    document.querySelectorAll('.kanban-column').forEach(function(col) {
+      new Sortable(col, { group: 'kanban', animation: 150 });
+    });
   </script>
 </body>
 </html>

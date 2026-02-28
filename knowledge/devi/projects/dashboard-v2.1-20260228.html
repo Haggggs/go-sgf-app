@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>仪表盘 2.0</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js"></script>
+  <style>
+    :root { --bg: #0a0a0f; --card: rgba(20,20,35,0.7); --cyan: #00fff2; --green: #39ff14; --text: #fff; --text2: #a0a0b0; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Rajdhani', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    .bg { position: fixed; inset: 0; background: linear-gradient(90deg, rgba(0,255,242,0.03) 1px, transparent 1px), linear-gradient(rgba(0,255,242,0.03) 1px, transparent 1px), radial-gradient(ellipse at 20% 20%, rgba(0,255,242,0.15), transparent 50%), radial-gradient(ellipse at 80% 80%, rgba(139,0,255,0.1), transparent 50%), var(--bg); background-size: 50px 50px, 50px 50px, 100%, 100%, 100%; z-index: -1; }
+    .container { display: grid; grid-template-columns: 60px 1fr; min-height: 100vh; }
+    .sidebar { background: rgba(10,10,20,0.9); border-right: 1px solid rgba(0,255,242,0.2); padding: 20px 10px; display: flex; flex-direction: column; align-items: center; gap: 30px; position: fixed; height: 100vh; }
+    .logo { font-family: 'Orbitron'; font-size: 1.5rem; color: var(--cyan); text-shadow: 0 0 20px rgba(0,255,242,0.5); writing-mode: vertical-rl; }
+    .main { margin-left: 60px; padding: 30px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .header { grid-column: 1/-1; display: flex; justify-content: space-between; align-items: center; }
+    .welcome { font-family: 'Orbitron'; font-size: 2rem; background: linear-gradient(90deg, var(--cyan), var(--green)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .greeting { color: var(--text2); }
+    .btn { padding: 10px 20px; border-radius: 8px; border: 1px solid var(--cyan); background: rgba(0,255,242,0.1); color: var(--cyan); cursor: pointer; font-family: 'Rajdhani'; transition: 0.3s; }
+    .btn:hover { background: var(--cyan); color: var(--bg); }
+    .card { background: var(--card); backdrop-filter: blur(20px); border-radius: 20px; border: 1px solid rgba(0,255,242,0.15); padding: 20px; }
+    .card:hover { border-color: rgba(0,255,242,0.3); }
+    .card-title { font-family: 'Orbitron'; font-size: 0.95rem; color: var(--cyan); margin-bottom: 15px; }
+    .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .kpi-item { text-align: center; padding: 12px; background: rgba(0,0,0,0.3); border-radius: 12px; }
+    .kpi-value { font-family: 'Orbitron'; font-size: 1.5rem; color: var(--green); }
+    .kpi-label { font-size: 0.7rem; color: var(--text2); }
+    .project-grid { display: grid; gap: 15px; }
+    .project-card { background: rgba(0,0,0,0.4); border-radius: 16px; padding: 18px; border: 1px solid rgba(0,255,242,0.1); cursor: pointer; transition: 0.3s; position: relative; }
+    .project-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--cyan), var(--green)); border-radius: 16px 16px 0 0; }
+    .project-card:hover { border-color: var(--cyan); }
+    .project-status { position: absolute; top: 12px; right: 12px; padding: 3px 8px; border-radius: 20px; font-size: 0.65rem; background: rgba(57,255,20,0.2); color: var(--green); }
+    .kanban-board { display: flex; gap: 12px; }
+    .kanban-column { flex: 1; background: rgba(0,0,0,0.3); border-radius: 12px; padding: 12px; min-height: 120px; }
+    .kanban-item { background: rgba(255,255,255,0.05); padding: 8px; border-radius: 6px; margin-bottom: 8px; cursor: grab; font-size: 0.8rem; }
+    .action-list { display: flex; flex-direction: column; gap: 8px; }
+    .action-item { padding: 12px; background: rgba(0,0,0,0.3); border-radius: 10px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: 0.3s; }
+    .action-item:hover { border: 1px solid var(--cyan); }
+    .radar-container { height: 180px; }
+    .heatmap-grid { display: grid; grid-template-columns: repeat(52, 1fr); gap: 2px; }
+    .heatmap-week { display: flex; flex-direction: column; gap: 2px; }
+    .heatmap-day { width: 8px; height: 8px; border-radius: 2px; }
+    .countdown-display { text-align: center; padding: 20px; }
+    .countdown-time { font-family: 'Orbitron'; font-size: 2rem; color: var(--cyan); }
+    .inspiration-list { display: flex; flex-direction: column; gap: 8px; }
+    .inspiration-item { padding: 10px; background: rgba(139,0,255,0.1); border-radius: 8px; border-left: 3px solid #8b00ff; font-size: 0.85rem; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 1000; align-items: center; justify-content: center; flex-direction: column; }
+    .modal.show { display: flex; }
+    .pomodoro-timer { font-family: 'Orbitron'; font-size: 5rem; color: var(--cyan); }
+    .pomodoro-controls { display: flex; gap: 15px; margin-top: 25px; }
+    .pomodoro-btn { padding: 12px 30px; border-radius: 25px; border: 2px solid var(--cyan); background: transparent; color: var(--cyan); font-size: 1rem; cursor: pointer; }
+    .pomodoro-btn:hover { background: var(--cyan); color: var(--bg); }
+    .close-btn { position: absolute; top: 25px; right: 25px; font-size: 1.8rem; cursor: pointer; color: var(--text2); }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="container">
+    <nav class="sidebar">
+      <div class="logo">CMD</div>
+      <div class="nav-item" onclick="window.open('http://localhost:5190','_blank')">🎯</div>
+      <div class="nav-item">📋</div>
+      <div class="nav-item">⚡</div>
+      <div class="nav-item">📊</div>
+    </nav>
+    <main class="main">
+      <header class="header">
+        <div>
+          <div class="welcome" id="greeting">晚安，指挥官</div>
+          <div class="greeting" id="dateTime">Loading...</div>
+        </div>
+        <button class="btn" onclick="document.getElementById('pomodoroModal').classList.add('show')">🍅 番茄钟</button>
+      </header>
+      <div class="card">
+        <div class="card-title">📊 关键指标</div>
+        <div class="kpi-grid">
+          <div class="kpi-item"><div class="kpi-value">4</div><div class="kpi-label">运行项目</div></div>
+          <div class="kpi-item"><div class="kpi-value">8</div><div class="kpi-label">Cron任务</div></div>
+          <div class="kpi-item"><div class="kpi-value">7</div><div class="kpi-label">SOPs</div></div>
+          <div class="kpi-item"><div class="kpi-value">68%</div><div class="kpi-label">日进度</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">🌐 项目导航</div>
+        <div class="project-grid">
+          <div class="project-card" onclick="window.open('http://localhost:5180','_blank')">
+            <div class="project-status">运行中</div>
+            <div style="font-size:1.8rem">♟️</div>
+            <div style="font-weight:600">五子棋游戏</div>
+            <div style="font-size:0.8rem;color:var(--text2)">动物皮肤版</div>
+          </div>
+          <div class="project-card" onclick="window.open('http://localhost:5173','_blank')">
+            <div class="project-status">运行中</div>
+            <div style="font-size:1.8rem">🏛️</div>
+            <div style="font-weight:600">围棋名人堂</div>
+            <div style="font-size:0.8rem;color:var(--text2)">棋手数据</div>
+          </div>
+          <div class="project-card" onclick="window.open('http://localhost:5185','_blank')">
+            <div class="project-status">运行中</div>
+            <div style="font-size:1.8rem">📋</div>
+            <div style="font-weight:600">战略看板</div>
+            <div style="font-size:0.8rem;color:var(--text2)">待办管理</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📋 任务看板</div>
+        <div class="kanban-board">
+          <div class="kanban-column"><div style="font-size:0.85rem;color:var(--cyan);margin-bottom:12px">待办</div><div class="kanban-item">竞品调研</div><div class="kanban-item">Sabaki</div></div>
+          <div class="kanban-column"><div style="font-size:0.85rem;color:var(--cyan);margin-bottom:12px">进行中</div><div class="kanban-item">仪表盘2.0</div></div>
+          <div class="kanban-column"><div style="font-size:0.85rem;color:var(--cyan);margin-bottom:12px">已完成</div><div class="kanban-item">五子棋</div><div class="kanban-item">知识库</div></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">⚡ 快捷操作</div>
+        <div class="action-list">
+          <div class="action-item" onclick="document.getElementById('pomodoroModal').classList.add('show')"><span>🍅</span><span>番茄钟</span><span>→</span></div>
+          <div class="action-item" onclick="setCountdown()"><span>⏱️</span><span>倒计时</span><span id="countdownDisplay">--:--:--</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">📡 技能投入</div>
+        <div class="radar-container"><canvas id="radarChart"></canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-title">🔥 工作热力图</div>
+        <select id="heatmapSelect" onchange="updateHeatmap()" style="width:100%;padding:8px;background:rgba(0,0,0,0.5);border:1px solid rgba(0,255,242,0.3);border-radius:8px;color:var(--text);margin-bottom:10px;font-family:'Rajdhani'">
+          <option value="coding">开发时间</option>
+          <option value="tasks">任务完成</option>
+          <option value="learning">学习时长</option>
+          <option value="cron">Cron执行</option>
+        </select>
+        <div class="heatmap-grid" id="heatmap"></div>
+      </div>
+      <div class="card">
+        <div class="card-title">💡 灵感暂存</div>
+        <div class="inspiration-list">
+          <div class="inspiration-item">接入KataGo到Sabaki</div>
+          <div class="inspiration-item">健康数据Apple Watch</div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <div class="modal" id="pomodoroModal">
+    <div class="close-btn" onclick="document.getElementById('pomodoroModal').classList.remove('show')">✕</div>
+    <div class="pomodoro-timer" id="pomodoroTimer">25:00</div>
+    <div class="pomodoro-controls">
+      <button class="pomodoro-btn" onclick="startPomodoro()">开始</button>
+      <button class="pomodoro-btn" onclick="pausePomodoro()">暂停</button>
+      <button class="pomodoro-btn" onclick="resetPomodoro()">重置</button>
+    </div>
+  </div>
+  <script>
+    // Time
+    function updateTime() {
+      var h = new Date().getHours();
+      var g = h>=5&&h<12?'早安':h>=12&&h<14?'午安':h>=18&&h<22?'晚安':'夜深了';
+      document.getElementById('greeting').textContent = g + '，指挥官';
+      var n = new Date();
+      document.getElementById('dateTime').textContent = n.getFullYear()+'年'+(n.getMonth()+1)+'月'+n.getDate()+'日 '+n.getHours()+':'+n.getMinutes().toString().padStart(2,'0');
+    }
+    updateTime();
+    setInterval(updateTime, 60000);
+    
+    // Countdown
+    var countdownTarget = new Date('2026-03-01T00:00:00');
+    var countdownInterval = null;
+    function updateCountdown() {
+      var now = new Date();
+      var diff = countdownTarget - now;
+      if (diff > 0) {
+        var d = Math.floor(diff / 86400000);
+        var hr = Math.floor((diff % 86400000) / 3600000);
+        var m = Math.floor((diff % 3600000) / 60000);
+        var s = Math.floor((diff % 60000) / 1000);
+        document.getElementById('countdownDisplay').textContent = d + '天 ' + hr + ':' + m.toString().padStart(2,'0') + ':' + s.toString().padStart(2,'0');
+      }
+    }
+    function setCountdown() {
+      var input = prompt('请输入目标日期 (格式: 2026-03-01 或 YYYY-MM-DD):', '2026-03-01');
+      if (input) {
+        countdownTarget = new Date(input + 'T00:00:00');
+        updateCountdown();
+      }
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+    
+    // Radar - Auto load
+    new Chart(document.getElementById('radarChart'), {
+      type: 'radar',
+      data: { labels: ['开发','沟通','调研','设计','测试','文档'], datasets: [{ data: [85,60,45,70,30,55], backgroundColor: 'rgba(0,255,242,0.2)', borderColor: '#00fff2', pointBackgroundColor: '#00fff2' }] },
+      options: { scales: { r: { beginAtZero: true, max: 100, ticks: {display:false}, grid: {color:'rgba(255,255,255,0.1)'}, pointLabels: {color:'#a0a0b0',font:{size:10}}}}, plugins: { legend: {display:false} } }
+    });
+    
+    // Heatmap
+    var heatmapShown = false;
+    var heatmapData = {
+      coding: [3,5,2,6,4,7,3,5,2,4,6,3,5,7,4,2,6,3,5,4,7,3,6,4,5,3,7,2,6,4,5,3,6,4,7,3,5,6,4,2,7,3,5,6,4,3,7,5,6,4,3,5],
+      tasks: [2,3,1,4,2,3,1,2,4,1,3,2,4,3,1,2,3,1,4,2,3,1,2,4,3,1,2,3,4,1,2,3,2,4,3,1,2,3,1,4,2,3,1,2,4,3,1,2,3],
+      learning: [1,2,0,3,1,2,0,1,2,0,3,1,2,3,0,1,2,1,3,0,2,1,2,3,1,0,2,1,3,0,2,1,2,3,0,1,2,1,3,0,2,1,2,3,1,0,2,1,3],
+      cron: [8,8,8,7,8,8,6,8,8,8,7,8,8,8,6,7,8,8,8,7,8,8,6,8,8,7,8,8,6,7,8,8,8,7,8,8,6,8,8,7,8,8,6,7,8,8,8,7,8]
+    };
+    function updateHeatmap() {
+      var type = document.getElementById('heatmapSelect').value;
+      var data = heatmapData[type];
+      var html = '';
+      for (var w = 0; w < 52; w++) {
+        html += '<div class="heatmap-week">';
+        for (var d = 0; d < 7; d++) {
+          var idx = w * 7 + d;
+          var val = data[idx] || 0;
+          var lvl = val === 0 ? 0 : Math.min(5, Math.ceil(val / 2));
+          html += '<div class="heatmap-day" style="background:rgba(57,255,20,'+(lvl * 0.2)+')"></div>';
+        }
+        html += '</div>';
+      }
+      document.getElementById('heatmap').innerHTML = html;
+      heatmapShown = true;
+    }
+    updateHeatmap();
+    
+    // Pomodoro
+    var pomodoroTime = 25 * 60;
+    var pomodoroInterval = null;
+    function updatePomodoro() {
+      var m = Math.floor(pomodoroTime / 60);
+      var s = pomodoroTime % 60;
+      document.getElementById('pomodoroTimer').textContent = m.toString().padStart(2,'0') + ':' + s.toString().padStart(2,'0');
+    }
+    function startPomodoro() {
+      if (pomodoroInterval) return;
+      pomodoroInterval = setInterval(function() {
+        if (pomodoroTime > 0) { pomodoroTime--; updatePomodoro(); }
+        else { clearInterval(pomodoroInterval); pomodoroInterval = null; alert('时间到！'); }
+      }, 1000);
+    }
+    function pausePomodoro() { clearInterval(pomodoroInterval); pomodoroInterval = null; }
+    function resetPomodoro() { clearInterval(pomodoroInterval); pomodoroInterval = null; pomodoroTime = 25 * 60; updatePomodoro(); }
+    
+    // Kanban
+    document.querySelectorAll('.kanban-column').forEach(function(col) {
+      new Sortable(col, { group: 'kanban', animation: 150 });
+    });
+  </script>
+</body>
+</html>

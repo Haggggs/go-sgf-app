@@ -1,11 +1,20 @@
 {
   "projects": [
     {
-      "name": "个人仪表盘",
-      "folder": "dashboard",
-      "port": 5190,
+      "name": "个人仪表盘v2",
+      "folder": "dashboard/v2",
+      "port": 5191,
       "icon": "🎯",
-      "desc": "控制台",
+      "desc": "赛博朋克风格 - 开发中",
+      "status": "v2-beta",
+      "category": "web"
+    },
+    {
+      "name": "围棋打谱",
+      "folder": "go-sgf-app",
+      "port": 5197,
+      "icon": "🧱",
+      "desc": "SGF棋谱导入与复盘",
       "status": "running",
       "category": "web"
     },

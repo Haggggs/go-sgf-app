@@ -1,0 +1,15 @@
+{
+  "project": "仪表盘2.0",
+  "phase": "Phase 2",
+  "lastUpdated": "2026-02-27",
+  "features": [
+    {"name": "F型布局+侧边栏", "status": "done"},
+    {"name": "赛博朋克风格", "status": "done"},
+    {"name": "毛玻璃卡片", "status": "done"},
+    {"name": "拖拽看板", "status": "done"},
+    {"name": "番茄钟", "status": "done"},
+    {"name": "雷达图", "status": "done"},
+    {"name": "Command Palette", "status": "done"},
+    {"name": "专注模式", "status": "pending"}
+  ]
+}

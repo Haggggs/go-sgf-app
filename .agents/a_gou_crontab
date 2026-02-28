@@ -1,0 +1,23 @@
+# 阿狗健康管家 - Cron任务配置
+# 创建: 2026-02-25
+
+# 1. 早安问候 + 健康数据收集 (8:00)
+0 8 * * * /Users/galthran2027/.openclaw/workspace/agents/a_gou_cron.sh "morning"
+
+# 2. 上午运动提醒 (9:30)
+30 9 * * * /Users/galthran2027/.openclaw/workspace/agents/a_gou_cron.sh "exercise_morning"
+
+# 3. 午间饮食建议 (12:00)
+0 12 * * * /Users/galthran2027/.openclaw/workspace/agents/a_gou_cron.sh "lunch"
+
+# 4. 下午运动提醒 (16:00)
+0 16 * * * /Users/galthran2027/.openclaw/workspace/agents/a_gou_cron.sh "exercise_afternoon"
+
+# 5. 晚间健康总结 (20:00)
+0 20 * * * /Users/galthran2027/.openclaw/workspace/agents/a_gou_cron.sh "evening"
+
+# 6. 每周健康报告 (周日21:00)
+0 21 * * 0 /Users/galthran2027/.openclaw/workspace/agents/a_gou_cron.sh "weekly"
+
+# 7. 医学文献推送 (每天10:00)
+0 10 * * * /Users/galthran2027/.openclaw/workspace/agents/a_gou_cron.sh "medical_news"
