@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>围棋打谱 - 简单版</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: system-ui, sans-serif; background: #1a1a2e; min-height: 100vh; color: #eee; display: flex; flex-direction: column; align-items: center; padding: 20px; }
+    h1 { color: #00fff2; margin-bottom: 20px; }
+    .controls { margin-bottom: 20px; display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+    .btn { padding: 10px 16px; border: 1px solid #00fff2; background: transparent; color: #00fff2; border-radius: 4px; cursor: pointer; font-size: 14px; }
+    .btn:hover { background: #00fff2; color: #1a1a2e; }
+    #board { background: #deb887; border: 3px solid #8b4513; cursor: pointer; }
+    .status { margin-top: 15px; display: flex; gap: 30px; }
+    .status span { font-size: 16px; }
+  </style>
+</head>
+<body>
+  <h1>🏁 围棋打谱</h1>
+  <div class="controls">
+    <button class="btn" onclick="importSGF()">📥 导入SGF</button>
+    <button class="btn" onclick="exportSGF()">📤 导出SGF</button>
+    <button class="btn" onclick="undo()">↩️ 悔棋</button>
+    <button class="btn" onclick="clearBoard()">🗑️ 清空</button>
+  </div>
+  <canvas id="board" width="570" height="570"></canvas>
+  <div class="status">
+    <span>🔴 黑: <span id="black">0</span></span>
+    <span>⚪ 白: <span id="white">0</span></span>
+    <span>当前: <span id="turn">黑棋</span></span>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('board');
+    const ctx = canvas.getContext('2d');
+    const SIZE = 19;
+    const CELL = 30;
+    const PADDING = 15;
+    let board = Array(SIZE).fill(0).map(() => Array(SIZE).fill(0));
+    let moves = [];
+    let color = 1;
+
+    function draw() {
+      // Background
+      ctx.fillStyle = '#deb887';
+      ctx.fillRect(0, 0, 570, 570);
+      
+      // Grid
+      ctx.strokeStyle = '#000';
+      ctx.lineWidth = 1;
+      for (let i = 0; i < SIZE; i++) {
+        ctx.beginPath();
+        ctx.moveTo(PADDING, PADDING + i * CELL);
+        ctx.lineTo(PADDING + (SIZE - 1) * CELL, PADDING + i * CELL);
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.moveTo(PADDING + i * CELL, PADDING);
+        ctx.lineTo(PADDING + i * CELL, PADDING + (SIZE - 1) * CELL);
+        ctx.stroke();
+      }
+      
+      // Stars
+      const stars = [3, 9, 15];
+      for (let i of stars) {
+        for (let j of stars) {
+          ctx.beginPath();
+          ctx.arc(PADDING + i * CELL, PADDING + j * CELL, 4, 0, Math.PI * 2);
+          ctx.fillStyle = '#000';
+          ctx.fill();
+        }
+      }
+      
+      // Stones
+      for (let i = 0; i < SIZE; i++) {
+        for (let j = 0; j < SIZE; j++) {
+          if (board[i][j]) drawStone(i, j, board[i][j]);
+        }
+      }
+      
+      // Last move
+      if (moves.length > 0) {
+        const m = moves[moves.length - 1];
+        if (m.x >= 0) {
+          ctx.beginPath();
+          ctx.arc(PADDING + m.x * CELL, PADDING + m.y * CELL, 6, 0, Math.PI * 2);
+          ctx.strokeStyle = m.color === 1 ? '#fff' : '#000';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+      }
+    }
+    
+    function drawStone(x, y, c) {
+      const cx = PADDING + x * CELL;
+      const cy = PADDING + y * CELL;
+      ctx.beginPath();
+      ctx.arc(cx, cy, 13, 0, Math.PI * 2);
+      const grad = ctx.createRadialGradient(cx - 3, cy - 3, 2, cx, cy, 13);
+      grad.addColorStop(0, c === 1 ? '#444' : '#fff');
+      grad.addColorStop(1, c === 1 ? '#111' : '#ddd');
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+    
+    function play(x, y) {
+      if (board[x][y]) return;
+      board[x][y] = color;
+      moves.push({x, y, color});
+      color = color === 1 ? 2 : 1;
+      draw();
+      updateStatus();
+    }
+    
+    canvas.onclick = (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = Math.round((e.clientX - rect.left - PADDING) / CELL);
+      const y = Math.round((e.clientY - rect.top - PADDING) / CELL);
+      if (x >= 0 && x < SIZE && y >= 0 && y < SIZE) play(x, y);
+    };
+    
+    function undo() {
+      if (!moves.length) return;
+      const m = moves.pop();
+      if (m.x >= 0) board[m.x][m.y] = 0;
+      color = m.color;
+      draw();
+      updateStatus();
+    }
+    
+    function clearBoard() {
+      board = Array(SIZE).fill(0).map(() => Array(SIZE).fill(0));
+      moves = [];
+      color = 1;
+      draw();
+      updateStatus();
+    }
+    
+    function updateStatus() {
+      let b = 0, w = 0;
+      for (let i = 0; i < SIZE; i++) {
+        for (let j = 0; j < SIZE; j++) {
+          if (board[i][j] === 1) b++;
+          if (board[i][j] === 2) w++;
+        }
+      }
+      document.getElementById('black').textContent = b;
+      document.getElementById('white').textContent = w;
+      document.getElementById('turn').textContent = color === 1 ? '黑棋' : '白棋';
+    }
+    
+    function importSGF() {
+      const sgf = prompt('粘贴SGF内容:');
+      if (!sgf) return;
+      clearBoard();
+      const re = /;([BW])\[([a-s]{2})\]/g;
+      let m;
+      while ((m = re.exec(sgf)) !== null) {
+        const c = m[1] === 'B' ? 1 : 2;
+        const x = m[2].charCodeAt(0) - 97;
+        const y = m[2].charCodeAt(1) - 97;
+        if (x >= 0 && x < SIZE && y >= 0 && y < SIZE) {
+          board[x][y] = c;
+          moves.push({x, y, color: c});
+          color = c === 1 ? 2 : 1;
+        }
+      }
+      draw();
+      updateStatus();
+      alert('导入 ' + moves.length + ' 手');
+    }
+    
+    function exportSGF() {
+      if (!moves.length) return alert('没有棋谱');
+      let s = '(;FF[4]GM[1]SZ[19]';
+      for (const m of moves) {
+        if (m.x >= 0) s += `;${m.color === 1 ? 'B' : 'W'}[${String.fromCharCode(97 + m.x)}${String.fromCharCode(97 + m.y)}]`;
+      }
+      s += ')';
+      prompt('SGF:', s);
+    }
+    
+    draw();
+  </script>
+</body>
+</html>
