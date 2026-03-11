@@ -1,0 +1,1 @@
+*/30 * * * * /usr/bin/python3 /Users/galthran2027/.openclaw/workspace/.agents/stock_monitor.py

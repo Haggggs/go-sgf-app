@@ -1,0 +1,15 @@
+[Unit]
+Description=MiniMax MCP Server
+After=network.target
+
+[Service]
+Type=simple
+Environment="MINIMAX_API_KEY=sk-cp-你的密钥"
+Environment="MINIMAX_MCP_BASE_PATH=/root/.openclaw/minimax-output"
+Environment="MINIMAX_API_HOST=https://api.minimaxi.com"
+ExecStart=/root/.local/bin/uvx minimax-coding-plan-mcp --transport stdio
+Restart=always
+User=root
+
+[Install]
+WantedBy=multi-user.target

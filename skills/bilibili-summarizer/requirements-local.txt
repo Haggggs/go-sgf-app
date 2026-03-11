@@ -1,0 +1,5 @@
+# Local offline ASR dependencies (preferred backend)
+faster-whisper>=1.0.0
+
+# Optional: openai-whisper can be used manually, but this skill does not call it directly
+# openai-whisper>=20231117

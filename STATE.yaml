@@ -1,0 +1,53 @@
+# STATE.yaml - 项目协调文件
+
+project: 用户目标协作
+updated: 2026-03-07T08:45:00Z
+
+# 团队成员状态
+team:
+  - name: Devi
+    role: CEO
+    status: active
+    notes: "统筹协调，任务分配"
+
+  - name: amaoworker
+    role: 技术
+    status: active
+    notes: "代码开发，技术实现"
+
+  - name: agou
+    role: 健康
+    status: active
+    notes: "健康数据，运动计划"
+
+# 任务列表
+tasks:
+  - id: health-search-001
+    name: 搜索高血压/冠心病最新信息
+    status: done
+    owner: agou
+    started: 2026-03-07T08:40:00Z
+    completed: 2026-03-07T08:44:00Z
+    output: "~/clawd/workspace/knowledge/2026-03-07/agou-report.md"
+
+  - id: tech-script-001
+    name: 创建每日问候脚本
+    status: done
+    owner: amaoworker
+    started: 2026-03-07T08:40:00Z
+    completed: 2026-03-07T08:44:00Z
+    output: "~/clawd/workspace/scripts/daily_greeting.py"
+
+# 待执行操作
+next_actions:
+  - "Devi 汇总结果给用户"
+
+---
+
+## 协作规则
+
+1. 健康任务 → 分配给 agou
+2. 技术任务 → 分配给 amaoworker
+3. 其他任务 → Devi 自己处理
+4. 完成后子Agent主动汇报
+5. Devi 定期汇总给用户

@@ -1,0 +1,25 @@
+{
+  "date": "2026-03-08",
+  "total_score": 16.5,
+  "sentiment": "极端恐慌",
+  "components": {
+    "price_score": 22.0,
+    "fund_score": 21,
+    "risk_score": 10,
+    "liquid_score": 8
+  },
+  "raw_data": {
+    "zt_count": 50,
+    "dt_count": 10,
+    "up_count": 3000,
+    "down_count": 1500,
+    "north_flow": 50,
+    "margin_buy": 80,
+    "etf_flow": 30,
+    "pc_ratio": 0.8,
+    "ivix": 20,
+    "volume": 15000,
+    "turnover": 2,
+    "limit_concentration": 15
+  }
+}

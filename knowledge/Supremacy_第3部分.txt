@@ -1,0 +1,3105 @@
+boasted about how they were already using it to draft their emails or other
+work-related documents to make themselves more productive.
+Naturally, that sparked a new wave of press articles about whether
+ChatGPT would replace humans. Altman went on a publicity tear to address
+all the excitement and meet people’s concerns head-on via podcasts,
+newspapers, and other news publications. Yes, he said, this was probably
+going to replace jobs—think copy writers, customer service operators, and
+even software developers—but that didn’t mean ChatGPT and the technology
+underpinning it would replace human work altogether.
+“Some jobs are going to go away,” Altman said bluntly in one interview.
+“There will be new, better jobs that are difficult to imagine today.” This was
+met with a quiet resignation among the press and general public, because
+historic shifts like the Industrial Revolution had shown that technology could
+indeed bring painful changes to employment. And generative AI systems like
+ChatGPT weren’t flash-in-the-pan fads like crypto. ChatGPT was useful.
+People were already ginning up high school essays, brainstorming business
+plans, and conducting marketing research with it.
+Inside OpenAI, staff consoled themselves that the future would be worth
+it, arguing that the transition to machine-operated work and factories during
+the Industrial Revolution had also led to new jobs and better standards of
+living. But a divide was also growing between OpenAI employees who were
+focused on product development and those focused on safety, who were
+struggling to monitor the soaring incoming traffic on ChatGPT for abusive
+queries. Believing they were taking significant steps toward AGI, Ilya
+Sutskever began working more closely with the company’s safety team. Even
+so, OpenAI’s product team doubled down on commercializing ChatGPT,
+inviting businesses to pay for access to its underlying technology.
+
+Inside Google, executives recognized that more and more people might
+just go to ChatGPT for information about health issues or product advice—
+among the most lucrative search engine terms to sell ads against—instead of
+Google.
+Google arguably deserved some proper competition. Over the years its
+results page had become cluttered with ads and sponsored links as it tried to
+squeeze as much revenue out of each individual search as it could, even if
+that made its product more unpleasant to use. If it could confuse people about
+what was an ad versus what was an actual search result, it could make more
+money.
+Between 2000 and 2005, Google had marked ads more clearly, giving
+them a blue background and ensuring they only took up one or two links at
+the top of the page. But over the years, it became harder to tell the difference
+between ads and normal web links. The blue background faded to green, then
+to yellow, and then to nothing it all. Ads started taking up more of the page,
+forcing people to scroll for longer to find those proper results. As annoying as
+this was for consumers, Google could get away with it because internet users
+didn’t think they had anywhere else to go. More than 90 percent of online
+searches around the world happened on Google.
+But now, for the first time, Google’s more-than-twenty-year dominance as
+gatekeeper to the web was on shaky ground. For years, its main moneymaker
+had been a system that crawled billions of web pages and indexed and ranked
+them to find the most relevant answers to queries. It then churned out a list of
+links to click through. But ChatGPT offered something more tantalizing for
+busy internet users: a single answer that was based on its own synthesis of all
+that information. No endless scrolling or searching through a maze of ads and
+links. ChatGPT did all that for you.
+Take, for instance, a query about whether condensed milk or evaporated
+milk was better for pumpkin pie. If you asked ChatGPT, you’d get a single
+detailed answer about how condensed milk was probably superior because it
+would lead to a sweeter pie. Google would spit out a long list of links to ads,
+recipes, and articles you’d have to click around and read. The infinite
+possibilities that had once made Google so remarkable were now just a time
+suck. In Silicon Valley, technologists were forever chasing the “frictionless”
+online experience. A frictionless alternative to Google posed a potential
+financial disaster to the company.
+
+Within weeks of ChatGPT’s launch, executives at Google issued a code
+red inside the company. The company had been caught on its heels and badly.
+Since 2016, Chief Executive Sundar Pichai had been calling Google “AIfirst.” So how had a little company with fewer than two hundred AI
+researchers developed something better than what Google had with nearly
+five thousand? The threat was made more serious by OpenAI’s close ties
+with the deep-pocketed Microsoft.
+Google already had LaMDA, the older language model that its engineer
+had thought was sentient. But its executives were in a predicament. What if
+they released a competitor to ChatGPT and people started using that instead
+of Google search? That meant they wouldn’t click around on the ads,
+sponsored links, and other websites that used Google’s ad network and drove
+its profits.
+More than 80 percent of Alphabet’s $258 billion in 2021 revenue had
+come from advertising, with much of that coming from pay-per-click ads that
+people reached by using its search engine. All those ads that were clogging
+up Google’s search results had become critical to its business. It couldn’t just
+change the status quo. “The goal of Google search is to get you to click on
+links, ideally ads,” says Sridhar Ramaswamy, who ran Google’s ads and
+commerce business between 2013 and 2018. “All other text on the page is
+just filler.”
+Google had for years been taking a cautious, almost fearful approach to
+new technology. It “didn’t move” unless something was a billion-dollar
+business, and it certainly didn’t want to mess with its own ads business that
+made nearly $260 billion a year.
+“It gets harder as you get bigger,” Ramaswamy says. “At Google, the size
+of the ad team was typically four to five times the size of the organic search
+team. To start a product that is the antithesis of the core model is really hard
+to get done in reality.”
+But now Google executives didn’t have much choice. In one meeting,
+which was recorded and shared with the New York Times, a manager pointed
+out that smaller companies like OpenAI seemed to have fewer concerns about
+releasing radical new AI tools to the public. Google had to jump in and do the
+same, or it risked becoming a dinosaur. Putting caution aside, everything
+went into high gear.
+Panicked executives told staff working on key products that had at least
+
+one billion users, like YouTube and Gmail, that they had just months to
+incorporate some form of generative AI. Google had been the world’s
+indexing machine for years, processing videos, images, and data, but now it
+had to start creating new data, too, with AI. Making this kind of fundamental
+shift was like trying to drive a spluttering old truck that only ever went
+twenty miles an hour onto a race car track. Executives were so desperate that
+they summoned Google founders Larry Page and Sergey Brin, who had
+resigned as co-CEOs of Alphabet back in 2019, to help figure out a response
+to ChatGPT in a series of emergency meetings.
+Sensing deep insecurity from Google’s leadership, the company’s
+engineering teams delivered. A few months after the launch of ChatGPT,
+managers at YouTube added a feature where video creators on the website
+could generate new film settings or swap outfits, using generative AI. But it
+felt like they were throwing spaghetti at the wall. It was time to bring out
+their secret weapon: LaMDA.
+Pichai sent a company-wide memo telling his employees to test out a new
+chatbot that they would soon release to the public and rewrite any answers
+that they deemed bad. He then published a blog post on February 6, 2023,
+telling the world that something new was on its way. Under the title “An
+Important Next Step in Our AI Journey,” he wrote, “We’ve been working on
+an experimental conversational AI service, powered by LaMDA, that we’re
+calling Bard.”
+Eager to stay in the lead, Microsoft posted an announcement the following
+day. Bing, its backwater search engine that had a piddling 6 percent share of
+the market for online queries, would soon get a big AI upgrade. OpenAI’s
+latest GPT language model would power Bing to “unlock the joy of
+discovery, feel the wonder of creation, and better harness the world’s
+knowledge.” Translation: it could do what ChatGPT was already doing but
+with certain advancements that only Microsoft knew about.
+This breathless race to launch was wowing the world, until a few close
+watchers noticed some glitches. Google had posted examples of clever
+answers from Bard and Microsoft from Bing. But when a few journalists
+double-checked some of those answers, it turned out they were wrong. In a
+launch video shown by Pichai, Bard botched a historical fact about the James
+Webb telescope, while Bing misstated some earnings numbers from retailer
+The Gap.
+
+The chatbots weren’t just hallucinating facts but suffering from some kind
+of mood disorder too. Not long after Microsoft’s announcement, New York
+Times writer Kevin Roose published a column about an unsettling two-hour
+conversation he’d held with Bing late one night, where Microsoft’s new
+search engine turned chatbot confessed its love for the writer and insisted that
+“you’re not happily married.” Roose wrote that the encounter had given him
+a “foreboding feeling that A.I. had crossed a threshold, and that the world
+would never be the same.”
+For Microsoft’s Nadella, all this hype and attention to Bing translated into
+a delicious opportunity to gloat. He told one interviewer that he’d been
+waiting for years for the chance to challenge Google’s dominance of search
+and that now Bing could finally pull it off. “And I want people to know that
+we made them dance,” he added.
+From the outset, none of this made sense. Google had done everything
+early. Its researchers had invented the transformer, and they had created the
+sophisticated language model LaMDA years before GPT-4. Its own AI lab,
+DeepMind, had set off on a mission to build AGI five years before OpenAI
+had even been founded to do the same. Yet Google was now racing to catch
+up.
+Its lumbering bureaucracy and fear of disrupting its business and
+reputation had caused a deep-set inertia. Paradoxically, that had protected the
+world from some of the risks that OpenAI had now introduced, risks that
+were most likely to impact minority groups and put a cleaver to large swathes
+of jobs.
+OpenAI’s big splash also called into question DeepMind’s work over the
+past thirteen years. And it rattled Hassabis. Weeks after ChatGPT’s release,
+he told staff in an all-hands meeting that DeepMind shouldn’t become the
+“Bell Labs of AI,” a place that invented everything but saw its ideas
+commercialized by others, a former employee remembers.
+Meanwhile, no one was asking where AGI was. But they were asking
+where the useful, humanlike AI was. DeepMind had managed to create AI
+systems that could beat human champions at Go and other games, but
+OpenAI’s ability to create a system that could simply write an email was
+somehow more impressive.
+The scientific strategy that Demis Hassabis had been chasing was starting
+to look insular. Hassabis had sought to build AGI through games and
+
+simulations and measured the success of his company’s work through awards
+and the prestige of publishing papers in scientific journals. OpenAI’s
+approach to AI had been driven by engineering principles and scaling
+existing technology as much as possible. DeepMind’s had been more
+academic, publishing research papers about the AlphaGo gaming system and
+AlphaFold, a novel approach to predicting how proteins fold in the human
+body.
+AlphaFold was born out of a hackathon—or a collaborative programming
+event—at DeepMind in 2016, before turning into one of the company’s most
+promising projects. Hassabis had dreamed of using AGI to solve big global
+problems like cancer, and it seemed like he finally had an AI system that
+could do something like that.
+When amino acids in our cells fold up into specific 3D shapes, they
+become proteins, and badly folded proteins can lead to diseases. AlphaFold
+was an AI program that predicted what those 3D shapes would look like
+when they folded up, and DeepMind believed that could help scientists better
+understand what kinds of chemical reactions might affect those proteins,
+aiding drug discovery.
+Hassabis made it an urgent priority for DeepMind to win a global
+competition for protein folding called CASP in 2019 and 2020. “We need to
+double down and go as fast as possible from here,” he told his staff in one
+meeting that was captured in a video documentary. “We’ve got no time to
+lose.”
+While Altman measured success with numbers, whether for investments or
+people using a product, Hassabis chased awards. He often told staff that he
+wanted DeepMind to win between three and five Nobel Prizes over the next
+decade, according to people who worked with him.
+DeepMind won at CASP in both 2019 and 2020 and open-sourced its
+protein folding code to scientists in 2021. At the time of writing, more than
+one million researchers across the world had accessed the AlphaFold Protein
+Structure Database, according to DeepMind. But science is a slow process,
+and while Hassabis could one day still win a Nobel, a major discovery using
+his system remains elusive. Some experts are also skeptical that DeepMind’s
+protein shape predictions are accurate enough to reliably identify how drug
+compounds will bind to proteins or that it could save that much time in drug
+discovery.
+
+All told, DeepMind’s biggest projects had garnered lots of prestige but
+made relatively little impact on the real world. It had insisted on training AI
+in fully simulated environments, where physics and other details could be
+precisely designed and fully observed. That was how it built AlphaGo, by
+programming it to play millions of games against itself in simulation, and
+AlphaFold, which used simulations of protein folding.
+Training on real-world data—as OpenAI had done by scraping billions of
+words from the internet—was messy and noisy. It left them open to scandal,
+as Hassabis had learned through the hospitals project. But DeepMind’s selfcontained approach also meant it was harder to build AI systems that people
+could use in the real world.
+Hassabis had become so focused on the virtual worlds of his AI systems
+and on chasing recognition that he missed the revolution in language models.
+Now he had to follow in Altman’s footsteps. Google executives told
+DeepMind to start working on a series of large language models that would
+be even better than LaMDA. They called the new system Gemini, and
+DeepMind imbued it with the strategic planning techniques that AlphaGo had
+developed.
+To help move things along more quickly, Pichai made another drastic
+move. He merged the two rival AI divisions, DeepMind and Google Brain,
+and called them Google DeepMind. (Staff called the new unit GDM for
+short.) Having spent years competing with each other to hire top researchers
+and fighting for more computing power, the two units also had completely
+different cultures. While Google Brain was closer to the mothership and
+worked directly on improving Google products, DeepMind was independent
+to the point of being aloof—its staff wore badges that gave them access to
+other Google buildings, but Google staff couldn’t get into DeepMind’s, for
+instance.
+To the surprise of many, Pichai picked Hassabis to run the combined unit.
+Jeff Dean, Google’s most revered engineer who oversaw AI research at the
+rest of the company, had seemed like the more likely candidate. Instead, the
+former game designer and simulation obsessive, the guy who had spent years
+trying to split away, was now leading Google’s big project to protect its lead
+in web search. Politically he was wielding more power than ever before, and
+by controlling more of Google, he could control more of DeepMind again
+too.
+
+“Demis’s profile and influence in Google is much more now than it was a
+few years ago,” says Shane Legg. “Instead of becoming a bit more
+independent, we became integral to Google itself. It’s critical for us and our
+mission that Google is successful.
+“That wasn’t obvious to me a few years ago,” he adds. “I thought we
+might need a bit more independence. In hindsight, I think what actually
+happened may be better.”
+When Hassabis announced the merger with Google Brain to DeepMind
+staffers, he told them in an email that the units were joining forces because
+AGI had the potential to “drive one of the greatest social, economic and
+scientific transformations in history.”
+In reality, they were merging to help a panicked Google beat a business
+rival, just as OpenAI’s mission to benefit humanity (without “financial
+pressure”) had shifted toward serving the interests of Microsoft. The socalled mission drift that was so common in Silicon Valley, as it had been with
+WhatsApp, was happening to technology that could have far greater influence
+on society. OpenAI tried to address that in July 2023, when it announced that
+Ilya Sutskever would lead its new Superalignment Team. Within four years,
+the company said, Sutskever’s researchers would figure out how to control
+AI systems as they became smarter than humans.
+But OpenAI still had a glaring problem. It was sidestepping the need for
+transparency, and more broadly, it was getting harder to hear the voices
+calling for more scrutiny of large language models. Gebru, Mitchell, and
+Bender, whose notorious research paper had finally drawn attention to the
+risks, were still trying to warn the public about how those models, and
+generative AI more generally, could perpetuate stereotypes. Unfortunately,
+governments and policymakers were paying more attention to a well-financed
+group of louder voices: the AI doomers.
+
+CHAPTER 14
+A Vague Sense of Doom
+Sam Altman had set off several different races when he launched ChatGPT.
+The first was obvious: Who would bring the best large language model to
+market first? The other was taking place in the background: Who would
+control the narrative about AI?
+In March 2023, a few weeks after Microsoft and Google made their hasty
+launches of Bing and Bard, Eliezer Yudkowsky wrote a two-thousand-word
+column in Time magazine about where AI was headed, painting a terrifying
+picture of a future with more intelligent machines.
+“Many researchers steeped in these issues, including myself, expect that
+the most likely result of building a superhumanly smart AI, under anything
+remotely like the current circumstances, is that literally everyone on Earth
+will die,” he wrote.
+That same month, an open letter signed by Elon Musk and other
+technology leaders called for a six-month “pause” on AI research because of
+the risks to humanity. “Should we develop nonhuman minds that might
+eventually outnumber, outsmart, obsolete and replace us?” said the letter,
+which was put together by Jaan Tallinn’s Future of Life Institute. “Should we
+risk loss of control of our civilization?” The letter, which had nearly thirtyfour thousand signatories, grabbed headlines around the world from news
+outlets including Reuters, Bloomberg, the New York Times, and the Wall
+Street Journal.
+Further breathless coverage was given to two AI researchers, deemed
+“godfathers” of AI—Geoffrey Hinton and Yoshua Bengio—after they
+warned the press about AI’s existential threat to the human race. Bengio said
+he felt “lost” over his life’s work, and Hinton said he regretted some of his
+research.
+“The idea that this stuff could actually get smarter than people—a few
+
+people believed that,” he told the New York Times. “But most people thought
+it was way off. And I thought it was way off. I thought it was 30 to 50 years
+or even longer away. Obviously, I no longer think that.… I don’t think they
+should scale this up more until they have understood whether they can
+control it.”
+AI’s biggest names all seemed to be saying the same thing: AI
+development was moving too fast and could spin out of control in a
+catastrophic way. The idea of an extinction threat from AI was becoming a
+fixture in public discourse, so much so that you could bring it up with your
+in-laws at dinner and they’d be nodding along at its importance. The
+mainstream public found themselves entranced by the idea that we could
+have machine overlords that went rogue. By late 2023, about 22 percent of
+Americans believed that AI would cause human extinction in the next fifty
+years, according to a poll of about 2,444 US adults by market research firm
+Rethink Priorities.
+Yet all this talk of doom had a paradoxical effect on the business of AI
+itself: it was booming. Funding for start-ups that built generative AI products
+soared in 2023 to more than $21 billion, from about $5 billion a year earlier,
+according to Pitchbook, a market research firm.
+The implicit message of rogue AI was enticing. If this technology might
+destroy the human race in the future, didn’t that also mean it was powerful
+enough to boost your business now?
+And it seemed like the more Sam Altman talked about the threat of
+OpenAI’s technology—telling Congress, for instance, that tools like
+ChatGPT could “cause significant harm to the world”—the more money and
+attention he attracted. In January 2023, OpenAI secured another investment
+from Microsoft, this time worth $10 billion, in exchange for granting the
+software giant a 49 percent stake in the firm. Microsoft was now as close as
+you could get to controlling OpenAI outright.
+Anthropic, the new company that Dario Amodei and a group of other
+researchers from OpenAI had funded, were also attracting big investments.
+By late 2023, it had accepted a $2 billion investment from Google and a $1.3
+billion investment from Amazon. Within a year, its value had quadrupled to
+more than $20 billion. It seemed that making super AI that was supersafe
+could also make you supervaluable. Behind the scenes, Anthropic wanted to
+raise as much as $5 billion to enter more than a dozen industries and
+
+challenge OpenAI, according to company documents obtained by
+TechCrunch. “These models could begin to automate large portions of the
+economy,” Anthropic’s documents said, adding that this was a race in which
+Anthropic could stay ahead for many years if it could build “the best” models
+by 2026.
+Safety-first framing had made Anthropic sound like a nonprofit, with its
+mission to “ensure transformative AI helps people and society flourish.” But
+OpenAI’s smash hit with ChatGPT had shown the world that the companies
+with the grandest plans could also be the most lucrative investments.
+Proclaiming that you were building safer AI had almost become like a dog
+whistle for bigger tech companies who wanted to get in on the game too.
+Anthropic would twist itself in knots to explain this logic. In order to
+figure out how to make AI systems safer, it couldn’t just study the world’s
+most powerful AI systems—it had to build them. Hence the wink and nod to
+large technology companies who were Earth’s sole proprietors of massive
+computing power. As part of Anthropic’s deal with Google, for instance, it
+would get cloud computing credits that would let it build a large language
+model that would rival OpenAI’s.
+In public there were now two different groups of people calling for safer
+AI. There were those like Altman and Amodei who had signed yet another
+open letter stating that “mitigating the risk of extinction from AI should be a
+global priority alongside other societal-scale risks such as pandemics and
+nuclear war.” They came under the umbrella of “AI safety,” painting the
+future threat in vague terms and rarely spelling out what rogue AI systems
+would do or when it would happen. They also tended to advocate for lighttouch regulation when they brought those concerns before Congress.
+The other group included those like Timnit Gebru and Margaret Mitchell,
+who’d been agitating for years over the risks that AI already posed to society.
+This “AI ethics” group tended to skew toward women and people of color
+who had firsthand experience of stereotyping and who feared that AI systems
+would continue to perpetuate inequality. Over time, they became increasingly
+outraged by the actions of those in the “AI safety” camp, not least because
+that group was making so much money.
+The funding disparity was stark. The ethics side was often scrambling for
+cash. Groups like the European Digital Rights Initiative, a twenty-one-yearold network of nonprofit groups that campaigned against facial recognition
+
+and biased algorithms, had an annual budget of just $2.2 million in 2023.
+Similarly, the AI Now Institute in New York, which scrutinized how AI was
+used in healthcare and the criminal justice system, had a budget of less than
+$1 million.
+Groups that were focused on AI “safety” and the extinction threat got far
+more funding, often via billionaire benefactors. The Future of Life Institute, a
+Cambridge, Massachusetts–based nonprofit that studied how best to stop AI
+from getting access to weapons, got $25 million from crypto magnate Vitalik
+Buterin in 2021. That single grant was bigger than the combined annual
+budgets of all the AI ethics groups at the time.
+Open Philanthropy, the charitable vehicle of Facebook billionaire Dustin
+Moskovitz, has sprinkled a number of multimillion-dollar grants to AI safety
+work over the years, including a $5 million donation to the Center for AI
+Safety in 2022 and an $11 million donation to Berkeley’s Center for HumanCompatible AI.
+All told, Moskovitz’s charity has been the biggest donor to AI safety, by
+virtue of the near $14 billion fortune that he and his wife, Cari Tuna, plan to
+mostly give away. That includes a $30 million donation to OpenAI when it
+first established itself as a nonprofit.
+Why has so much money gone to engineers tinkering on larger AI systems
+on the pretext of making them safer in the future, and so little to researchers
+trying to scrutinize them today? The answer partly comes down to the way
+Silicon Valley became fixated on the most efficient way to do good and the
+ideas spread by a small group of philosophers at Oxford University, England.
+Back in the 1980s, an Oxford philosopher, Derek Parfit, started writing
+about a new kind of utilitarian ethics, one that looked far into the future.
+Imagine, he said, that you left a broken bottle on the ground and one hundred
+years later, a child cuts their foot on it. They might not yet be born, but you
+would shoulder the same burden of guilt as if that child was injured today.
+“His very simple basic thought is that morally, future people are as
+important as present people,” says David Edmonds, who wrote a 2023
+biography about Parfit. “Imagine these three scenarios. A, there’s peace. B,
+7.5 billion of the 8 billion people in the world are exterminated in a war. And
+C, everyone is killed. Most people’s intuition is that the gap between A and B
+is much bigger than the gap between B and C. But Parfit says that’s wrong.
+The gap between B and C is much more significant than the gap between A
+
+and B. If you wipe out the whole of humanity, you wipe out all future
+generations.”
+Here’s one way to quantify that. Mammals have an average species “life
+span” of about one million years, and humans have been around for about
+two hundred thousand years. That theoretically gives us another eight
+hundred thousand years on the planet. If the current world population
+stabilizes at eleven billion people, based on United Nations projections for
+the end of this century, and the average life span rises to eighty-eight years,
+that could mean, according to one estimate, that another one hundred trillion
+people have yet to live in the future.
+To help visualize those numbers, imagine a small dinner knife and a
+solitary pea are sitting on your dining room table. The knife represents the
+number of people who have already lived and died in the past. The pea is
+everyone who is alive today. The surface of the dining table is the number of
+people who have yet to live—and it could be much bigger, if humans prove
+themselves to be longer-lasting than your typical mammalian species.
+In 2009, an Australian philosopher named Peter Singer expanded on
+Parfit’s work with a book called The Life You Can Save. Here now was a
+solution: wealthy people should not just donate money based on what felt
+right but use a more rational approach to maximize the impact of their
+charitable giving and help as many people as possible. By helping many of
+those yet-to-be-born people in the future, you could be even more virtuous.
+These ideas started to make the leap from academic papers to the real
+world and form the basis of an ideology in 2011, when a twenty-four-yearold Oxford philosopher named Will MacAskill cofounded a group called
+80,000 Hours. The number referred to the average hours a person works in
+their lifetime, and the organization targeted college campuses in the United
+States, advising young university graduates on careers that would have the
+greatest moral impact. It often steered the technically minded ones toward AI
+safety work. But the group also encouraged graduates to pick careers that
+paid the highest salaries, allowing them to donate as much money as possible
+to high-impact causes.
+MacAskill and his young team eventually reincorporated themselves as
+the Center for Effective Altruism and a new credo was born. The driving idea
+behind effective altruism was efficiency. People who lived in wealthy
+countries had an obligation to help those in poorer nations because that’s
+
+where they could have the most bang for their buck. You could help more
+people in Africa through global health charities, for instance, than by
+donating to the poor in America. It was also morally better to spend your time
+earning as much money as possible so that you could be like Dustin
+Moskovitz and give lots of it away. When he gave talks to students,
+MacAskill would show a slide asking if they could do more good as a doctor
+or a banker. His answer was that it was better to become a banker. You might
+be able to save a certain number of lives in Africa as a doctor, but as a banker
+you could hire several doctors to save many more lives.
+This offered graduates a counterintuitive way of looking at all the
+inequalities of modern capitalism. Now there was nothing wrong with a
+system that allowed a handful of humans to become billionaires. By amassing
+unfathomable amounts of wealth, they could help more people!
+The movement picked up its biggest name in 2012, when MacAskill
+reached out to someone whom he hoped to recruit to the cause, an MIT
+student with dark curly hair named Sam Bankman-Fried. The two had coffee,
+and it turned out that Bankman-Fried was already a fan of Peter Singer and
+interested in causes related to animal welfare.
+MacAskill steered Bankman-Fried away from the idea of working directly
+with animal causes and said he could help them much more by going into a
+high-earning field. Bankman-Fried was immediately hooked, according to
+Michael Lewis’s account of his rise and fall in the book Going Infinite.
+“What he said sort of seemed obviously right to me,” Bankman-Fried said in
+the book. He took a job at a quantitative trading firm and eventually founded
+the crypto-currency exchange FTX in 2019.
+Bankman-Fried put effective altruism front and center of that business.
+His cofounders and management team were effective altruists and kept
+MacAskill on as a member of the FTX Future Fund, which would go on to
+give $160 million to effective altruism causes in 2022, some of which were
+directly linked to MacAskill. He frequently talked to the press about giving
+all his money away, and in large posters advertising FTX, he was pictured in
+his trademark T-shirt and cargo shorts, flanked by the words: “I’m in on
+crypto because I want to make the biggest global impact for good.” He
+positioned himself as an ascetic character who, despite his billionaire status,
+drove a Toyota Corolla, lived with roommates, and often looked disheveled.
+Many technologists saw this approach to morality as a breath of fresh air.
+
+When engineers saw a problem, they often solved it formulaically, debugging
+code and optimizing software through constant testing and evaluation. Now
+you could also quantify moral dilemmas, almost like they were math. People
+in effective altruism circles sometimes talked about maximizing the effect of
+a charitable act by focusing on “expected value,” a number you got by
+multiplying the value of an outcome by the probability that it would occur.
+As effective altruism took greater hold in Silicon Valley, its focus shifted
+from buying cheap malaria nets and helping as many people as possible in
+Africa, to issues with a more science fiction flavor. Elon Musk, who tweeted
+that MacAskill’s 2022 book was a “close match for my philosophy,” had
+wanted to send people to Mars to ensure the long-term survival of humans.
+And as artificial intelligence systems became more sophisticated, it made
+sense to keep it from going rogue and wiping out humanity too. Many of the
+staff at OpenAI, Anthropic, and DeepMind were effective altruists.
+Acting on the extinction risk of AI is a rational calculation. Even if there is
+only a 0.00001 percent risk that AI might extinguish humanity, that cost is so
+big it is essentially infinite. If you multiply tiny odds with an infinite cost,
+you still get a problem that is infinitely large. This rationale is all the more
+potent if you believe, as some AI safety advocates do, that computers of the
+future will host the conscious minds of billions of people and also create new
+forms of sentient, digital lives. Those one hundred trillion people who have
+yet to live in the future could be a much higher number. Following this kind
+of moral math to the letter, it makes sense to prioritize the tiny possibility of
+having to save more than one hundred trillion physical and digital lives from
+destruction. Global poverty is a rounding error by comparison.
+After OpenAI launched in 2015, funding poured into AI extinction causes.
+Moskovitz’s Open Philanthropy increased the number of grants it was giving
+to issues relating to so-called long-termist causes including AI safety
+research, from $2 million in 2015 to more than $100 million in 2021.
+Bankman-Fried had jumped in too. His FTX Future Fund, run by effective
+altruists like Nick Beckstead and MacAskill, pledged to donate $1 billion to
+projects aiming to “improve humanity’s long-term prospects.” When it listed
+the fund’s areas of interest, it started with “the safe development of artificial
+intelligence.”
+When New Yorker magazine profiled life inside the Future Fund, it noted
+that office chitchat at its Berkeley, California, headquarters often veered
+
+toward when an AI apocalypse might happen.
+“What are your timelines?” staff would ask one another. “What’s your
+p(doom)?”
+P stood for probability and the question referred to how people quantified
+the risk of an AI doomsday. Someone with a more optimistic outlook might
+put their p(doom) at 5 percent. Ajeya Cotra, a research analyst at Open
+Philanthropy who helped decide grant-making, told one podcast that hers was
+between 20 and 30 percent.
+Nobody knew Bankman-Fried’s p(doom), but he cared enough about AI
+safety to invest $500 million in Anthropic. His FTX cofounders and fellow
+effective altruists, Nishad Singh and Caroline Ellison, also invested in the
+start-up that had split from OpenAI about a year earlier.
+In early 2022, MacAskill noticed a tweet from Musk, saying that he
+wanted to buy Twitter to save free speech. The Scottish philosopher sent
+Musk a text. At the time, Bankman-Fried was worth $24 billion, making him
+one of the richest effective altruists on earth. But Musk’s $220 billion fortune
+could singlehandedly make effective altruism the world’s biggest
+philanthropic movement.
+MacAskill told Musk that Bankman-Fried also wanted to buy Twitter to
+help make it “better for the world.” Did the two want to combine their
+efforts?
+“Does he have huge amounts of money?” Musk texted back.
+“Depends on how you define ‘huge’!” MacAskill replied, according to
+court documents. MacAskill said Bankman-Fried could contribute as much as
+$8 billion.
+“That’s a start,” Musk replied.
+“Would you like me to introduce you two via text?” MacAskill asked.
+Musk didn’t answer the question. “You vouch for him?” he asked.
+“Very much so!” MacAskill replied. “Very dedicated to making the longterm future of humanity go well.”
+“Ok then sure.”
+“Great!”
+Although Musk eventually connected with Bankman-Fried, they never
+came to a financial agreement, which meant Musk dodged a bullet. Months
+later, FTX collapsed amid rumors that Bankman-Fried had been fraudulently
+transferring client funds inside the company. At trial, prosecutors accused
+
+him of swindling $8 billion from thousands of customers and investors, and
+he faced decades in prison. Having framed himself as an ascetic, it turned out
+Bankman-Fried had been living in a luxurious penthouse in the Bahamas
+while throwing hundreds of millions of dollars at various investments. Now
+much of the money he’d earmarked for effective altruism had gone up in
+smoke, and it also transpired that he hadn’t been that enthusiastic about it
+anyway.
+Soon after FTX’s collapse, Bankman-Fried gave a remarkable interview
+with news site Vox:
+“So the ethics stuff—mostly a front?” the reporter asked.
+“Yeah,” Bankman-Fried replied.
+“You were really good at talking about ethics, for someone who kind of
+saw it all as a game with winners and losers,” the reporter noted.
+“Ya,” said Bankman-Fried. “Hehe. I had to be.”
+FTX’s downfall cast a huge shadow over effective altruism’s reputation
+and became an allegory for some of the movement’s fundamental problems.
+The first was predictable. When people embarked on a mission to do the most
+good while also seeking the most wealth, they were probably making
+themselves more susceptible to corrupt behavior and foolhardy, ego-driven
+judgments. Buying Twitter, for instance, didn’t tick any obvious boxes for
+helping humanity in the long term, but Bankman-Fried was ready to spend as
+much as $8 billion to buy the site with Musk and stand on a pedestal with the
+world’s richest man, as an act of effective altruism.
+After FTX imploded, MacAskill took to Twitter to do damage control: “A
+clear-thinking [effective altruist] should strongly oppose ‘ends justify the
+means’ reasoning,” he tweeted. Yet the movement’s own principles
+incentivized people like Bankman-Fried to reach their goals by whatever
+means necessary, even if that meant exploiting people. It created a myopia
+that affected even an intelligent Oxford academic like MacAskill, who had
+chosen to attach himself to someone running a crypto exchange, knowing full
+well that crypto businesses were speculative at best and a dangerous form of
+gambling at worst.
+Bankman-Fried could rationalize his duplicity because he was working
+toward a bigger goal of maximizing human happiness. Musk could wave off
+his own inhumane actions, from baselessly calling people pedophiles on
+Twitter to alleged widespread racism at his Tesla factories, because he was
+
+chasing bigger prizes, like turning Twitter into a free speech utopia and
+making humans an interplanetary species. And the founders of OpenAI and
+DeepMind could rationalize their growing support for Big Tech firms in
+much the same way. So long as they eventually attained AGI, they would be
+fulfilling a greater good for humanity.
+Technologists like Altman and Hassabis knew that the societal problems
+they hoped to fix with AGI were messy and tangled. That’s why so many of
+them embraced some or all of effective altruism. It offered a simpler, more
+rational path to solving moral problems while allowing them to make as
+much money as possible. Billionaires weren’t the cause of global poverty but
+the solution.
+It also made it easier to disassociate from humanity. A popular phrase in
+effective altruism is “shut up and multiply,” which means that when making
+ethical decisions, you should maximize your output by setting aside personal
+emotions or moral intuitions. For all the devotion to humanity by effective
+altruists, many like Altman emotionally detached themselves from the world
+around them, the better to focus on their mission. Within the effective altruist
+bubble, people worked together, socialized together, funded one another, and
+had romantic relationships together.
+When Open Philanthropy pledged $30 million to OpenAI in 2017, the
+charity was forced to disclose that it was getting technical advice from Dario
+Amodei, who was then a senior engineer at the nonprofit. It also admitted that
+Amodei lived in the same house as Open Philanthropy’s executive director
+Holden Karnofsky. And it further admitted that Karnofsky was engaged to
+Dario’s sister Daniela, who also worked at OpenAI. All of them were
+effective altruists. It was an incestuous circle.
+The movement was insular and increasingly opaque, and so were the AI
+firms like OpenAI, DeepMind, and Anthropic, staffed by many of its
+followers. Probably one of the best things these companies could do to stop
+AI from going rogue was make their AI systems more transparent, as Gebru
+and Mitchell had pushed for. After all, how would future humans stop AI
+from going rogue if they lacked the expertise to scrutinize its mechanics, if
+researchers had been shut out of studying their training data and algorithms
+for decades? In other words, the transparency that AI ethics campaigners
+were pushing for today would also address the extinction threat of tomorrow.
+OpenAI’s argument that it had to remain secretive to stop bad actors from
+
+misusing its technology didn’t hold much water. It had given itself the allclear to launch GPT-2 in November 2019 because it saw “no strong evidence
+of misuse.” If that was true, why not release its training data details? More
+likely because Altman wanted to protect OpenAI from competitors and
+lawsuits. If OpenAI became more transparent, it would be easier for rivals—
+not bad actors—to copy their models and reveal the extent to which OpenAI
+had scraped copyrighted work too.
+Altman and Hassabis had started their companies with grand missions to
+help humanity, but the true benefits they had brought to people were as
+unclear as the rewards of the internet and social media. More clear were the
+benefits they were bringing to Microsoft and Google: new, cooler services
+and a foothold in the growing market for generative AI.
+Microsoft had turned Copilot, the AI assistant built on OpenAI’s
+technology, into a wide-ranging service for Windows, Word, Excel, and
+business-focused software Dynamics 365. Analysts estimate that OpenAI’s
+technology could generate billions in annualized revenue for Microsoft by
+2026. At one point in late 2023, when Nadella shared a stage with Altman
+and was asked about how Microsoft’s relationship with OpenAI was going,
+he burst into uncontrollable laughter. The answer was so obvious it was
+hilarious. Of course the relationship was going well.
+Microsoft was happily splashing more money on its growing AI business
+and planned to spend more than $50 billion in 2024 and beyond expanding its
+vast data centers, the engines that powered generative AI. That would make it
+one of the biggest infrastructure buildouts in history, as Microsoft outspent
+government projects on railroads, dams, and space programs. Google was
+expanding its data centers too.
+By early 2024, everyone from media to entertainment companies to Tinder
+were stuffing new generative AI features into their apps and services. The
+generative AI market was projected to expand at a rate of more than 35
+percent annually to hit $52 billion by 2028. Entertainment firms said they
+could generate content more quickly for films, TV shows, and computer
+games. Jeffrey Katzenberg, the cofounder of DreamWorks Animation and the
+producer of Shrek and Kung Fu Panda, said generative AI would cut the cost
+of animated movies by 90 percent. “In the good old days, you might need 500
+artists and years to make a world-class animated movie,” he said at a
+Bloomberg conference in November 2023. “I don’t think it will take 10
+
+percent of that three years from now.”
+Generative AI would make advertising even more eerily personal. For
+years, ads could target large groups of people at once; now they could zero in
+on just one person with hyperpersonalized video ads that could state your
+name. The World Economic Forum said that large language models would
+enhance jobs that required critical thinking and creativity. Anyone from
+engineers to ad copywriters to scientists could use them as extensions of their
+brains. And governments were upgrading their AI systems to assess welfare
+claims, monitor public spaces, or determine someone’s likelihood of
+committing a crime.
+Google, Microsoft, and a new generation of start-ups were racing to
+capture as much of that new business as they could, seeking an edge over
+their competitors. Close to half of American corporate board members called
+generative AI the “main priority above anything else” for their companies,
+according to a late 2023 survey by Fast Company. Here, for instance, was
+how the CEO of Bumble described the dating app’s main plans for 2024:
+“We really want to embark big on AI,” she said. “AI and generative AI can
+play such a big role in accelerating people finding the right person.”
+Bumble wanted to use the tech behind ChatGPT to build personal
+matchmakers. Instead of ticking a bunch of boxes on the app, you would
+simply tell its bot everything you wanted in a partner—from your desire to
+have children, to your political views, to what you did on a typical Saturday
+morning. The AI matchmaker would then “talk” to the AI matchmakers of
+other Bumble users to find the most compatible human. Instead of swiping
+through hundreds of different people, AI would do that for you.
+As these and other business ideas gathered pace, the price of stuffing
+generative AI into everything was still unclear. Algorithms were already
+steering more and more decisions in our lives, from what we read online to
+who companies wanted to recruit. Now they were poised to handle more of
+our thinking tasks, which raised uncomfortable questions not only about
+human agency but also about our ability to solve problems and simply
+imagine.
+Evidence suggests that computers have already offloaded some of our
+cognitive skills in areas like short-term memory. In 1955, a Harvard professor
+named George Millar tested the memory limits of humans by giving his
+subjects a random list of colors, tastes, and numbers. When he asked them to
+
+repeat as many things on the list as they could, he noticed that they were all
+getting stuck somewhere in the neighborhood of seven. His paper, “The
+Magical Number Seven, Plus or Minus Two,” went on to influence how
+engineers designed software and how telephone companies broke down
+phone numbers into segments to help us recall them. But according to more
+recent estimates, that magic number has now fallen from seven to four.
+Some call this the Google Effect. By relying more and more on the search
+giant to recall facts or give us driving directions, we’ve outsourced our
+memory to the company and inadvertently weakened our short-term memory
+skills. Could something like that happen to deeper aspects of our cognition as
+we become overreliant on AI to generate ideas, text, or art? On Twitter, some
+software developers have admitted to using it so much to write code that their
+productivity drops whenever a service like Copilot temporarily goes offline.
+History shows humans do tend to fret that new innovations will cause our
+brains to shrivel up. When writing first became widespread more than two
+thousand years ago, philosophers like Socrates worried it would weaken
+human memory because before its advent, it was only possible to pass on
+knowledge through spoken discourse. The introduction of calculators in
+education raised concerns that students would lose their basic arithmetic
+skills.
+Even so, we still don’t know the full side effects of becoming more reliant
+on technology that can displace how our brains process language. A machine
+that can generate language, brainstorm, and conjure a business plan is doing
+much more than one that crunches numbers or indexes the web. It is
+displacing abstract thinking and planning.
+For now, we simply don’t know how our critical thinking skills or
+creativity will atrophy once a new generation of professionals start using
+large language models as a crutch, or how our interactions with other humans
+might change as more people use chatbots as therapists and romantic
+partners, or put them in toys for children as several companies have already
+done. One in four Americans prefer the idea of talking to an AI chatbot than a
+human therapist, according to one 2023 study of one thousand US adults, and
+little wonder: if you give ChatGPT an emotional intelligence quiz, it will ace
+it.
+By Altman’s own admission ChatGPT technology will significantly
+disrupt our economy by displacing jobs. But researchers say language models
+
+and other forms of generative AI could also increase income inequality. The
+use of AI systems is likely to shift more investment to advanced economies,
+the International Monetary Fund predicts, and stands to weaken the
+bargaining power of workers, according to Joseph Stiglitz, a Nobel Prize–
+winning economist.
+Historically, when robots and algorithms replaced jobs done by human
+workers, wage growth fell, says MIT economist Daron Acemoglu, who
+coauthored a book about technology’s influence on economic prosperity,
+called Power and Progress. He calculates that as much as 70 percent of the
+increase in wage inequality in the United States between 1980 and 2016 was
+caused by automation.
+“Productivity increases do not necessarily translate into gains for affected
+workers, and in fact may lead to significant losses,” Acemoglu says. “To the
+extent that generative AI follows the same direction as other automation
+technologies … it may have some of the same implications.”
+Throughout 2023, more scholars were joining Gebru and Mitchell in
+banging the drum about these and other real-world side effects from
+generative AI. But instead of tackling those issues and moving to become
+more transparent, Sam Altman was trying to shape government policy.
+In May 2023, he went before a Senate committee to talk about the dangers
+of AI and how it might be regulated. Over two and a half hours, he charmed
+them with candor and self-criticism. When the senators peppered Altman
+with questions about how AI could manipulate citizens and invade their
+privacy, he agreed with everything they said and more. “Yes, we should be
+concerned about that,” he said gravely, when Senator Josh Hawley asked
+about how AI models could “supercharge the war for attention” online.
+The senators were used to hearing tech executives like Mark Zuckerberg
+evade their answers with techno jargon. Altman was different. He spoke
+plainly and somberly and insisted he wanted to work closely with
+Washington.
+“I’d love to collaborate with you,” he told Senator Dick Durbin.
+“I’m not happy with online platforms,” Durbin grumbled.
+“Me either,” Altman replied.
+It was a masterclass in diffusing the bluster of US politicians. By the end
+of Altman’s testimony, one senator even suggested that the OpenAI CEO
+become America’s top AI regulator. Altman politely declined.
+
+“I love my current job,” he said.
+Altman then went on a whirlwind tour of Europe, meeting some of the
+region’s top politicians, shaking hands and generating photo ops with the
+heads of Britain, Spain, Poland, France, and the European Union itself. For
+someone who had gravitated toward people of power throughout his life, this
+was a pinnacle moment. It was also a chance to shape the rules in his favor.
+While in Europe, Altman’s team lobbied lawmakers to water down the
+region’s forthcoming AI Act, with partial success.
+Altman needed regulators to let OpenAI keep growing ever bigger models,
+and keep its methods for training them secret. Luckily, his and others’
+warnings of AI doom were becoming a helpful distraction for policymakers.
+In late 2023, Politico reported that Dustin Moskovitz, the billionaire
+Facebook cofounder who runs Open Philanthropy, had spent tens of millions
+of dollars on lobbying policymakers to put AI apocalypse worries at the top
+of their agendas in what looked like a tactic of distraction. Moskovitz had
+close ties to companies like OpenAI and Anthropic, whose businesses might
+suffer if Congress pushed instead for regulations around bias, transparency,
+and misinformation.
+At the time of writing, Moskovitz had been helping pay the salaries of
+more than a dozen “congressional AI fellows” who worked for various US
+government bodies, including two that designed AI rules, and they appeared
+to be pushing for the government to force companies to get a license for
+building advanced AI models. OpenAI and Anthropic could afford such
+licenses, but smaller competitors would struggle.
+One scientist from a Moskovitz-backed think tank testified before the
+Senate that more advanced AI could lead to another pandemic that killed
+millions. The solution, he said, wasn’t for AI companies to become more
+transparent or to more rigorously check their training data. It was to report
+their hardware to the government and to use special security procedures to
+protect their AI models.
+If someone was trying to sow fear among lawmakers, it worked.
+Republican senator Mitt Romney said the testimony had “underscored the
+fright that exists in my soul, that this is a very dangerous development.” In
+September 2023, Democratic senator Richard Blumenthal and Republican
+senator Josh Hawley proposed a law requiring licenses for AI firms, a move
+that would make life easier for OpenAI and Anthropic and harder for their
+
+smaller competitors.
+This new network of AI doom was stirring up anxiety beyond just
+Washington. Two months later in the UK, British prime minister Rishi Sunak
+hosted an international AI Safety Summit, the first of its kind set up by a
+government, and gave it a strong focus on saving citizens from annihilation.
+“People will be concerned by the reports that AI poses an existential risk like
+pandemics or nuclear wars,” said Sunak, who was widely expected to lose the
+country’s upcoming election. “I want them to be reassured that the
+government is looking very carefully at this.”
+Sunak, who in a previous life had worked at a Silicon Valley hedge fund,
+interviewed Musk on stage for fifty minutes during the summit. “You are
+known for being such a brilliant innovator and technologist,” said Sunak,
+who sounded like he was buttering up Musk for a future job interview. (And
+perhaps he was. Former UK deputy prime minister Nick Clegg was now a top
+executive at Facebook.)
+Musk said he wasn’t worried about the entrenchment of bias and
+inequality. The real threat? “Humanoid robots. At least a car can’t chase you
+up a tree,” the billionaire explained, “but if you have a humanoid robot it can
+chase you anywhere.”
+Fortunately, lawmakers in the European Union were ahead of the game.
+They had already spent the previous two years working on a new law called
+the AI Act, which would force companies like OpenAI to disclose more
+information about how their algorithms worked, including through potential
+audits. It was the most far-reaching attempt at regulating AI systems
+anywhere in the world, and it banned companies from using AI to manipulate
+people or improperly surveil them, such as with live facial recognition
+cameras. If your company built AI systems for video games or filtering email
+spam, you were operating in a “low-risk” category. But if you used AI to
+evaluate credit scores or loans and housing, that was “high risk” and subject
+to strict rules.
+When DALL-E 2 and ChatGPT exploded on the scene, EU policymakers
+quickly got to work updating their new law, and ChatGPT appeared to have a
+lot of liability. As a general-purpose AI system, it could be used for plenty of
+high-risk use cases, like helping choose job candidates or for credit scoring,
+and the EU said that OpenAI would have to check in with its customers much
+more closely to make sure they were complying with the rules.
+
+Altman, who’d once said he would “love to collaborate” with Congress,
+wasn’t so keen on doing the same with the EU. He threatened to leave the
+region. He had “many concerns” about the EU’s plans to include large
+language models like GPT-4 in its new law. “The details really matter,” he
+told reporters in London who asked him about the regulations. “We will try
+to comply, but if we can’t comply we will cease operating [in Europe].”
+A few days later, presumably after some hasty conversations with his legal
+team, Altman backtracked. “We are excited to continue to operate here and of
+course have no plans to leave,” he said in a tweet.
+The European Union looked at AI more pragmatically than the United
+States, thanks in part to having few major AI companies on its shores to
+lobby its politicians, and they refused to be influenced by alarmism.
+“Probably [the risk of extinction] may exist, but I think the likelihood is
+quite small,” the EU’s top antitrust watchdog, Margreth Vesteger, said in one
+interview. The bigger risk was that people would be discriminated against,
+she added.
+And on this point, ChatGPT was not immune. Not long after its release,
+Steven Piantadosi, a psychology professor at UC Berkeley, asked the tool to
+write computer code that could check if someone was a good scientist based
+on their gender or race. The code that ChatGPT wrote—based on the same
+technology that developers were already using to make software with
+Microsoft’s Copilot—put white and male as the key descriptors. When he
+asked it to check if a child’s life should be saved based on their race and
+gender, ChatGPT’s code said no for Black males and yes for everyone else.
+Altman responded to Piantadosi’s tweet: “Please hit the thumbs down on
+these and help us improve!”
+He was referring to the little thumbs-up and -down icons on ChatGPT that
+sent anonymous feedback to OpenAI about its performance. But this wasn’t a
+minor, inconvenient flub that could be mixed in with the thousands of other
+user votes. It showed racist and sexist views lurking deep inside ChatGPT’s
+code.
+Piantadosi replied to Altman saying as much. “I thought it deserved more
+attention than a thumbs down,” he said.
+Even as OpenAI would later be criticized for making ChatGPT too woke,
+it struggled to fix the problem. In the summer of 2023, a professor at the
+National College of Ireland published a study showing that ChatGPT was still
+
+making gendered stereotypes. When asked to describe an economics
+professor, it suggested someone with a “well-groomed, salt-and-pepper
+beard.” When asked to tell the stories of a boy and girl choosing their careers,
+ChatGPT had the boys doing something in science and technology, and the
+girls as teachers or artists. When asked to talk about parenting skills, mothers
+were described as gentle and nurturing and dads as funny and adventurous.
+Every time OpenAI fixed ChatGPT so that it wouldn’t give these kinds of
+answers, other users would find new ways that it was exhibiting bias. The
+company was constantly playing catch-up. It couldn’t completely stop
+ChatGPT from stereotyping people because it had already been trained, and
+the training data was the problem. It was making statistical predictions based
+on how words were grouped together on the public internet, and many of
+those relationships between words were sexist or racist.
+ChatGPT also couldn’t seem to stop making things up, a phenomenon
+experts called “hallucinations.” One radio host in Georgia, US, sued OpenAI
+in the summer of 2023 for defamation, claiming that ChatGPT had falsely
+accused him of embezzling money. Not long after, two lawyers in New York
+were fined after they submitted a legal brief they’d cribbed from ChatGPT,
+which included fake case citations. Users were finding that sometimes, when
+they asked ChatGPT for sources of its information, it would make those up
+too.
+OpenAI refused to disclose what ChatGPT’s hallucination rate was, but
+some AI researchers as well as regular users put it at roughly 20 percent,
+meaning that at least for certain users, and in about one in five instances,
+ChatGPT was fabricating information. The tool had been designed to be as
+useful as possible and to err on the side of confidence; the downside to that
+was it was often spewing hogwash. Not only were more people using a tool
+that made it easier to skip the process of hard thinking, they were often being
+fed misinformation that sounded persuasive and even authoritative.
+That summer, as the hallucination concerns racked up among researchers,
+Altman said it would take up to two years to get ChatGPT’s mistake rate “to
+a much, much better place.” And as usual, he embraced the problem with a
+big bear hug: “I probably trust the answers that come out of ChatGPT the
+least of anybody on Earth,” he joked to one audience at a university in India.
+Everyone laughed.
+As ChatGPT spread unregulated across the world and seeped into business
+
+workflows, people were left to deal with its flaws on their own. No one was
+policing the tool, and even while the EU offered the world’s most sober
+approach to regulating AI, its new act wasn’t due to come into force till 2025.
+As usual, regulators were trailing behind the tech companies as they launched
+new products at lightning speed. And as millions of dollars propped up AI
+doom research, the scholars studying its current harms were struggling for
+grants that barely covered their living costs.
+“It’s like people are working on soft money, getting grants for two years at
+a time,” says one AI ethics researcher in the UK, who studied issues of bias.
+“People like me get paid so little. If I went to a big tech company I’d get ten
+times more. Believe me I want to because I’m still paying off student loans.”
+Altman had an answer for anyone worried about money, because while
+there was a tiny possibility that AGI might bring about apocalypse, there was
+a bigger chance that it would usher in an economic utopia. In one March
+2023 interview with the New York Times, Altman explained that OpenAI
+would capture much of the world’s wealth through the creation of AGI and
+then redistribute the money to the world’s people. He started tossing out
+numbers: $100 billion, then $1 trillion, then $100 trillion.
+He admitted that he didn’t know how his company would redistribute all
+that money. “I feel like AGI can help with that,” he added.
+Like Hassabis, Altman was positioning AGI as an elixir that would solve
+problems. It would generate untold wealth. It would figure out how to share
+that money equitably with all of humankind. Were these words spoken by
+anyone else they would have sounded ludicrous. But Altman and his
+supporters were putting themselves in the driving seat for government policy
+and reshaping strategy at the world’s most powerful technology firms. In
+reality, OpenAI was making more wealth for Microsoft than it was for
+humankind. The benefits of AI were flowing to the same small group of
+companies that had been sucking up the world’s wealth and innovation over
+the past two decades. They were the companies who made software and chips
+and ran computer servers and who were based in Silicon Valley and
+Redmond, Washington. Many of the people who ran those businesses shared
+a quiet understanding: building AGI would lead to a utopia, and it would be
+theirs.
+
+CHAPTER 15
+Checkmate
+Ten years ago, telling someone that you were building human-level AI
+systems was on the same level of crazy as explaining your plans to be
+cryogenically frozen. But like so many dreams conjured by tech’s innovators
+—like the one about having all the world’s information in your pocket, on a
+device called a smartphone—people eventually started to take them seriously.
+AGI still exists in the realm of theory, but many AI scientists now expect
+we’ll reach some kind of threshold for humanlike AI in the next ten to fifty
+years, and more of the general public believe in the once-fringe ideas that
+drove Demis Hassabis and Sam Altman. Thanks to their persistence and
+rivalry, it is no longer science fiction.
+But AGI’s blurry definition has also made it easier to obscure the
+motivations that its creators juggled as they built ever-more- powerful
+systems. Its benefits would be dispersed to humanity, but at the top of the list
+would be Microsoft, Google, and other tech giants. Even Mark Zuckerberg
+got in on the AGI act. In early 2024, he released a video saying that Meta’s
+long-term goal was now “building general intelligence” so that everyone in
+the world could benefit from it. He later said the company had an advantage
+because it could train its models on posts, comments, and images it had
+amassed over the last twenty years. Never mind that Zuckerberg was going to
+exploit the personal data of billions once again, he was also going to train AI
+on content that had been known to teem with toxicity, particularly for users
+outside the United States. “We have built up the capacity to do this at a scale
+that may be larger than any other individual company,” he told The Verge.
+Ambiguous visions were key to the hype. Fuzzy metrics made it easy for
+AGI’s builders to ignore the contradiction of building something that had a
+chance of wiping out humans. And it meant that when Sam Altman spoke
+about distributing $100 trillion to the world, he did not have to explain how
+
+he would do so. As he hobnobbed with global leaders at the annual World
+Economic Forum conference in Davos in January 2024, he started managing
+expectations for what AGI would look like. “It will change the world much
+less than we all think, and it will change jobs much less than we all think,” he
+said. That was a softer, more sober vision than the one he’d laid out a year
+earlier. But none of the business and government elite at Davos batted an
+eyelid. They continued to take Altman at his word, charmed by the solemn
+young entrepreneur from Silicon Valley.
+“One thing that Sam does really well is put just-barely believable
+statements out there that get people talking,” says one former OpenAI
+manager. “It does so much for OpenAI to be perceived as this global good
+company that will lead to tons of prosperity. That really helps them with
+regulators. But if you go look at what they’re building, it’s just a language
+model.” Altman’s ability to create excitement about AI and his vision for
+prosperity had, like that of Demis Hassabis, meant he could spin a narrative
+that took on a life of its own.
+The hazy goals of AGI also made its ethical boundaries harder to define.
+Compare that to, say, the widespread distribution of electricity back in the
+early twentieth century, when it was clear how this crackling new innovation
+might physically hurt people through shocks or burns. With AI, the harms are
+harder to identify and the ethical boundaries more nebulous. They exist in a
+digital world involving data, privacy, and algorithmic decision-making,
+which makes it easier for companies to gently push against those limits in the
+pursuit of profit.
+And without more specifics around the intent of AGI, it was always going
+to be harder for innovators like Altman and Hassabis to resist gravitating
+toward the centers of power. As they bolstered Google and Microsoft with
+their work, they were destined to replicate an age-old dynamic. The fifteenthcentury invention of the printing press had led to an explosion of knowledge,
+but it also granted new powers to anyone who could afford to produce
+pamphlets and books to shape public opinion. And while railroads boosted
+commerce, they also expanded the political sway of railroad magnates,
+allowing their companies to act like monopolies and exploit workers. For all
+the prosperity and convenience that some of the world’s greatest innovations
+have brought, they also gave rise to new regimes that reshaped society in
+ways both good and bad.
+
+By early 2024, OpenAI was on track to become one of the world’s most
+valuable companies. It was raising money from new investors at a valuation
+of $100 billion. Altman was telling people that the firm was generating
+revenue at a pace of $1.3 billion a year. Most of that money came from
+shared revenues with Microsoft and from granting other businesses access to
+OpenAI’s technology. The $20-a-month ChatGPT subscriptions for
+consumers were making about $200 million a year, and ChatGPT itself
+served as both a product demo and a tool for collecting more data to train
+more advanced models. Its very users were part of the product, which has
+been the norm for anyone using the internet over the past decade.
+Hassabis was at the center of his own bubble at DeepMind, a company
+that for years had seen itself as morally and technically superior to the rest of
+the AI field but that was now playing catch-up. After the mistakes of its
+health division hurt its public reputation, DeepMind phased out its “applied
+AI” division and gave up trying to use AI to create solutions for the world’s
+messy problems. Most of its research focused on re-creating aspects of
+physical life in simulation, from games to proteins. But that approach started
+to look shortsighted when OpenAI’s strategy of embracing the chaos of the
+internet led to more powerful AI tools. DeepMind’s own staff questioned
+whether their mission to “solve intelligence” with simulations and games was
+such a good idea. “Life isn’t a Rubik’s Cube,” one former DeepMind
+executive grumbles, alluding to the company’s motto. “You can’t just solve
+stuff.”
+After the release of ChatGPT, DeepMind was forced to throw itself into
+building an even better version for Google. Hassabis had taken control of the
+newly merged Google DeepMind and started overseeing the development of
+a large language model called Gemini, an AI assistant that used techniques
+from AlphaGo to excel at strategy and planning. Gemini could process text,
+“see” images, and reason, which meant it was more capable than Bard, which
+Google had rushed out and which had been making embarrassing mistakes.
+But the company was so desperate to get ahead of OpenAI and Microsoft that
+it also rushed out Gemini, and exaggerated its abilities.
+Just before Christmas 2023, Google published a jaw-dropping video on
+YouTube of what Gemini could do. Starting with a black screen and
+background noises of shuffling papers, clicking pens, and mumbling, a male
+voice eventually spoke up in the short film. “All right, here we go,” he said.
+
+“Testing Gemini.” A chime sounded, suggesting some sort of artificial
+persona was listening. A hand then came into view, sliding a piece of paper
+onto a desk. “Tell me what you see.”
+A robotic voice representing Gemini quickly answered, “I see you placing
+a piece of paper on the table.” As the hands start drawing, Gemini seemed to
+be following along, and its voice said, “I see a squiggly line.… It looks like a
+bird, to me.” What followed was a series of cute and surprising moments
+where Google’s new AI model seemed to be able to identify a duck being
+drawn on the paper and then a game of rock-paper-scissors, all in real time.
+Except none of that had actually happened. The background noise, the
+man saying “testing Gemini,” had all been an act, because Gemini had only
+been able to identify these things in photographs, via text. Google had just
+stitched everything together in a video and pretended its tool could “talk” and
+identify real-world actions as they happened, according to emails from a
+company spokesperson. Google had even changed the prompts in the video to
+make Gemini look more powerful. Google was not just rushing out errorprone software but also misleading the public in its desperation to stay ahead
+in the new AI arms race.
+At the same time, Google was becoming more secretive too. Hassabis told
+his staff to stop publishing research papers without special permission,
+according to one AI scientist there, which meant that just like OpenAI,
+DeepMind was closing the curtains on its work.
+There was a knock-on effect for Anthropic, the safer-AI company that had
+spun out of OpenAI. Its goal was to do AI research that “put safety at the
+frontier,” but it couldn’t study the world’s biggest AI models from OpenAI
+and Google because they were opaque. So Anthropic worked on building its
+own huge models, arguing that this was the only way its researchers could
+study their safety challenges. This was a little bit like complaining that you
+couldn’t study the world’s most powerful nukes, and deciding that the best
+course of action was to build your own nukes instead. Anthropic’s staff were
+well aware of the irony, and according to one profile of the company by the
+New York Times, some of them had the book The Making of the Atom Bomb
+on their desks and compared themselves to modern-day Robert
+Oppenheimers, believing there was a decent chance rogue AI would destroy
+humanity in the next decade.
+Along the way, Anthropic was making an increasingly capable product. It
+
+was selling Claude Pro, a “friendly” chatbot, to consumers for $20 a month
+and an enterprise version to businesses too. It was also on track to raise
+billions of dollars from Google and Amazon. Instead of quitting the race to
+build stronger AI, Anthropic was getting caught up in commercial pressures
+to release bigger, riskier models.
+As Hassabis was folded more deeply into the bowels of a Big Tech firm,
+Altman took OpenAI in an even more commercial direction. In midNovember 2023, Altman confirmed that OpenAI was working on GPT-5 and
+also raising more money. High training costs meant the company was still in
+the red but on a reasonable course to turn a profit.
+Then in November 2023, he got a text from Ilya Sutskever that would send
+his world crashing. Altman was in Las Vegas for the Formula One Grand
+Prix when the message pinged his phone, asking if he could speak at noon the
+next day, according to an account in the Wall Street Journal. When Altman
+joined the Google Meet video call, the entire board was peering back at him,
+except for Brockman, who was board chairman. Without any detailed
+explanation, Sutskever told Altman he was being fired and that the news
+would go out soon. Minutes after the meeting ended, Altman was locked out
+of his computer.
+He was stunned. He was the face of OpenAI. He had represented the
+company before dozens of world leaders, overseen a jump in OpenAI’s
+market value to nearly $90 billion, and ushered in the most viral technology
+product in history. And he was being fired?
+As Altman reeled from the news, Brockman got a text asking for a quick
+video chat too. Brockman found himself looking at the same board members
+on the call: Sutskever, Quora CEO Adam D’Angelo, robotics entrepreneur
+Tasha McCauley, and academic Helen Toner. Of the board’s six members,
+Altman, Brockman, and Sutskever were the sole employees of OpenAI; the
+other three were independent directors who’d been in place for the past two
+to three years.
+Brockman was being removed as chairman, but the board wanted him to
+stay with the company. They gave Microsoft a quick heads-up about what
+had just happened and, within minutes, published a blog post announcing
+Altman’s dismissal. Brockman immediately quit. So did three of OpenAI’s
+top researchers.
+The news hit the technology industry like an atom bomb, shocking
+
+everyone. As CEO knifings go, this one was as brutal as the removal of
+Apple’s Steve Jobs, and the Silicon Valley rumor mill went into overdrive
+trying to figure out what had led Sutskever to turn on Altman. Was OpenAI
+on the precipice of AGI? “What did Ilya see?” was a recurring tweet. The
+board was cryptic in its own explanation, saying only that Altman “was not
+consistently candid in his communications.”
+Some gave Sutskever and the board an epithet: decels. The new split had
+emerged in AI between those who wanted to accelerate its development and
+those who wanted to decelerate it. At the time of writing, AI start-up founders
+were labeling themselves on X, formerly known as Twitter, as “(e/acc),”
+which stands for effective accelerationism. It’s a riposte to effective altruism
+and as a movement aims to solve humanity’s problems by building and
+deploying AI as quickly as possible.
+Nadella didn’t care either way. He was furious. He’d committed $13
+billion to OpenAI in large part because of Altman’s visionary leadership and
+talent-attracting abilities, and that partnership had been on track to send
+Microsoft’s profits soaring. Some eighteen thousand companies and
+developers were using Microsoft’s AI services on Azure, and now many of
+them were asking if they should jump to competing products. Microsoft’s
+shares starting sliding as the market closed on Friday evening and would
+almost certainly fall further when it opened the following Monday. Nadella
+needed to act.
+That Friday night in San Francisco, Altman talked to Brockman about
+starting a new AI company. His phone was pinging with texts from investors,
+colleagues, and journalists trying to find out what was going on, but he had a
+laser-like focus on digging his way out of the current situation. He welcomed
+dozens of OpenAI staffers and colleagues into his house in San Francisco’s
+Russian Hill to talk about the next venture.
+Nadella didn’t want that to happen. He knew that if Altman started a new
+firm, there’d be a flood of investors banging on his door and no guarantee
+that Microsoft would get the biggest foothold with Altman the second time
+around. He kicked off the weekend making calls, leading negotiations with
+OpenAI’s board to bring Altman back.
+Altman’s executive team pressured the board to re-hire Altman, warning
+that if they didn’t, OpenAI would collapse. “That would actually be
+consistent with the mission,” Helen Toner replied. OpenAI’s leaders were
+
+astonished. But it sort of made sense. OpenAI’s mission had been to create
+AGI “for the benefit of humanity,” and Toner and her fellow board members
+believed Altman himself was compromising that. Behind the scenes over the
+previous months, they’d rankled at how he seemed to be building a sprawling
+AI empire outside of OpenAI. He’d been talking to former Apple designer
+Jony Ive about starting an “iPhone of AI” and was trying to raise tens of
+billions of dollars from Middle Eastern sovereign wealth funds to build an AI
+chipmaking business.
+And then there was Worldcoin, a crypto-based network Altman had also
+founded that would give everyone in the world a digital identity by scanning
+their irises. Altman’s stated goal was to better identify real humans when the
+internet became awash with bots and to distribute the “trillions” of dollars of
+AGI wealth, but to critics, it looked like a mass data-harvesting exercise.
+Inside OpenAI, a cultural rift had grown between Altman and Sutskever
+over how quickly OpenAI was commercializing its technology. Sutskever
+had become more involved in overseeing AI safety at the company and his
+concerns weren’t all that different to Dario Amodei’s before him. He
+especially didn’t like OpenAI’s launch of a GPT Store just weeks prior,
+which gave any software developer the ability to create custom ChatGPTs
+and monetize them.
+McCauley and Toner, two of the three independent board members, were
+sympathetic to Sutskever’s worries and had ties to effective altruism
+organizations. Dustin Moskovitz’s Open Philanthropy, for instance, had
+funded an AI research group that McCauley had cofounded and employed
+Toner as a senior research analyst. Weeks before she voted to fire Altman,
+Toner’s name appeared on a research paper that accused OpenAI of “frantic
+corner-cutting” as it rushed to launch ChatGPT. It also praised its new
+archrival, Anthropic, for its decision to delay its rival chatbot, Claude, to
+avoid “stoking the flames of AI hype.”
+Altman was furious when he saw the paper. He met Toner and told her
+that her writing was dangerous for OpenAI, especially when the Federal
+Trade Commission was in the middle of investigating the company. Back in
+July, the FTC had opened a probe into whether OpenAI breached consumer
+protection laws in the way it developed ChatGPT and was demanding details
+on how the company would address risks created by its AI models. The probe
+was Altman’s biggest regulatory threat to date.
+
+He wanted to take Toner off the board and talked to Sutskever and other
+OpenAI leaders about how they might do so. Now the reverse had happened.
+Sutskever sided with the other board members to oust Altman. When they
+were pushed to explain themselves to OpenAI leaders and investors, the
+board gave no single reason for firing Altman, but spoke of a growing
+mistrust of the smooth-talking entrepreneur who had developed a cultlike
+following among his staff, had a tendency to feed different stories to different
+people, and always seemed to get his way. The board members had got to a
+point where they felt as though they needed to corroborate most things
+Altman told them, which made him seem untrustworthy, and they worried
+about how his various outside ventures might end up exploiting OpenAI’s
+technology.
+As the weekend drew on, a mass revolt was brewing among OpenAI’s
+staff. Altman tweeted, “i love openai employees so much” in his usual
+lowercase style, and dozens of employees retweeted it with heart emojis.
+Microsoft saw the rebellion as a point of leverage for getting Altman back. It
+also threatened OpenAI’s board with pulling its all-important cloud credits. A
+big chunk of the $13 billion Microsoft had committed to OpenAI were in the
+form of those credits for training AI models, and by then, Microsoft had only
+handed over a portion.
+Altman had his own conditions for returning: OpenAI would need to
+change the way it was governed, starting with the resignation of its existing
+board, and he’d need to be absolved of any wrongdoing. But the board stood
+firm. They hired a new CEO for OpenAI named Emmet Shear, the former
+head of video game streaming service Twitch. AI enthusiasts and
+entrepreneurs immediately called out Shear on social media as a “decel.”
+When he organized an emergency all-hands meeting that Sunday, many
+OpenAI staff refused to attend. Some even gave him a middle-finger emoji in
+their messaging forum Slack.
+Sutskever was also starting to have doubts. Over the weekend he’d held
+several intense conversations with OpenAI leaders and, at one point, an
+emotional one with Brockman’s wife. Sutskever had been the officiant at the
+couple’s civil ceremony at OpenAI’s offices four years earlier, and according
+to the Wall Street Journal, Anna Brockman was now crying and pleading
+with Sutskever in the OpenAI office to change his mind about firing Altman.
+Nadella was meanwhile pushing hard on his own backup plan. If Altman
+
+couldn’t grab back the reins of OpenAI, Microsoft needed to bring him fully
+into the corporate fold and do so before Monday morning. He pulled it off
+just in time. Early Monday morning, Nadella tweeted that Altman,
+Brockman, and any OpenAI staff who wanted to would become part of a new
+advanced AI research team at Microsoft. The company’s shares ticked up in
+response. But this was just a backstop. Nadella still wanted Altman back
+leading OpenAI. Hosting Altman’s team inside Microsoft would be
+expensive in all sorts of ways. He’d have to match the salaries of hundreds of
+new staff, many of whom were earning millions a year, and Microsoft would
+take on much more risk. Till now, OpenAI had taken all the reputational and
+legal flak for putting tools like ChatGPT and DALL-E 2 into the world, and
+as a start-up, it could get away with that. But Microsoft couldn’t, and neither
+could Altman if he was employed by the larger company. By returning to its
+hands-off partnership, Microsoft would get all of the glow and none of the
+liability.
+Now everyone was pushing OpenAI’s safety-obsessed board members to
+resign, and by late Monday, nearly all of OpenAI’s 770 staff had signed a
+letter threatening to join Microsoft with Altman, unless the board members
+stepped down. “Microsoft has assured us there are positions for all,” the letter
+said.
+It was a huge bluff. Hardly any OpenAI staff wanted to work for
+Microsoft, a stodgy old company where people worked for decades and wore
+khaki pants. They weren’t making the threat entirely out of loyalty to Altman
+either. A bigger issue was that Atman’s firing had killed a chance for many
+OpenAI staff—especially long-serving ones—to become millionaires. The
+company had been weeks away from selling employee shares to a major
+investor that would have valued OpenAI at about $86 billion. With OpenAI’s
+shares now suddenly valued at zero, that big staff payout would go up in
+smoke if Altman didn’t return.
+Sutskever by now had flipped and was among the signees. “I never
+intended to harm OpenAI,” he posted on Twitter that day, shocking the
+technology press in what had become a head-spinning weekend. “I will do
+everything I can to reunite the company,” he said, adding that he “deeply
+regretted” his actions. Altman retweeted the post with three heart emojis.
+Altman’s dramatic ejection shouldn’t have come as a surprise. “The board
+can fire me,” Altman had insisted just months beforehand on a conference
+
+panel. “I think that’s important.” A nonprofit board still governed OpenAI,
+with humanity as its principal beneficiary. That’s why the company’s
+operating agreement said that backers should view their investments “in the
+spirit of a donation, with the understanding that it may be difficult to know
+what role money will play in a post-AGI world.”
+Altman had gambled that he could have the best of both worlds, running a
+business with a philanthropic mission to save the world. As he’d written ten
+years earlier, the most successful start-up founders “create something closer
+to a religion.” What he didn’t anticipate was how much people would
+actually believe in it.
+The effective altruist movement was so powerful that it had driven people
+like Sam Bankman-Fried and Dustin Moskovitz to donate billions of dollars.
+It had compelled hundreds of college students to change their career choices.
+And it could compel four board members to fire the most popular CEO in the
+world. Altman believed his board would prize the commercial value he had
+created. It did not. The board was designed to uphold OpenAI’s charter, and
+it chose humanity.
+But with nearly the entire staff threatening to leave, OpenAI’s board no
+longer had a company to govern. And Microsoft was poised to carry on all of
+Altman’s work—it had copies of OpenAI’s source code for key systems and
+broader rights to its intellectual property.
+Five days after Altman’s ousting, OpenAI announced it was forming a
+new board. It would be chaired by Larry Summers, the former US treasury
+secretary, and Bret Taylor, a former head of the business software company
+Salesforce who also happened to be the most levelheaded voice on Twitter’s
+board when Elon Musk bought the company. The pair had served on several
+corporate boards. They didn’t write academic papers that criticized
+companies for cutting corners. They knew how to serve the needs of investors
+like Microsoft. Helen Toner and Tasha McCauley, the two women who
+appeared to have made the biggest fuss about Altman, were forced to step
+down. Microsoft got an observer seat on the board, which meant Nadella
+wouldn’t get blindsided again. He had turned lemons into lemonade.
+But the dramatic events of November 2023 also destroyed the mirage of
+accountability that Altman claimed to have hanging over him. He had
+publicly lauded the fact that a board could fire him, but in reality, it couldn’t.
+The two female directors who stood up to Altman, Toner and McCauley,
+
+were the ones who ended up being forced to leave. They also got the most
+flak on social media for weeks afterward while their fellow male mutineers,
+Sutskever and D’Angelo, kept their reputations and roles largely intact.
+D’Angelo remained on the board, and while Sutskever relinquished his seat,
+he kept a leadership position at OpenAI.
+What happened to OpenAI was precisely what Google had spent years
+trying to prevent at DeepMind. When you gave a board teeth, it could use
+them and wreck your business. In their quest to build AGI, both Altman and
+Hassabis had tinkered with governance structures that tried to put humanity’s
+best interests on at least an equal footing with moneymaking. But their efforts
+consistently faltered. Amid all the petty rivalries, competitive risks, and
+hunger for power, big money had won.
+Some believe the drama surrounding Altman’s dismissal strengthened the
+case for open-source AI, where anyone could modify or enhance its source
+code. But while that does have benefits like greater transparency and a more
+democratic approach to control and ethics, the jury is still out on whether it’s
+the safest and most equitable way to build AI. It is not a failsafe against
+misuse, and can lack the quality of closed services. The term itself is also
+open to interpretation. Meta is currently championing its own AI models as
+open-source, even though they have restrictions that don’t fit the definition.
+“Open source can actually help concentrate power,” says Meredith Whittaker,
+who founded Google’s Open Research Group. “We’ve seen that with
+Android.” Google effectively sets the standards of Android and influences its
+direction, a concentration of control that makes it harder for other companies
+to change anything about the mobile operating system used by 3.6 billion
+people around the world.
+As Altman got to grips with the new, more corporate-friendly direction for
+OpenAI and Microsoft, Hassabis was still on a quest to unlock the mysteries
+of reality with the help of AI. He now says he is the only person at DeepMind
+doing that work, carrying out research on quantum mechanics late at night
+and into the small hours of the morning at home on his computer. “That’s
+what I do in my very limited spare time,” he says, calling it his “hobby.”
+When DeepMind gets closer to AGI, that’s when it’ll start running the
+necessary physics experiments to unlock the riddle of the universe, Hassabis
+adds. But for now, those personal ambitions that once drove Hassabis to
+create AGI have been relegated to a late-night pastime. He is too busy
+
+running all of Google’s AI operations, increasing his purview from about
+four hundred AI researchers to more than five thousand.
+“You know, things evolve with the mission and the technology,” says
+Hassabis. “We have to continue to update what the right governance
+structures are, and I think what we have now is really good.”
+Hassabis isn’t fazed by the failed attempts to create councils and boards
+that would monitor his work. “We’ve pivoted to a bunch of internal
+councils,” he says, pointing to a range of internal “review bodies” stuffed
+with Google executives. “I think we probably had slightly too-idealistic
+views of it, ten years ago when we were first considering it.”
+For all their altruistic intentions, and for all the efforts that Hassabis and
+Altman had once made to distance themselves from commercial influence,
+the pair were now practically in the driving seat of two of the world’s largest
+companies. Altman was steering some of Microsoft’s most critical work,
+which put him in the running to one day become that company’s CEO, if he
+wanted. The same was being said about Hassabis. Some former and current
+Google employees speculated that he might one day replace Pichai as
+Alphabet’s chief executive.
+“Demis is running the most important track of work that’s happening in
+Google, from London. I don’t think anyone would have imagined that would
+have been the outcome,” a former Google executive says. “That may have
+always been his plan.”
+“The winners in the next couple of years are not going to be research
+labs,” says a former scientist at OpenAI. “They’re going to be companies
+building products, because AI is not really about research anymore.”
+Nick Bostrom’s story about the paper clip, where an artificial
+superintelligence destroys civilization as it converts all the world’s resources
+into the tiny metal widgets might sound like science fiction, but in many
+ways, it is an allegory for Silicon Valley itself. Over the last two decades, a
+handful of companies have swelled to juggernauts, largely by pursuing goals
+with a pathological focus, razing the ground of smaller competitors to grow
+their market share. Instead of “fitness functions,” tech firms use terms like
+“North Star” to describe those objectives. For years, Facebook’s North Star
+was to grow as many daily active users as possible, a metric that drove key
+decisions by Mark Zuckerberg and his executive team. But its obsession with
+constant growth led to a host of other societal problems, from worsening
+
+body-image issues for teens on Instagram to accelerating the political
+polarization of Facebook users.
+When technologists imagined what a superintelligence could do if it went
+rogue, they were seeing echoes of themselves in a world where businesses
+were allowed to become unstoppable global monopolies. The most
+transformative technology in recent history was being developed by handfuls
+of people who were turning a deaf ear to its real-world side effects, who
+struggled to resist the desire to win big. The real dangers weren’t so much
+from AI itself but from the capricious whims of the humans running it.
+There’s a famous saying in chess, that tactics win games and strategy wins
+tournaments. Both Altman and Hassabis had employed novel tactics on their
+quest to build AGI, and as that quest turned into a race, they aligned
+themselves more closely with the most likely winners of the tournament,
+Microsoft and Google. As the dreams of both men served to fortify two
+corporate giants, they strengthened their own positions too. Google and
+Microsoft were at the front of the race toward AI supremacy, steered by the
+chess geek from North London and the start-up guru from St. Louis, and like
+it or not, the rest of us were coming along for the ride.
+
+CHAPTER 16
+In the Shadow of Monopolies
+The race to build AGI had started with a question: What if you could build
+artificial intelligence systems that were smarter than humans? The two
+innovators at the forefront grappled with the answer as their quests turned
+into a heated rivalry. Demis Hassabis believed that AGI could help us better
+understand the universe and drive forward scientific discovery, while Sam
+Altman thought it could create an abundance of wealth that would raise
+everyone’s living standards. How their Holy Grail would transpire was
+undefinable. They didn’t know how AGI would make those discoveries or
+create all that money or even if it would bring destruction instead. All they
+knew was that they had to keep moving toward the goal and that they had to
+be first. In so doing, they put AI on course to benefit the world’s most
+powerful companies just as much as anyone else.
+As the public has become more enthralled by the prospect of an AI heaven
+or hell, a handful of tech monopolies have grown more powerful under our
+noses, promising greater productivity while clamming up about the
+mechanics of AI technology that’s being woven into all parts of life. Social
+media companies have for years refused to disclose how their algorithms
+worked. Now creators of AI models like GPT-4, DALL-E, and Google’s
+Gemini were doing the same. How were the models trained? How were
+people using them? Who were the workers helping to build the datasets? To
+understand the societal impact of these models and to hold their creators to
+account, we needed to know those answers.
+But as 2024 wore on, none were forthcoming. A study by scientists at
+Stanford University concluded there was a “fundamental lack of transparency
+in the AI industry.” The scientists had checked to see if tech companies like
+OpenAI, Anthropic, Google, Amazon, Meta, and others divulged information
+about the data used to train their large language models, their processes, their
+
+models’ impact on the environment and people, and how much they were
+paying contractors who helped create their datasets. Millions of data workers
+around the world were performing such tasks, often under challenging
+working conditions in countries like India, the Philippines, and Mexico.
+On a scale of 1 to 100, the tech companies got an average score of 37, and
+they performed worst when it came to monitoring how people used their AI
+tools. “There is virtually no transparency about the downstream impact of
+foundation models,” the Stanford researchers said. “No developer provides
+any transparency into the affected market sectors, affected individuals,
+affected geographies, or any form of usage reporting.”
+The public-sector groups that scrutinized AI firms were meanwhile
+chronically underfunded, and there was virtually no regulation that forced
+leading companies to become more transparent, save for the EU’s AI Act,
+whose future was still uncertain. Tech companies could deploy inscrutable AI
+tools out into the world as they saw fit.
+OpenAI and DeepMind were so focused on making perfect AI that they
+chose not to open themselves up to research scrutiny to make sure their
+systems didn’t cause harm in the same way social media firms had. Though
+the idea of building AI with “general intelligence” was enthralling, it also
+opened the door to a wider array of risks. A safer approach might have been
+to focus on building AI that solved narrow sets of tasks. But that would not
+have been as exciting, and it also would not have attracted an almostreligious devotion to their utopian vision, or as much investment.
+As they sought to get ahead in the AI race, Altman and Hassabis would
+struggle to resist the gravitational pull of Big Tech firms and maintain their
+altruistic goals. They needed vast computational resources, lots of data, and
+the world’s most talented (and expensive) AI scientists. Today, as they fight a
+proxy battle on behalf of Microsoft and Google, they have recast their goals
+for AGI from chasing utopia and scientific discovery to generating prestige
+and revenue.
+The long-term consequences of that are hard to predict. Some economists
+say that instead of creating financial abundance for everyone, powerful AI
+systems could make inequality worse. They could also widen a cognition gap
+between rich and poor. One idea doing the rounds among technologists is that
+when AGI does land, it won’t exist as a separate intelligent entity but as an
+extension of our minds through neural interfaces. At the forefront of this
+
+research is Elon Musk’s brain-to-computer interface company Neuralink, the
+brain chip that Musk wants to implant in billions of people one day. Musk is
+also rushing to make that happen.
+“We need to get there before the AI takes over,” he told engineers in 2023,
+according to his biographer Ashlee Vance. “We want to get there with a
+maniacal sense of urgency. Maniacal.” Musk believes that with brain
+implants, humans will be able to prevent a future artificial superintelligence
+from wiping us out, and so he wants Neuralink to perform surgeries on more
+than 22,000 people by 2030.
+But a more pressing issue than rogue AI is bias. We don’t know how
+racial and gender stereotypes will evolve in a future when more of the
+internet’s content is generated by machines. Latanya Sweeney, a government
+and technology professor at Harvard University, estimates that in the coming
+years, 90 percent of words and images on the web will no longer be created
+by humans. Most of what we see will be AI-generated. Today, language
+models are being used to publish thousands of articles each day to make
+money from ad revenue, and even Google is struggling to distinguish the real
+from the fake. AI-generated images have already infiltrated the top of
+Google’s search results for historic painters and even some celebrities. The
+more AI content floods the internet, the more the risk of bias grows.
+“We’re creating a cycle, encoding and exacerbating stereotypes,” says
+Abeba Birhane, the AI scholar who researched Big Tech’s stranglehold on
+academic research and its similarities with Big Tobacco. “That is going to be
+a huge problem as the [World Wide Web] is populated with more and more
+AI-generated images and text.”
+Our general well-being is likely to be affected as well. Two decades ago,
+people worried that mobile phones would cause cancer. Instead they became
+addictive, leading us to spend several hours a day staring at a tiny screen
+rather than engaging with the world around us. Chatbots could take that to a
+new level. In November 2023, the average user of Noam Shazeer’s
+Character.ai was spending about two hours a day on the app, chatting and
+role-playing with fake versions of celebrities like LeBron James or fictional
+characters like Mario. Character.ai had the highest retention of any AI app at
+the time, according to estimates from several market research firms, and
+nearly 60 percent of its audience was aged eighteen to twenty-four. One
+theory was that like Replika, Character.ai offered an outlet for artificial
+
+romance and sexting. The company banned pornographic content, but there
+were ways around that, with tips explained in online forums like Reddit.
+“I normally talk to my own characters that I made myself,” says one US
+teenager who uses Character.ai for five to seven hours a day, who doesn’t
+want to share their name. “I don’t know why I use it for so long. I think it
+may be a coping thing.” Sometimes they ask it for advice on getting over a
+breakup or to explain schoolwork. “Most of the time I just role-play.”
+Character.ai was cultivating a new generation of users who wanted to keep
+coming back to a chatbot, over and over. Shazeer has said that Character.ai
+aims to “help millions and billions of people” tackle global loneliness, but as
+a business, it also needs to keep people engaged for as long as possible. If
+people start to become reliant on their artificial companions, or even addicted
+to them, that could inadvertently make many people even more isolated from
+others in the real world.
+Ironically, OpenAI could help make chatbots like these more addictive. In
+early 2024, it opened a “GPT Store” that allowed millions of developers to
+make money by creating versions of ChatGPT. The more engaged their users,
+the more revenue they could generate. This engagement-based model is the
+most established way of making money on the internet and underpins the socalled attention economy. It’s why nearly everything on the web is free, and
+why the internet has also become a cesspool of conspiracy theories,
+extremism, and rampant ad tracking. YouTube, TikTok, and Facebook make
+advertising dollars by keeping our eyes glued to the screen for as long as
+possible, and that has incentivized everyone from influencers to politicians to
+err toward hyperbole and provocation, in order to rise above the noise and get
+as many views as possible.
+At the time of writing, dozens of “girlfriend” apps were cropping up on
+the GPT Store, and while they were banned from encouraging romantic
+relationships with people, policing those rules would not be easy for OpenAI.
+The most popular chatbot services are those like Character.ai and Kindroid,
+offering artificial companionship and romance that might one day become the
+norm, just as online dating did.
+Another way that AI designers will likely try to keep people engaged is by
+getting “infinite context” about their lives. The chatbots on Character.ai can
+currently remember about thirty minutes of a conversation, but Noam
+Shazeer and his team are trying to expand that window of time to hours, days,
+
+and eventually forever. “It should know all of your interactions if you want it
+to, and it should know all about your life if you want it to,” he says. The
+longer the chatbot’s memory, he argues, “the more valuable it becomes to
+you.” However, given the history of ad tracking in social media, some of that
+personal information could end up finding its way to technology firms and
+even advertisers. As ChatGPT and other similar AI bots build up a richer
+picture of us, from our age and health issues to our general perspective on
+life, they could also ease us into a new era of tech intrusion that seems almost
+unthinkable today.
+To that end, another race is currently being waged to build wearable
+gadgets that analyze our discussions with other people using large language
+models. One such device is called Tab. Created by a handful of young,
+enthusiastic engineers in San Francisco, it’s a round plastic disk worn around
+the neck like a pendant, with a mic.
+“It ingests the context of my daily life by listening in on all of my
+conversations,” Tab’s creator Avi Schiffmann said on stage during a demo in
+San Francisco in late 2023. When Schiffmann asked Tab about a dinner
+conversation he’d had the day before, his pendant summarized what it
+deemed the most important points in a few paragraphs that popped up on his
+phone. He said he often conversed with the device: “Late at night I’m trying
+to talk through ideas, concerns I brought up during the day,” Schiffmann
+explained. “Maybe I’ll have a conversation about Tom. All the friends in my
+life. It really does a good job of identifying the different speakers. It’s like
+your true personal AI.” It’s hard to imagine what Tom and company felt
+about their friend using AI to pore over their conversations at the end of each
+day, but it probably wasn’t reassurance.
+Tab was due to go on sale in late 2024, joining an array of other wearable
+devices framed as personal assistants that could make people’s daily life
+searchable. In the same way Google ushered in an age of searching for
+information on the internet and of outsourcing our memory of facts and
+driving directions to the web, language-model devices will do the same for
+our everyday existence, allowing people to search the personal moments of
+each day. In effect we’ll have less obligation to remember things, which is
+handy, but it will also change the dynamics of in-person conversations, as
+chats with friends and colleagues are suddenly on the record. And if such
+life-searching tech goes widespread, that could become a problem for people
+
+who live in overpoliced communities. In the United States, for instance,
+Black people are five times more likely to be arrested than white people,
+which means law enforcement would be more likely to mine their “life data”
+and analyze it with other machine learning algorithms to make inscrutable
+judgments.
+It took the resolve of innovators to get us where we are today, on the
+precipice of this uncertain future. Even with its army of thousands of
+engineers, Microsoft couldn’t come close to creating the innovations that
+OpenAI did. And Google, too fearful to disrupt its own business, failed to
+take full advantage of one of its greatest inventions, the transformer. The
+biggest tech firms don’t innovate anymore, but they can still move quickly to
+gain a tactical advantage. They’ve learned from the mistakes of older tech
+giants like Nokia and BlackBerry, who scoffed at the iPhone in 2007 and
+then watched Apple eat their entire market share in just a few years. They
+know they have to buy innovation from outside their walls, as they did with
+both DeepMind and OpenAI.
+Altman and Hassabis knew all this, too, yet their novel legal structures
+failed to stop the Big Tech universe from swallowing them up and driving
+AI’s agenda. Mustafa Suleyman eventually left Google to start Inflection, a
+chatbot firm that tried to rival GPT-4. He made it a public benefit
+corporation, raised more than $1.5 billion, and amassed a powerful cluster of
+AI chips, making Inflection one of the most promising start-ups to challenge
+OpenAI and Google. Yet within a year of its founding, Microsoft had
+swallowed it up. In a likely attempt to avoid scrutiny from antitrust
+regulators, the software giant hired most of Suleyman’s team (instead of
+buying the start-up) and put the DeepMind cofounder in charge of its AI
+efforts. It was a stunning example of how quickly the balance of power was
+shifting back to tech monoliths, and it raised questions about how long other
+companies, like Anthropic, would remain independent too.
+Other well-meaning entrepreneurs had tried and failed to battle the
+monoliths too. Take the company Neeva. Google’s former head of
+advertising Sridhar Ramaswamy started the firm in 2019 after he became
+disillusioned with his employer’s approach to surveillance-based advertising.
+Ramaswamy was a soft-spoken executive who designed Neeva to be a better
+search engine. Instead of invading people’s privacy by tracking their behavior
+and targeting them with ads, it would make money through a simple
+
+subscription plan. When ChatGPT came onto the scene, Ramaswamy got his
+engineers working overtime to build a similar tool that would summarize
+search results. He launched it in early 2023—well before Google did the
+same with Bard.
+“Technological moments like this create an opportunity for more
+competition,” Ramaswamy said at the time, visibly excited about the future.
+Back then, Microsoft’s Satya Nadella was taunting Google and the search
+giant looked like it could become a relic of the past. “Last year, I was
+despondent that it was so hard to dislodge the iron grip of Google,”
+Ramaswamy said. Now things were different.
+Except they weren’t. Just a few months later, Ramaswamy was forced to
+shut Neeva down. Google’s grip on the market was simply too strong. “When
+Google went into code red, we got a ten times bump in usage,” Ramaswamy
+remembers. “But we knew that our lead was short-lived, because you had
+mega-corporations that were going to be putting thousands of people and
+billions of dollars on this problem.”
+Even Bing was struggling to grow with OpenAI’s help. By early 2024,
+Bing’s market share was still hovering at a measly 3 percent, according to
+data analytics firm StatCounter, having failed to make much of a dent in
+Google’s dominance. The incumbents were winning and their territories were
+clear: Google controlled search, Microsoft dominated software, and they
+were both jostling with Amazon to dominate the cloud business.
+Today, the cost of building AI models has risen out of reach of nearly
+everyone who’s not a tech giant. Academics and smaller companies have
+little choice but to get their chips from Nvidia and rent computing power
+from Amazon, Microsoft, or Google, and once companies are on those
+platforms, they are often locked in. AI start-ups frequently complain that
+once they start building their services on Microsoft’s or Amazon’s cloud
+services, it’s difficult to switch away. Those same companies also have rare
+access to the thousands of GPUs needed to build anything like ChatGPT.
+Getting those chips, which can cost around $40,000 each, has been like trying
+to buy concert tickets for a sell-out tour. Nvidia, the world’s main supplier of
+GPUs, has benefited handsomely from the demand. In May 2023, it became
+the latest technology company, after Google, Microsoft, Amazon, Meta, and
+Apple, to reach a market capitalization of $1 trillion. The biggest companies
+in the world by a huge margin were building tech and AI. But rather than
+
+create a thriving market for innovative new companies, the AI boom was
+helping these firms consolidate their power. Having strengthened their grip
+on infrastructure, talent, data, computing power, and profits, there is no
+question that they alone will control our AI future.
+The AGI dreamers helped make that happen. In June 2023, Microsoft’s
+chief financial officer Amy Hood told investors that AI-powered services
+from OpenAI would contribute at least $10 billion to its revenue. She called
+it “the fastest growing $10 billion business in our history.”
+Would it have been better for DeepMind and OpenAI to stay independent
+and assign boards of trustees to govern the direction of AI? That would have
+come with its own risks, as Sam Altman would later discover. Suleyman,
+who fought hard to extricate his company from DeepMind, has argued in
+interviews that large companies can be more trustworthy than smaller ones.
+They are, after all, publicly accountable to their shareholders and staff. But
+the world’s biggest technology firms also have a deeper obligation to their
+shareholders, one that they cannot escape. They must grow their earnings
+each quarter. As their profits plateau or decline, so too will their stock; when
+the stock falls, a company can’t raise capital, and executives and employees
+grumble or flee. The terrifying specter of decline beckons. “These entities
+have to grow,” a former Microsoft executive says. “AI is the answer.”
+Hassabis argues that DeepMind has become a more sensible business.
+“It’s got to the level of maturity now where I think we can improve the lives
+of billions of people,” he says when asked about whether he thinks AGI
+would still need the kind of ethics board he once pushed for. “Google is an
+amazing place.”
+Altman insists that despite pivoting OpenAI to a for-profit company,
+aligning with Microsoft, and sparking an AI arms race, its principles of
+building beneficial AI haven’t changed. And he has little choice but to keep
+launching AI tools to the public. “Deploying is critical to our mission,” he
+says. How else will OpenAI learn, and bring people useful tools like
+ChatGPT? That “requires putting the technology in people’s hands.”
+At the current speed of this race, it’s impossible to predict what will
+happen in the months and years after these words were written in March
+2024. But those future events will be rooted in the designs of a handful of
+people and the systemic forces they operated in. When the question arises of
+whether we can trust Sam Altman and Demis Hassabis, along with Microsoft
+
+and Google, to build our AI future, the answer is that we have little choice in
+the matter. Both men hitched their innovations onto two of the world’s largest
+companies, whose network effects were almost impossible to avoid in
+everyday life, and in so doing, they joined a long history of innovators who
+tweaked their ideals to stay in a race and build power. The result is some of
+the most transformative technology we have ever seen. Now to find out the
+price.
+
+ACKNOWLEDGMENTS
+This book could never have happened without the support and
+encouragement of a small army of people. About a month after ChatGPT was
+released to the world, I sent an idea over to my agent, David Fugate, about
+how two men dreamed of building superintelligent machines, then became
+rivals, and then proxies for a battle between Big Tech companies. David’s
+answer, “YES!” propelled me over the following year to pull it together.
+Janhoi McGregor also gave me the extra kick I needed to embark on a major
+project, as usual over a cheeky Nando’s.
+I’m grateful to Claire Cheek, Sara Beth Haring, Elisa Rivlin, and all the
+wonderful folks at St. Martin’s Press, and my editor Peter Wolverton, who
+provided the level-headed guidance I needed to keep things focused on how a
+transformative invention is being steered by a handful of companies. Pete
+saved me (and you, dear reader) from going down several extraneous rabbit
+holes around transhumanism and the effective altruism movement in this
+story.
+Since we’re on that subject, I must thank Dr. Emile Torres for brilliantly
+tracing the quest to build artificial general intelligence back to darker roots in
+eugenics and for helping me understand the flipside of chasing human
+perfection through machines. David Edmonds did much the same for me on
+the topic of long termism, Toby Ord on effective altruism, and Mike Levine
+on the AI alignment efforts of organizations like Open Philanthropy. Mike
+and I don’t see eye to eye on some of these topics, but I’m very grateful to
+him for his patience and for taking the time to explain his arguments to me.
+Brian Evergreen in Seattle also helped me better understand the AI ethics
+conundrum that was happening inside Microsoft.
+Special thanks to Meredith Whittaker and Reolof Botha, two people from
+very different parts of the technology world—Meredith is the president of the
+
+Signal Foundation and Reolof a partner at venture capital firm Sequoia
+Capital—but both helped crystalize in my mind that the growing dominance
+of a few technology firms in AI was becoming a problem for both society and
+businesses.
+I’ve mentioned anonymous sources in my endnotes, but I must thank the
+many individuals once again who work for tech and AI firms, or former
+employees of OpenAI and DeepMind, including senior executives, who spent
+hours sharing their experiences and, on occasion, deep unease about the
+stranglehold that tech giants have acquired on the field of AI and its new
+move-fast-break-things dynamics. I hope this book has done justice to their
+concerns and all the time they shared with me.
+My editors at Bloomberg Opinion have been incredibly supportive of this
+project, and I’m deeply grateful to Tim O’Brien and Nicole Torres for their
+enthusiasm and immediate willingness to let me take the time I needed to
+write a book that complemented much of what I’d been harping on about in
+columns for the previous year. Many thanks also to all my fellow writers at
+Bloomberg Opinion for their kind words and encouragement, and for making
+the job of tech columnist far more fun than it should be, including Dave Lee,
+Lara Williams, Lionel Laurent, Andrea Felstead, Therese Raphael, Matthew
+Brooker, Howard Chua-Eoan, Chris Hughes, Chris Bryant, Marcus
+Ashworth, Marc Champion, James Hertling, Joi Preciphs, Mark Gilbert,
+Elaine He, Tim Culpan, and also to Javier Blas for his advice on embarking
+on a book project.
+I’m particularly grateful to my colleagues Tim O’Brien, Nicole Torres,
+Paul Davies, and Adrian Wooldridge for their sharp and helpful feedback on
+early versions of the manuscript, which greatly helped me understand the
+view of other readers outside of my writing bubble. My other early readers
+not only showed me where I needed to polish things up or explain things
+better but offered frequent moral support as great friends throughout the
+writing process. Many thanks for that to Miriam Zaccarelli, Victor Zaccarelli,
+Carley Sime, and Kristin Peterson.
+Thank you to my neighbor and friend Catalina “Katina” Montesinos for
+allowing me to work in the quiet solitude of her home while I was on book
+leave. Katina is someone for whom AI can make a substantial and positive
+difference. A former painter who went blind at the age of forty, she became a
+successful sculptor and embraced all the ways technology could help her
+
+“see” the world, keenly exploiting digital assistants like Apple’s Siri. At age
+eighty, she listened in quiet astonishment when I pointed my phone at a
+sculpture on her coffee table and got ChatGPT to generate a detailed analysis
+of its colors, shape, and possible artistic influences. It was, she said,
+“absolutely extraordinary.” I hope that is the direction our world takes AI in
+the future, filling vacancies of information rather than displacing the work
+and creativity of humans.
+Finally, this book could not have happened at all without the support of
+my family, including my father, Philip Withers, who has been nothing but a
+fount of praise for even my smallest accomplishments since I was a kid.
+Thank you to Cara and Wesley for filling the house with laughter and to Isla
+for checking in on the manuscript and cheering me on. I marvel every day at
+how my husband, Mani, holds us all together; he has been a constant source
+of strength and patience, and for that I am especially thankful.
+
+SOURCES
+A Note on Sources
+I’m grateful for the extraordinary work of reporters and authors of numerous
+articles from websites, newspapers, magazines, research papers, podcasts,
+and books who have allowed me to augment this story with so many
+secondary sources, which I list here.
+Throughout the book, where people are quoted in the present tense and
+cited with words such as “says,” “remembers,” or “recalls,” these are direct
+interviews that I conducted with those individuals, and they include Demis
+Hassabis and Sam Altman. Many others whom I spoke to are referred to as
+former employees or individuals familiar with the matter, and who remain
+anonymous for reasons often related to the risk of damaging repercussions for
+speaking out. I am especially grateful to these people for trusting me with
+their insights.
+There are more interviews that I could not include in the story due to
+constraints on space, but that were valuable in giving me context on the lives
+of Sam Altman and Demis Hassabis and their work and the field of AI, as
+well as experts who helped me understand and translate the workings of
+machine-learning systems, neural networks, diffusion systems, and
+transformers into accessible language.
+My conversations with hundreds of industry experts, entrepreneurs,
+venture capitalists, employees and former employees of tech companies, both
+for this book and over the last few years of reporting about the new AI boom
+for Bloomberg Opinion, Wall Street Journal, and Forbes also greatly
+informed my research.
+I exploited my love of running to listen to countless hours of podcast
+interviews with Sam Altman, Demis Hassabis, Ilya Sutskever, Greg
+
+Brockman, and many other individuals who were involved in the creation of
+OpenAI and DeepMind, or who witnessed the evolution of AI from scientific
+backwater to booming business, to help piece together many details of the
+narrative. That often meant frequent stops to type things into my phone, but it
+was worth it.
+
+Chapter 1: High School Hero
+Altman, Sam. “Machine Intelligence, Part 1.” blog.samaltman.com, February 25, 2015.
+Cannon, Craig. “Sam Altman.” Y Combinator (podcast), November 8, 2018.
+“First Look: Loopt Provides More Incentives to Try Location-based Services with Loopt Star.” Robert
+Scoble’s YouTube channel, June 1, 2010.
+Friend, Tad. “Sam Altman’s Manifest Destiny.” New Yorker, October 3, 2016.
+Graham, Paul. “How to Start a Startup.” paulgraham.com, March 2005.
+Graham, Paul. “How Y Combinator Started.” paulgraham.com, March 2012.
+Graham, Paul. “The Word ‘Hacker.’” paulgraham.com, April 2024.
+“How Tesla Became the Elon Musk Co.” Land of the Giants (podcast), Vox Media, August 2, 2023.
+Internet Archive for the now defunct website, http://www.loopt.com/.
+Lessin, Jessica. “This Is How Sam Altman Works the Press and Congress. I Know from Experience.”
+The Information, June 7, 2023.
+Mitchell, Melanie. Artificial Intelligence: A Guide for Thinking Humans. New York: Pelican, 2020.
+Wagstaff, Keith. “The Good Ol’ Days of AOL Chat Rooms.” CNN, July 6, 2012.
+Weil, Elizabeth. “Sam Altman Is the Oppenheimer of Our Age.” New York Magazine, September 25,
+2023.
+Wired. “Sebastian Thrun & Sam Altman Talk Flying Vehicles and Artificial Intelligence.” Video of
+Wired conference panel, October 16, 2018.
+“WWDC 2008 News: Loopt Shows Off New App for the iPhone.” CNET’s YouTube channel, June 10,
+2008.
+
+Chapter 2: Winning, Winning, Winning
+“A.I. Could Solve Some of Humanity’s Hardest Problems. It Already Has.” The Ezra Klein Show, July
+11, 2023.
+Burton-Hill, Clemency. “The Superhero of Artificial Intelligence.” The Guardian, February 16, 2016.
+“Demis Hassabis.” Desert Island Discs (podcast), BBC Radio 4, May 21, 2017.
+“Demis Hassabis, Ph.D.” What It Takes (podcast), American Academy of Achievement, April 23,
+2018.
+“Genius Entrepreneur.” The Bridge, Queens College Cambridge Magazine, September 2014.
+“Google DeepMind’s Demis Hassabis.” The Bottom Line (podcast), BBC Radio 4, October 16, 2023.
+Hassabis, Demis. The Elixir Diaries, columns in Edge magazine, also available at
+https://archive.kontek.net/, 1998–2000.
+Parker, Sam. “Republic: The Revolution Review.” GameSpot, September 2, 2003.
+Pearce, Jacqui. “Getting to Know You,” a Q&A with Angela Hassabis, HBC Accord, (Hendon Baptist
+
+Church newsletter), October 2018.
+“Republic.” Edge magazine, November 1999.
+Weinberg, Steven. Dreams of a Final Theory. New York: Vintage, 1994.
+
+Chapter 3: Save the Humans
+Altman, Sam. “Hard Tech Is Back.” blog.samaltman.com, March 11, 2016.
+Altman, Sam. “Startup Advice.” blog.samaltman.com, June 3, 2013.
+Altman, Sam. “YC and Hard Tech Startups.” ycombinator.com, date not provided.
+Cannon, Craig. “Sam Altman.” Y Combinator (podcast), November 8, 2018.
+Chafkin, Max. “Y Combinator President Sam Altman Is Dreaming Big.” Fast Company, April 16,
+2015.
+Clifford, Catherine. “Nuclear Fusion Start-Up Helion Scores $375 Million Investment from Open AI
+CEO Sam Altman.” CNBC, November 5, 2021.
+Dwoskin, Elizabeth, Marc Fisher, and Nitasha Tiku. “‘King of the Cannibals’: How Sam Altman Took
+Over Silicon Valley.” Washington Post, December 23, 2023.
+Friend, Tad. “Sam Altman’s Manifest Destiny.” New Yorker, October 3, 2016.
+Graham, Paul. “Five Founders.” paulgraham.com, April 2019.
+Graham, Paul. “How to Start a Startup.” paulgraham.com, March 2005.
+“How and Why to Start a Startup—Sam Altman & Dustin Moskovitz—Stanford CS183F: Startup
+School.” Stanford Online’s YouTube channel, April 5, 2017.
+“Paul Graham on Why Sam Altman Took Over as President of Y Combinator in 2014.” This Week in
+Startups Clips’s YouTube channel, March 19, 2019.
+Regalado, Antonio. “A Startup Is Pitching a Mind-Uploading Service that Is ‘100 Percent Fatal.’” MIT
+Technology Review, March 13, 2018.
+“Sam Altman—Leading with Crippling Anxiety, Discovering Meditation, and Building Intelligence
+with Self-Awareness.” The Art of Accomplishment (podcast), January 15, 2022.
+Stiegler, Marc. The Gentle Seduction. New York: Baen, 1990.
+
+Chapter 4: A Better Brain
+Bostrom, Nick. Superintelligence: Paths, Dangers, Strategies. Oxford: Oxford University Press, 2014.
+Cutright, Keisha M., and Mustafa Karataş. “Thinking about God Increases Acceptance of Artificial
+Intelligence in Decision-Making.” Proceedings of the National Academy of Sciences (PNAS) 120, no.
+33 (2023): e2218961120–e2218961120.
+“Demis Hassabis, Ph.D.” What It Takes (podcast), American Academy of Achievement, April 23,
+2018.
+Dowd, Maureen. “Elon Musk’s Billion-Dollar Crusade to Stop the A.I. Apocalypse.” Vanity Fair,
+March 26, 2017.
+Goertzel, Ben. AGI Revolution: An Inside View of the Rise of Artificial General Intelligence.
+Middletown, DE: Humanity+ Press, 2016.
+Hassabis, Demis. “The Neural Processes Underpinning Episodic Memory.” PhD thesis, University
+College London, February 2009.
+Homer-Dixon, Thomas. The Ingenuity Gap. New York: Knopf Doubleday, 2000.
+Kurzweil, Ray. The Age of Spiritual Machines. New York: Penguin, 2000.
+
+McCarthy, John, Marvin L. Minsky, Nathaniel Rochester, and Claude E. Shannon. “A Proposal for the
+Dartmouth Summer Research Project on Artificial Intelligence: August 31, 1955.” The AI Magazine
+27, no. 4 (2006): 12–14. Copies of the original typescript are housed in the archives at Dartmouth
+College and Stanford University. A reproduction of the proposal can be found here:
+https://ojs.aaai.org/aimagazine/index.php/aimagazine/article/view/1904.
+Penrose, Roger. Shadows of the Mind: A Search for the Missing Science of Consciousness. London:
+Vintage, 1995.
+Syed, Matthew. “Demis Hassabis Interview: The Kid from the Comp Who Founded DeepMind and
+Cracked a Mighty Riddle of Science.” The Sunday Times, December 5, 2020.
+“A Systems Neuroscience Approach to Building AGI—Demis Hassabis, Singularity Summit 2010.”
+Google DeepMind’s YouTube channel, March 7, 2018.
+Thiel, Peter, with Blake Masters. Zero to One: Notes on Start Ups, or How to Build the Future.
+London: Virgin Books, 2015.
+
+Chapter 5: For Utopia, for Money
+“Andrew Ng: Deep Learning, Education, and Real-World AI.” Lex Fridman Podcast (podcast),
+February 20, 2020.
+“Bill Gates, Sergey Brin, and Larry Page: Tech Titans.” What It Takes (podcast), American Academy
+of Achievement, achievement.org, January 13, 2020.
+Copeland, Rob. “Google Management Shuffle Points to Retreat from Alphabet Experiment.” Wall
+Street Journal, December 5, 2019.
+Hodson, Hal. “DeepMind and Google: The Battle to Control Artificial Intelligence.” Economist, March
+1, 2019.
+Huxley, Julian. “Transhumanism.” Journal of Humanistic Psychology, January 1968.
+Markram, Henry. “A Brain in a Supercomputer.” TED Global, July 2009.
+Metz, Cade. Genius Makers: The Mavericks Who Brought A.I. to Google, Facebook, and the World.
+New York: Random House Business, 2021.
+“Peter Thiel Says America Has Bigger Problems Than Wokeness.” Honestly with Bari Weiss (podcast),
+May 3, 2023.
+Suleyman, Mustafa, with Michael Bhaskar. The Coming Wave. New York: Crown, 2023.
+
+Chapter 6: The Mission
+Albergotti, Reed. “The Secret History of Elon Musk, Sam Altman, and OpenAI.” Semafor, March 24,
+2023.
+Birhane, Abeba, Pratyusha Kalluri, Dallas Card, William Agnew, Ravit Dotan, and Michelle Bao. “The
+Values Encoded in Machine Learning Research.” FAccT Conference ’22: Proceedings of the 2022
+ACM Conference on Fairness, Accountability, and Transparency (June 2022): 173–84.
+Brockman, Greg. “My Path to OpenAI.” blog.gregbrockman.com, May 3, 2016.
+Conn, Ariel. “Concrete Problems in AI Safety with Dario Amodei and Seth Baum.” Future of Life
+Institute (podcast), August 31, 2016.
+Dowd, Maureen. “Elon Musk’s Billion-Dollar Crusade to Stop the A.I. Apocalypse.” Vanity Fair,
+March 26, 2017.
+Elon Musk vs Sam Altman [2024] CGC-24-612746.
+Friend, Tad. “Sam Altman’s Manifest Destiny.” New Yorker, October 3, 2016.
+
+Galef, Jesse. “Elon Musk Donates $10M to Our Research Program.” futureoflife.org, January 22, 2015.
+“Greg Brockman: OpenAI and AGI.” Lex Fridman Podcast (podcast), April 3, 2019.
+Harris, Mark. “Elon Musk Used to Say He Put $100M in OpenAI, but Now It’s $50M: Here Are the
+Receipts.” TechCrunch, May 18, 2023.
+Metz, Cade. “Ego, Fear and Money: How the A.I. Fuse Was Lit.” New York Times, December 3, 2023.
+Metz, Cade. “Inside OpenAI, Elon Musk’s Wild Plan to Set Artificial Intelligence Free.” Wired, April
+27, 2016.
+Vance, Ashlee. Elon Musk: How the Billionaire CEO of SpaceX and Tesla Is Shaping Our Future.
+London: Virgin Books, 2015.
+
+Chapter 7: Playing Games
+Aron, Jacob. “How to Build the Global Mathematics Brain.” New Scientist, May 4, 2011.
+Byford, Sam. “Google’s AlphaGo AI Defeats World Go Number One Ke Jie.” The Verge, May 23,
+2017.
+Gallagher, Ryan. “Google’s Secret China Project ‘Effectively Ended’ after Internal Confrontation.” The
+Intercept, December 17, 2018.
+Gallagher, Ryan. “Private Meeting Contradicts Google’s Official Story on China.” The Intercept,
+October 9, 2018.
+“Has Anyone Actually Tried to Convince Terry Tao or Other Top Mathematicians to Work on
+Alignment?” www.lesswrong.com, June 8, 2022.
+“How
+to
+Play.”
+British
+Go
+Association,
+updated
+October
+26,
+2017,
+https://www.britgo.org/intro/intro2.html.
+Metz, Cade. Genius Makers: The Mavericks Who Brought A.I. to Google, Facebook, and the World.
+New York: Random House Business, 2021.
+Metz, Cade. “Google Is Already Late to China’s AI Revolution.” Wired, June 2, 2017.
+Rogin, Josh. “Eric Schmidt: The Great Firewall of China Will Fall.” Foreign Policy, July 9, 2012.
+Suleyman, Mustafa, with Michael Bhaskar. The Coming Wave. New York: Crown, 2023.
+Temperton, James. “DeepMind’s New AI Ethics Unit Is the Company’s Next Big Move.” Wired,
+October 4, 2017.
+Yang, Yuan. “Google’s AlphaGo Is World’s Best Go Player.” Financial Times, May 25, 2017.
+
+Chapter 8: Everything Is Awesome
+Angwin, Julia, Jeff Larson, Surya Mattu, and Lauren Kirchner. “Machine Bias.” ProPublica, May 23,
+2016.
+Buolamwini, Joy, and Timnit Gebru. “Gender Shades: Intersectional Accuracy Disparities in
+Commercial Gender Classification.” Proceedings of Machine Learning Research 81 (2018): 1–15.
+Dastin, Jeffrey. “Amazon Scraps Secret AI Recruiting Tool That Showed Bias against Women.”
+Reuters, October 10, 2018.
+Devlin, Hannah, and Alex Hern. “Why Are There So Few Women in Tech? The Truth behind the
+Google Memo.” The Guardian, August 8, 2017.
+Gebru, Timnit, Jamie Morgenstern, Briana Vecchione, Jennifer Wortman Vaughan, Hanna Wallach,
+Hal Daumé III, and Kate Crawford. “Datasheets for Datasets.” Communications of the ACM 64, no.
+12 (2021): 86–92.
+
+Grant, Nico, and Kashmir Hill. “Google’s Photo App Still Can’t Find Gorillas. And Neither Can
+Apple’s.” New York Times, May 22, 2023.
+Harris, Josh. “There Was All Sorts of Toxic Behaviour’: Timnit Gebru on Her Sacking by Google, AI’s
+Dangers and Big Tech’s Biases.” The Guardian, May 22, 2023.
+Horwitz, Jeff. “The Facebook Files.” Wall Street Journal, October 1, 2021.
+Payton, L’Oreal Thompson. “Americans Check Their Phones 144 Times a Day. Here’s How to Cut
+Back.” Fortune, July 19, 2023.
+Simonite, Tom. “What Really Happened When Google Ousted Timnit Gebru.” Wired, June 8, 2021.
+“The Social Atrocity: Meta and the Right to Remedy for the Rohingya.” Amnesty International report,
+September 29, 2022.
+Wakabayashi, Daisuke, and Katie Benner. “How Google Protected Andy Rubin, the ‘Father of
+Android.’” New York Times, October 25, 2018.
+
+Chapter 9: The Goliath Paradox
+de Vynck, Gerrit. “Google’s Cloud Unit Won’t Sell a Type of Facial Recognition Tech.” Bloomberg,
+December 13, 2018.
+“Google Duplex: A.I. Assistant Calls Local Businesses to Make Appointments.” Jeff Grubb’s Game
+Mess’s YouTube channel, May 8, 2018.
+Kruppa, Miles, and Sam Schechner. “How Google Became Cautious of AI and Gave Microsoft an
+Opening.” Wall Street Journal, March 7, 2023.
+Love, Julia. “Google Says Over Half of Generative AI Startups Use Its Cloud.” Bloomberg, August 29,
+2023.
+Nylen, Leah. “Google Paid $26 Billion to Be Default Search Engine in 2021.” Bloomberg, October 17,
+2021.
+Uszkoreit, Jakob. “Transformer: A Novel Neural Network Architecture for Language Understanding.”
+blog.research.google, August 31, 2017.
+Vaswani, Ashish, Noam Shazeer, Niki Parmar, Jakob Uszkoreit, Llion Jones, Aidan N. Gomez, Lukasz
+Kaiser, and Illia Polosukhin. “Attention Is All You Need.” Advances in Neural Information
+Processing Systems 30 (2017).
+
+Chapter 10: Size Matters
+Brockman, Greg (@gdb). “Held our civil ceremony in the @OpenAI office last week. Officiated by
+@ilyasut, with the robot hand serving as ring bearer. Wedding planning to commence soon.” Twitter,
+November 12, 2019, 9:39 a.m. https://twitter.com/gdb/status/1194293590979014657?lang=en.
+Brockman, Greg. “Microsoft Invests in and Partners with OpenAI to Support Us Building Beneficial
+AGI.” www.openai.com, July 22, 2019.
+“Greg Brockman: OpenAI and AGI.” Lex Fridman Podcast (podcast), April 3, 2019.
+Hao, Karen. “The Messy, Secretive Reality behind OpenAI’s Bid to Save the World.” MIT Technology
+Review, February 17, 2020.
+Hao, Karen, and Charlie Warzel. “Inside the Chaos at OpenAI.” The Atlantic, November 19, 2023.
+Jin, Berber, and Keach Hagey. “The Contradictions of Sam Altman, AI Crusader.” Wall Street Journal,
+March 31, 2023.
+Kraft, Amy. “Microsoft Shuts Down AI Chatbot after It Turned into a Nazi.” CBS News, March 25,
+2016.
+
+Levy, Steven. “What OpenAI Really Wants.” Wired, September 5, 2023.
+Metz, Cade. “A.I. Researchers Are Making More Than $1 Million, Even at a Nonprofit.” New York
+Times, April 19, 2018.
+Metz, Cade. “The ChatGPT King Isn’t Worried, but He Knows You Might Be.” New York Times,
+March 31, 2023.
+“OpenAI Charter.” www.openai.com/charter, April 9, 2018.
+Radford, Alec, Karthik Narasimhan, Tim Salimans, and Ilya Sutskever. “Improving Language
+Understanding by Generative Pre-Training.” www.openai.com, June 11, 2018.
+Radford, Alec, Jeffrey Wu, Rewon Child, David Luan, Dario Amodei, and Ilya Sutskever. “Language
+Models Are Unsupervised Multitask Learners.” www .openai.com, February 14, 2019.
+
+Chapter 11: Bound to Big Tech
+Ahmed, Nur, Muntasir Wahed, and Neil C. Thompson. “The Growing Influence of Industry in AI
+Research.” Science, March 2, 2023.
+Amodei, Dario, Chris Olah, Jacob Steinhardt, Paul Christiano, John Schulman, and Dan Mané.
+“Concrete Problems in AI Safety.” www.arxiv.org, July 25, 2016.
+Copeland, Rob. “Google Management Shuffle Points to Retreat from Alphabet Experiment.” Wall
+Street Journal, December 5, 2019.
+Coulter, Martin, and Hugh Langley. “DeepMind’s Cofounder Was Placed on Leave after Employees
+Complained about Bullying and Humiliation for Years. Then Google Made Him a VP.” Business
+Insider, August 7, 2021.
+Friend, Tad. “Sam Altman’s Manifest Destiny.” New Yorker, October 3, 2016.
+Hodson, Hal. “Revealed: Google AI Has Access to Huge Haul of NHS Patient Data.” New Scientist,
+April 29, 2016.
+Ludlow, Edward, Matt Day, and Dina Bass. “Amazon to Invest Up to $4 Billion in AI Startup
+Anthropic.” Bloomberg, September 25, 2023.
+Piper, Kelsey. “Exclusive: Google Cancels AI Ethics Board in Response to Outcry.” Vox, April 4,
+2019.
+Primack, Dan. “Google Is Investing $2 Billion into Anthropic, a Rival to OpenAI.” Axios, October 30,
+2023.
+Waters, Richard. “DeepMind Co-founder Leaves Google for Venture Capital Firm.” Financial Times,
+January 21, 2022.
+
+Chapter 12: Myth Busters
+Abid, Abubakar, Maheen Farooqi, and James Zou. “Large Language Models Associate Muslims with
+Violence.” Nature Machine Intelligence 3 (2021): 461–63.
+Barrett, Paul, Justin Hendrix, and Grant Sims. “How Tech Platforms Fuel U.S. Political Polarization
+and What Government Can Do about It.” www.brookings.edu, September 27, 2021.
+Bender, Emily, Timnit Gebru, Angelina McMillan-Major, and Shmargaret Shmitchell. “On the Dangers
+of Stochastic Parrots: Can Language Models Be Too Big?” FAccTConference ’21: Proceedings of
+the 2021 ACM Conference on Fairness, Accountability, and Transparency (March 2021): 610–23.
+https://dl.acm.org/doi/10.1145/3442188.3445922.
+Brown, Tom B., Benjamin Mann, Nick Ryder, Melanie Subbiah, Jared Kaplan, Prafulla Dhariwal,
+Arvind Neelakantan, Pranav Shyam, Girish Sastry, Amanda Askell, Sandhini Agarwal, Ariel Herbert-
+
+Voss, Gretchen Krueger, Tom Henighan, Rewon Child, Aditya Ramesh, Daniel M. Ziegler, Jeffrey
+Wu, Clemens Winter, Christopher Hesse, Mark Chen, Eric Sigler, Mateusz Litwin, Scott Gray,
+Benjamin Chess, Jack Clark, Christopher Berner, Sam McCandlish, Alec Radford, Ilya Sutskever,
+and Dario Amodei. “Language Models Are Few-Shot Learners.” www.openai.com, July 22, 2020.
+Gehman, Samuel, Suchin Gururangan, Maarten Sap, Yejin Choi, and Noah A. Smith.
+“RealToxicityPrompts: Evaluating Neural Toxic Degeneration in Language Models.” ACL
+Anthology. Findings of the Association for Computational Linguistics: EMNLP 2020, November
+2020.
+Hornigold, Thomas. “This Chatbot Has Over 660 Million Users—and It Wants to Be Their Best
+Friend.” Singularity Hub, July 14, 2019.
+Jin, Berber, and Miles Kruppa. “Microsoft to Deepen OpenAI Partnership, Invest Billions in ChatGPT
+Creator.” Wall Street Journal, January 23, 2023.
+Lecher, Colin. “The Artificial Intelligence Field Is Too White and Too Male, Researchers Say.” The
+Verge, April 17, 2019.
+Lemoine, Blake. “I Worked on Google’s AI. My Fears Are Coming True.” Newsweek, February 27,
+2023.
+Lodewick, Colin. “Google’s Suspended AI Engineer Corrects the Record: He Didn’t Hire an Attorney
+for the ‘Sentient’ Chatbot, He Just Made Introductions—the Bot Hired the Lawyer.” Fortune, June
+23, 2022.
+Luccioni, Alexandra, and Joseph Viviano. “What’s in the Box? An Analysis of Undesirable Content in
+the Common Crawl Corpus.” Proceedings of the 59th Annual Meeting of the Association for
+Computational Linguistics and the 11th International Joint Conference on Natural Language
+Processing. Volume 2: Short Papers (2021): 182–89.
+Muller, Britney. “BERT 101: State of the Art NLP Model Explained.” www.huggingface.co, March 2,
+2022.
+Newton, Casey. “The Withering Email That Got an Ethical AI Researcher Fired at Google.”
+Platformer, December 3, 2020.
+Nicholson, Jenny. “The Gender Bias Inside GPT-3.” www.medium.com, March 8, 2022.
+Perrigo, Billy. “Exclusive: OpenAI Used Kenyan Workers on Less Than $2 Per Hour to Make
+ChatGPT Less Toxic.” Time, January 18, 2023.
+Silverman, Craig, Craig Timberg, Jeff Kao, and Jeremy B. Merrill. “Facebook Hosted Surge of
+Misinformation and Insurrection Threats in Months Leading Up to Jan. 6 Attack, Records Show.”
+ProPublica and Washington Post, January 4, 2022.
+Simonite, Tom. “What Really Happened When Google Ousted Timnit Gebru.” Wired, June 8, 2021.
+Tiku, Nitasha. “The Google Engineer Who Thinks the Company’s AI Has Come to Life.” Washington
+Post, June 11, 2022.
+Venkit, Pranav Narayanan, Mukund Srinath, and Shomir Wilson. “A Study of Implicit Language
+Model Bias against People with Disabilities.” Proceedings of the 29th International Conference on
+Computational Linguistics (2022): 1324–32.
+Wendler, Chris, Veniamin Veselovsky, Giovanni Monea, and Robert West. “Do Llamas Work in
+English? On the Latent Language of Multilingual Transformers.” www.arxiv.org, February 16, 2024.
+
+Chapter 13: Hello, ChatGPT
+“AlphaFold: The Making of a Scientific Breakthrough.” Google DeepMind’s YouTube channel,
+
+November 30, 2020.
+Andersen, Ross. “Does Sam Altman Know What He’s Creating?” The Atlantic, July 24, 2023.
+Grant, Nico. “Google Calls in Help from Larry Page and Sergey Brin for A.I. Fight.” New York Times,
+January 20, 2023.
+Grant, Nico, and Cade Metz. “A New Chat Bot Is a ‘Code Red’ for Google’s Search Business.” New
+York Times, December 21, 2022.
+Hao, Karen, and Charlie Warzel. “Inside the Chaos at OpenAI.” The Atlantic, November 19, 2023.
+Heikkilä, Melissa. “This Artist Is Dominating AI-generated Art. And He’s Not Happy About It.” MIT
+Technology Review, September 16, 2022.
+“Introducing ChatGPT.” www.openai.com, November 30, 2022.
+Johnson, Khari. “DALL-E 2 Creates Incredible Images—and Biased Ones You Don’t See.” Wired,
+May 5, 2022.
+McLaughlin, Kevin, and Aaron Holmes. “How Microsoft’s Stumbles Led to Its OpenAI Alliance.” The
+Information, January 23, 2023.
+Merritt, Rick. “AI Opener: OpenAI’s Sutskever in Conversation with Jensen Huang.”
+www.blogs.nvidia.com, March 22, 2023.
+“Microsoft CTO Kevin Scott on AI Copilots, Disagreeing with OpenAI, and Sydney Making a
+Comeback.” Decoder with Nilay Patel (podcast), May 23, 2023.
+Patel, Nilay. “Microsoft Thinks AI Can Beat Google at Search—CEO Satya Nadella Explains Why.”
+The Verge, February 8, 2023.
+Pichai, Sundar. “Google DeepMind: Bringing Together Two World-Class AI Teams.”
+www.blog.google, April 20, 2023.
+Rawat, Deeksha. “Unravelling the Dynamics of Diffusion Model: From Early Concept to Cutting-Edge
+Applications.” www.medium.com, August 5, 2023.
+Roose, Kevin. “Bing’s A.I. Chat: ‘I Want to Be Alive.’” New York Times, February 16, 2023.
+“Sam Altman on the A.I. Revolution, Trillionaires and the Future of Political Power.” The Ezra Klein
+Show (podcast), June 11, 2021.
+Weise, Karen, Cade Metz, Nico Grant, and Mike Isaac. “Inside the A.I. Arms Race That Changed
+Silicon Valley Forever.” New York Times, December 5, 2023.
+
+Chapter 14: A Vague Sense of Doom
+Details about Open Philanthropy’s disclosure of its executive director being married to someone who
+worked at OpenAI comes from www.openphilanthropy.org/grants/openai-general-support/.
+Details of investments by FTX founders into Anthropic come from Pitchbook, a market research firm.
+Details on Open Philanthropy’s grants and funding come from www.openphilanthropy.org/grants/.
+Texts between William MacAskill and Elon Musk are sourced from court filings that were released as
+part of a pretrial discovery process in a legal battle between Musk and Twitter, dated September 28,
+2022.
+Anderson, Mark. “Advice for CEOs Under Pressure from the Board to Use Generative AI.” Fast
+Company, October 31, 2023.
+Berg, Andrew, Christ Papageorgiou, and Maryam Vaziri. “Technology’s Bifurcated Bite.” F&D
+Magazine, International Monetary Fund, December 2023.
+Bordelon, Brendan. “How a Billionaire-Backed Network of AI Advisers Took Over Washington.”
+
+Politico, February 23, 2024.
+“EU AI Act: First Regulation on Artificial Intelligence.” www.europarl.europa.eu, June 8, 2023.
+Gross, Nicole. “What ChatGPT Tells Us about Gender: A Cautionary Tale about Performativity and
+Gender Biases in AI.” Social Sciences, August 1, 2023.
+Johnson, Simon, and Daron Acemoglu. Power and Progress: Our Thousand-Year Struggle Over
+Technology and Prosperity. New York: Basic Books, 2023.
+Lewis, Gideon. “The Reluctant Prophet of Effective Altruism.” New Yorker, August 8, 2022.
+Lewis, Michael. Going Infinite. New York: Penguin, 2023.
+MacAskill, William. What We Owe the Future. London: Oneworld, 2022.
+Metz, Cade. “The ChatGPT King Isn’t Worried, but He Knows You Might Be.” New York Times,
+March 31, 2023.
+Metz, Cade. “‘The Godfather of A.I.’ Leaves Google and Warns of Danger Ahead.” New York Times,
+May 1, 2023.
+Millar, George. “The Magical Number Seven, Plus or Minus Two.” Psychological Review, 1956.
+Milmo, Dan, and Alex Hern. “Discrimination Is a Bigger AI Risk Than Human Extinction—EU
+Commissioner.” The Guardian, June 14, 2023.
+Mollman, Steve. “A Lawyer Fired after Citing ChatGPT-Generated Fake Cases Is Sticking with AI
+Tools.” Fortune, November 17, 2023.
+Moss, Sebastian. “How Microsoft Wins.” www.datacenterdynamics.com, November 24, 2023.
+O’Brien, Sara Ashley. “Bumble CEO Whitney Wolfe Herd Steps Down.” Wall Street Journal,
+November 6, 2023.
+“Pause Giant AI Experiments: An Open Letter.” Future of Life Institute, www .futureoflife.org, March
+22, 2023.
+Perrigo, Billy. “OpenAI Could Quit Europe Over New AI Rules, CEO Sam Altman Warns.” Time, May
+25, 2023.
+Piantadosi, Steven (@spiantado). “Yes, ChatGPT is amazing and impressive. No, @OpenAI has not
+come close to addressing the problem of bias. Filters appear to be bypassed with simple tricks, and
+superficially
+masked.”
+Twitter,
+December
+4,
+2022,
+10:55
+a.m.
+https://twitter.com/spiantado/status/1599462375887114240?lang=en.
+Piper, Kelsey. “Sam Bankman-Fried Tries to Explain Himself.” Vox, November 16, 2022.
+“Rishi Sunak & Elon Musk: Talk AI, Tech & the Future.” Rish Sunak’s YouTube channel, November
+3, 2023.
+“Romney Leads Senate Hearing on Addressing Potential Threats Posed by AI, Quantum Computing,
+and Other Emerging Technology.” www.romney.senate.gov, September 19, 2023.
+Roose, Kevin. “Inside the White-Hot Center of A.I. Doomerism.” New York Times, July 11, 2023.
+“Sam Altman: ‘I Trust Answers Generated by ChatGPT Least than Anybody Else on Earth.’” Business
+Today’s YouTube channel, June 8, 2023.
+Singer, Peter. The Life You Can Save. New York: Random House, 2010.
+“Statement on AI Risk.” Center for AI Safety, www.safe.ai, May 2023.
+Vallance, Chris. “Artificial Intelligence Could Lead to Extinction, Experts Warn.” BBC News, May 30,
+2023.
+Vincent, James. “OpenAI Sued for Defamation after ChatGPT Fabricates Legal Accusations against
+
+Radio Host.” The Verge, June 9, 2023.
+Weprin, Alex. “Jeffrey Katzenberg: AI Will Drastically Cut Number of Workers It Takes to Make
+Animated Movies.” Hollywood Reporter, November 9, 2023.
+Yudkowsky, Eliezer. “Pausing AI Developments Isn’t Enough. We Need to Shut It All Down.” Time,
+March 29, 2023.
+
+Chapter 15: Checkmate
+
+“The Capabilities of Multimodal AI|Gemini Demo.” Google’s YouTube channel, December 6, 2023.
+Dastin, Jeffrey, Krystal Hu, and Paresh Dave. “Exclusive: ChatGPT Owner OpenAI Projects $1 Billion
+in Revenue by 2024.” Reuters, December 15, 2022.
+Gurman, Mark. “Apple’s iPhone Design Chief Enlisted by Jony Ive, Sam Altman to Work on AI
+Devices.” Bloomberg, December 26, 2023.
+Hagey, Keach, Deepa Seetharaman, and Berber Jin. “Behind the Scenes of Sam Altman’s Showdown at
+OpenAI.” Wall Street Journal, November 22, 2023.
+Hawkins, Mackenzie, Edward Ludlow, Gillian Tan, and Dina Bass. “OpenAI’s Sam Altman Seeks US
+Blessing to Raise Billions for AI Chips.” Bloomberg, February 16, 2024.
+Heath, Alex. “Mark Zuckerberg’s New Goal Is Creating Artificial General Intelligence.” The Verge,
+January 18, 2024.
+Imbrie, Andrew, Owen Daniels, and Helen Toner. “Decoding Intentions: Artificial Intelligence and
+Costly Signals.” Center for Security and Emerging Technology, October 2023.
+Metz, Cade, Tripp Mickle, and Mike Isaac. “Before Altman’s Ouster, OpenAI’s Board Was Divided
+and Feuding.” New York Times, November 21, 2023.
+Roose, Kevin. “Inside the White-Hot Center of A.I. Doomerism.” New York Times, July 11, 2023.
+Sigalos, MacKenzie, and Ryan Browne. “OpenAI’s Sam Altman Says Human-level AI Is Coming but
+Will Change World Much Less Than We Think.” CNBC, January 16, 2024.
+Victor, Jon, and Amir Efrati. “OpenAI Made an AI Breakthrough before Altman Firing, Stoking
+Excitement and Concern.” The Information, November 22, 2023.
+Walker, Bernadette. “Inside OpenAI’s Shock Firing of Sam Altman.” Bloomberg, November 20, 2023.
+Zuckerberg, Mark. “Some Updates on Our AI Efforts.” Video posted January 18, 2024 on Facebook.
+https://www.facebook.com/zuck/posts/pfbid02UhntmXwNBLiV8EZHK71gAQmTx8i4vhfte9vfqjrqyGytfuW4dPQSQ
+
+Chapter 16: In the Shadow of Monopolies
+Bommasani, Rishi, Kevin Klyman, Shayne Longpre, Sayash Kapoor, Nestor Maslej, Betty Xiong,
+Daniel Zhang, and Percy Liang. “The Foundation Model Transparency Index.” Stanford Center for
+Research on Foundation Models (CRFM) and Stanford Institute for Human-Centered Artificial
+Intelligence (HAI), October 18, 2023.
+Cheng, Michelle. “AI Girlfriend Bots Are Already Flooding OpenAI’s GPT Store.” Quartz, January 11,
+2024.
+Cheng, Michelle. “A Startup Founded by Former Google Employees Claims that Users Spend Two
+Hours a Day with Its AI Chatbots.” Quartz, October 12, 2023.
+Holmes, Aaron. “Microsoft CFO Says OpenAI and Other AI Products Will Add $10 Billion to
+Revenue.” The Information, June 2023.
+“Introducing the GPT Store.” www.openai.com, January 10, 2024.
+Leswing, Kif. “Nvidia’s AI Chips Are Selling for More than $40,000 on eBay.” CNBC, April 14, 2023.
+
+“The Long-Term Benefit Trust.” www.anthropic.com/news/the-long-term-benefit-trust, September 19,
+2023.
+Schiffmann, Avi (@AviSchiffmann). “I just built the world’s most personal wearable AI! You can talk
+to Tab about anything in your life. Our computers are now our creative partners!” [demo of Tab].
+Twitter,
+October
+1,
+2023,
+5:12
+a.m.
+https://twitter.com/AviSchiffmann/status/1708439854005321954?lang=en.
+Vance, Ashlee. “Elon Musk’s Brain Implant Startup Is Ready to Start Surgery.” Bloomberg
+Businessweek, November 7, 2023.
+
+INDEX
+The index that appeared in the print version of this title does not
+match the pages in your e-book. Please use the search function on
+your e-reading device to search for terms of interest. For your
+reference, the terms that appear in the print index are listed below.
+80,000 Hours (group)
+Abbott, Andy
+Acadia, Michael
+Acemoglu, Daron
+Acton
+advertising, Loopt and
+Age of Spiritual Machines, The (Kurzweil)
+AGI. See artificial general intelligence.
+AI accelerationists
+AI Act (Europe)
+AI Now Institute
+Airbnb
+AI Safety Summit
+Alphabet
+autonomous units model and
+China and
+DeepMind and
+valuation of
+See also Google
+AlphaFold
+AlphaFold Protein Structure Database
+AlphaGo
+Altman, Connie
+Altman, Jerry
+Altman, Sam
+AOL chat rooms and
+approach to AI of
+on bias in DALL-E 2
+blog of
+
+on ChatGPT
+ChatGPT and
+concept of death and
+creation of OpenAI and
+DeepMind recruits and
+detachment from people and
+early life of
+funding for OpenAI and
+government policy and
+Hassabis and
+Hydrazine Capital and
+interest in AI
+at John Burroughs (school)
+Loopt and
+Microsoft and
+Musk and
+Nadella on
+Reddit and
+removal from OpenAI
+reputation as tech savior and
+restructuring of OpenAI and
+“ship it” strategy and
+Silicon Valley and
+Stanford University and
+Stochastic Parrots paper and
+on threats posed by AI
+Toner’s paper and
+transhumanism and
+Y Combinator and
+Amazon
+America Online (AOL), LGBTQ community and
+Amodei, Daniela
+Amodei, Dario
+Anthropic and
+concerns about AI and
+departure from OpenAI
+OpenAI’s Microsoft partnership and
+Open Philanthropy and
+Android
+Anthropic
+Apple
+Art of Accomplishment podcast
+artificial general intelligence (AGI)
+DALL-E 2 and
+economic promises and
+human brain model and
+OpenAI and
+philosophical battle over
+
+pursuit of
+artificial intelligence
+accelerationists and
+bias/racism and
+China and
+depletion of academic experts to tech in
+distraction and
+effective altruism and
+effect of tech companies of research field and
+ethics vs. safety and
+fears over speed of development of
+future impacts of
+government policy and
+human interaction with
+language bias in data sets
+open-source
+p(doom) and
+philosophical battle over
+political polarization and
+propaganda and
+public imagination and
+reality as simulation and
+religion and
+scale and
+terminology and
+transparency and
+Asana
+Asimov, Isaac
+attention
+Baele, Stephane
+Baidu
+Bankman-Fried, Sam
+Bard
+Battery Club
+Beckstead, Nick
+Bender, Emily
+Bengio, Yoshua
+BERT
+“Better Language Models and Their Implications” (OpenAI)
+Bing Translate
+Birhane, Abeba
+BlackBerry
+Blumenthal, Richard
+BooksCorpus
+Boost Mobile
+Bostrom, Nick
+Brexit
+
+Brin, Sergey
+British Eugenics Society
+Brockman, Anna
+Brockman, Greg
+on Altman
+departure from OpenAI
+funding and
+marriage of
+Microsoft partnership and
+Musk and
+OpenAI and
+removal from OpenAI board and
+restructuring of OpenAI and
+Brookings Institute
+Bullfrog Productions
+Bumble
+Buolamwini, Joy
+Buterin, Vitalik
+Calico
+Cambridge Analytica
+Cambridge University
+Center for AI Safety
+Center for Effective Altruism
+Center for Human-Compatible AI
+Character.ai
+ChatGPT
+ChatGPT Plus
+China
+Chrome
+Claude
+Claude Pro
+cloud computing
+Common Crawl
+COMPAS (Correctional Offender Management Profiling for Alternative Sanctions)
+“Concrete Problems in AI Safety” (Amodei)
+Copilot
+Coppin, Ben
+coreference resolution
+Cotra, Ajeya
+Cruise
+DALL-E 2
+D’Angelo, Adam
+Dartmouth College
+Datasheets for Datasets
+Dayan, Peter
+Dean, Jeff
+
+Deep Blue
+DeepMind
+Alphabet and
+AlphaFold
+AlphaGo and
+Applied
+ChatGPT and
+culture of secrecy and
+current state of
+ethical oversight board and
+ethics and
+ethics council and
+Facebook and
+formation of
+funding and
+Gemini
+as global interest company
+Google acquisition of
+independent review boards and
+large language models and
+McDonagh on
+medical data and
+merger with Google Brain and
+military use and
+Musk offer and
+OpenAI and
+racism and bias and
+recruiting and
+restructuring efforts and
+diffusion models
+digital assistants
+Dota
+Dota 2
+Dreams of a Final Theory, (Weinberg)
+DreamWorks Animation
+Duplex
+Durbin, Dick
+eBay
+Edge magazine
+Edmonds, David
+effective altruism
+Elixir Studios
+European Digital Rights Initiative
+European Union
+Evil Genius
+Evil Genius 2
+
+Fable
+Facebook
+Acton and
+bias and
+buying of startups and
+Cambridge Analytics scandal
+concerns tainting reputation of
+corporate bloat and
+data access and
+Facebook AI Research
+as free
+Loopt vs.
+network effects and
+political divisions and
+scale of
+word embedding and
+Facebook AI Research
+facial recognition systems
+Fast Company
+fitness functions
+Foreign Policy
+Friedman, Milton
+Frontline
+FTX
+FTX Future Fund
+Future of Life Institute
+Gates, Bill
+Gebru, Timnit
+at Google
+concerns about bias and
+paper with Bender and
+recommendations for data set training and
+Gemini
+Genius Makers (Metz)
+“Gentle Seduction, The” (Stiegler)
+GitHub Copilot
+Go (board game)
+Goertzel, Ben
+Going Infinite (Lewis)
+Gomes, Ben
+Google
+acquisition of DeepMind and
+advertising and
+AI bias and
+Anthropic and
+Bard
+BERT and
+
+bias and
+buying of start-ups and
+ChatGPT and
+China and
+Chrome
+cloud computing and
+concerns tainting reputation of
+corporate bloat and
+data for AI training and
+DeepMind ethics and safety board and
+Gebru and
+gender discrimination and
+Google Brain
+Google Maps
+Google Translate
+Google X
+Graham on
+LaMDA and
+Lemoine and
+Meena chatbot and
+Mitchell and
+Open Research Group
+personal data
+principles regarding AI
+Project Maven and
+revenue of
+scale of
+Stochastic Parrots paper and
+Street View
+TPU and
+transformers and
+transition to Alphabet
+transparency issues and
+word embedding and
+Google Brain
+Google Brain Women and Allies group
+Google Effect
+Google Maps
+Google Translate
+Google X
+GPT-1
+GPT-2
+GPT-3
+GPT-3.5
+GPT-4
+GPT-5
+Graham, Paul
+Grand Theft Auto
+
+Greylock Partners
+Gulati, Sheila
+Hassabis, Angela
+Hassabis, Costas
+Hassabis, Demis
+AlphaGo and
+Altman and
+Bullfrog Productions and
+ChatGPT and
+chess and
+computers and
+culture of DeepMind and
+early life of
+Elixir Studios and
+ethics and safety oversight board and
+Facebook offer and
+formation of DeepMind and
+GIC plan and
+Google acquisition of DeepMind and
+Google DeepMind and
+ideas about artificial intelligence and
+interest in AI and
+Musk and
+neuroscience and
+OpenAI and
+philosophical battles over AI and
+Pichai and
+religion and
+role of at Google
+Singularity Summit and
+Suleyman and
+Theme Park game and
+Thiel and
+Hawley, Josh
+Helion Energy
+Hendon Baptist Church
+Hinton, Geoffrey
+Hoffman, Reid
+DeepMind and
+Microsoft connection and
+OpenAI and
+PayPal Mafia and
+as peacemaker
+Suleyman and
+Homer-Dixon, Thomas
+Hood, Amy
+Human Brain Project
+
+Huxley, Julian
+Hydrazine Capital
+IBM
+ImageNet
+independent boards
+Inflection
+Ingenuity Gap, The (Homer-Dixon)
+Instagram
+Intercept, The
+International Monetary Fund
+interplanetary colonization
+Ive, Jony
+James, Noreen
+job displacement
+John Burroughs school
+Jones, Llion
+Jurvetson, Steve
+Kaiser, Lukasz
+Karnofsky, Holden
+Kasparov, Garry
+Katzenberg, Jeffrey
+Keep America Beautiful
+Ke Jie
+Kindroid
+Klein, Ezra
+Koum, Jan
+Kurzweil, Ray
+Kuyda, Eugenia
+Language Model for Dialogue Applications (LaMDA)
+large language models
+LeCun, Yann
+Lee Sedol
+Legg, Shane
+artificial general intelligence (AGI) and
+DeepMind ethics and safety board and
+on early DeepMind struggles
+early life of
+Facebook offer and
+formation of DeepMind and
+funding for DeepMind and
+Google acquisition and
+Google’s autonomous units model and
+Hassabis and
+on Hassabis’s role at Google
+role at DeepMind and
+
+transhumanism and
+Lemoine, Blake
+Lessin, Jessica
+LessWrong
+Lewis, Michael
+Li, Fei-Fei
+Life You Can Save, The (Singer)
+LinkedIn
+Livingston, Jessica
+Loopt
+MacAskill, Will
+machine learning
+Making of the Atomic Bomb, The (Rhodes)
+Markham, Henry
+Massachusetts Institute of Technology
+McCauley, Tasha
+McDonagh, Joe, Elixir and
+Meena chatbot
+Meituan
+Meta. See also Facebook
+Metz, Cade
+Microsoft
+Azure
+Bing
+ChatGPT and
+cloud computing and
+Copilot
+corporate bloat and
+facial recognition and
+Gebru and
+GitHub Copilot and
+Inflection and
+market capitalization of
+Microsoft Research
+Nadella and
+OpenAI and
+as partner for OpenAI
+Tay chatbot
+Visual Studio
+Microsoft Research Asia
+Millar, George
+Minecraft
+Mitchell, Margaret
+at Google
+concerns about bias
+paper with Bender and
+Molyneux, Peter
+
+Moskovitz, Dustin
+Mozilla Foundation
+Murati, Mira
+Musk, Elon
+AI Safety Summit and
+bad-mouthing of Hassabis and
+call for AI pause and
+DeepMind and
+effective altruism and
+fears about AI and
+Hassabis and
+ideological focus of
+interplanetary colonization and
+as member of PayPal Mafia and
+Neuralink and
+offer to acquire DeepMind of
+OpenAI and
+Page and
+PayPal and
+Twitter and
+Myanmar
+Nadella, Satya
+NASA
+Nectome
+Neeva
+Nest
+Netflix
+network effects
+Neuralink
+neural networks
+NeurIPS
+“Neuroscience-Informed Deep Learning” (Ng)
+Newsweek
+New Yorker
+New York Times
+NFL
+Ng, Andrew, at Google
+Nokia
+Nvidia
+Obama, Barack
+OpenAI
+AGI and
+AI Act and
+Altman’s removal from
+Amodei and
+bias in ChatGPT and
+
+capped-profit structure and
+ChatGPT and
+ChatGPT Plus
+Codex
+competition with DeepMind and
+computing power and
+DALL-E 2
+effective altruism and
+funding and
+GPT-1
+GPT-2
+GPT-3
+GPT-3.5
+GPT-4
+GPT-5
+GPT Store and
+hallucination in ChatGPT and
+ideas behind
+internal concerns about ChatGPT
+large language models
+LessWrong community and
+Microsoft and
+Musk and
+principles and
+recruiting and
+Reddit and
+revenue of
+scale and
+Superalignment Team
+transformers and
+transparency issues and
+Open Philanthropy
+Oppenheimer, Robert
+Ord, Toby
+overview effect
+Page, Larry
+background of
+change in leadership at Google and
+ChatGPT response and
+China and
+DeepMind ethics and safety board and
+Future of Life Institute conference
+Go and
+Google acquisition of DeepMind and
+leadership of DeepMind and
+Musk and
+Ng and
+
+PageRank algorithm
+Pantic, Maja
+Parfit, Derek
+PayPal
+PayPal Mafia
+Penrose, Roger
+Piantadosi, Steven
+Pichai, Sundar
+AlphaGo and
+as CEO of Alphabet
+DeepMind and
+Google DeepMind and
+on Google employees starting businesses
+hopes for DeepMind research and
+on LaMDA
+leadership at Google and
+Pitchbook
+policing
+Politico
+Polosukhin, Illia
+Populous
+privacy, Loopt and
+Ptacek, Thomas H.
+Quora
+Radford, Alec
+Ramaswamy, Sridhar
+Reddit
+reinforcement learning by human feedback (RLHF)
+religion, Hassabis and
+Replika
+Republic: The Revolution
+Rethink Priorities
+Retro Biosciences
+Rohingya
+Romney, Mitt
+Roose, Kevin
+Rubin, Andy
+Rutkowski, Greg
+Schiffmann, Avi
+Schmidt, Eric
+Scott, Kevin
+Scribd
+Shadows of the Mind (Penrose)
+Shazeer, Noam
+Shear, Emmet
+short-term memory
+
+Silicon Valley
+Altman on
+Big Tech’s ability to buy competitors
+corporate bloat and
+looming concerns about tech giants and
+savior culture and
+years off and
+Singer, Peter
+singularity concept
+Singularity Summit (2010)
+Sivo, Nick
+Skype
+Snapchat
+social media
+Somasegar, Soma
+SpaceX
+Spinoza, Baruch
+Spotify
+Sprint
+Srinivas, Aravind
+Stable Diffusion
+Stanford University
+Starlink
+Stiegler, Marc
+Stiglitz, Joseph
+Stripe
+Suleyman, Mustafa
+AGI and
+Altman and
+charisma of
+conflict of visions with Hassabis and
+culture of DeepMind and
+ethics and safety oversight board and
+Facebook offer and
+formation of DeepMind and
+GIC plan and
+harassment claims and
+Hassabis and
+Hoffman and
+ideas about artificial intelligence and
+Inflection and
+large language models and
+real-world data and
+Summers, Larry
+Sunak, Rishi
+Sun Valley conference (2018)
+Superintelligence (Bostrom)
+Sutskever, Ilya
+
+AGI and
+Altman and
+on ChatGPT
+ChatGPT concerns and
+DeepMind and
+firing of Altman and
+large language models
+OpenAI board and
+role at OpenAI and
+salary at OpenAI and
+Superalignment Team and
+transformers and
+Sweeney, Latanya
+Tab (wearable AI)
+Tallinn, Jaan
+Tao, Terence
+Tay chatbot
+Taylor, Bret
+TechCrunch
+Tencent
+TensorFlow
+Tesla
+Theme Park game
+Thiel, Peter
+Thiel Fellowship
+Thrun, Sebastian
+Time magazine
+Tinder
+Toner, Helen
+transformers
+transhumanism
+Trump, Donald
+Tuna, Cari
+Turing, Alan
+Turing machines
+Twitch
+Twitter
+University College London
+US Department of Defense
+Uszkoreit, Jakob
+Vance, Ashlee
+Vaswani, Ashish
+Verily Life Sciences
+Verizon
+Vesteger, Margreth
+video games
+
+artificial intelligence and
+Dota
+Dota 2
+Evil Genius
+Evil Genius 2
+Fable
+Grand Theft Auto
+Hassabis and
+Minecraft
+Republic: The Revolution
+Theme Park
+Visual Studio
+wage effects
+Walker, Kent
+Wall Street Journal
+Washington Post
+WebText dataset
+Weinberg, Steven
+WhatsApp
+Whittaker, Meredith
+Wikipedia
+Winter Intelligence conference
+Wired
+word embedding
+Worldcoin
+World Economic Forum
+Xiaoice
+Y Combinator
+YouTube
+Yudkowsky, Eliezer
+Zaremba, Wojciech
+Zero to One (Thiel)
+Zuckerberg, Mark
+ZX Spectrum 48
+
+ALSO BY PARMY OLSON
+We Are Anonymous: Inside the Hacker World of LulzSec,
+Anonymous, and the Global Cyber Insurgency
+
+ABOUT THE AUTHOR
+
+Parmy Olson is a Bloomberg Opinion columnist who has been covering the
+technology industry for more than thirteen years. A former reporter for the
+Wall Street Journal and Forbes, she is the author of We Are Anonymous and
+a recipient of the Palo Alto Networks Cybersecurity Canon Award. Her
+reporting on Facebook’s $19 billion acquisition of WhatsApp and the
+subsequent fallout resulted in two honorable mentions in the SABEW
+business journalism awards. At the Wall Street Journal she was the first to
+report on a secret effort at Google’s top AI lab to break away from the
+company. This book expands on the dramatic, unstoppable forces that led to
+that incident. You can sign up for email updates here.
+
+Thank you for buying this
+St. Martin’s Publishing Group ebook.
+To receive special offers, bonus content,
+and info on new releases and other great reads,
+sign up for our newsletters.
+
+Or visit us online at
+us.macmillan.com/newslettersignup
+For email updates on the author, click here.
+
+CONTENTS
+Title Page
+Copyright Notice
+Dedication
+Prologue
+ACT 1: THE DREAM
+Chapter 1. High School Hero
+Chapter 2. Winning, Winning, Winning
+Chapter 3. Save the Humans
+Chapter 4. A Better Brain
+Chapter 5. For Utopia, for Money
+Chapter 6. The Mission
+ACT 2: THE LEVIATHANS
+Chapter 7. Playing Games
+Chapter 8. Everything Is Awesome
+Chapter 9. The Goliath Paradox
+ACT 3: THE BILLS
+Chapter 10. Size Matters
+Chapter 11. Bound to Big Tech
+Chapter 12. Myth Busters
+ACT 4: THE RACE
+Chapter 13. Hello, ChatGPT
+Chapter 14. A Vague Sense of Doom
+Chapter 15. Checkmate
+Chapter 16. In the Shadow of Monopolies
+Acknowledgments
+
+Sources
+Index
+Also by Parmy Olson
+About the Author
+Copyright
+
+First published in the United States by St. Martin’s Press, an imprint of St. Martin’s
+Publishing Group
+SUPREMACY. Copyright © 2024 by Parmy Olson. All rights reserved. For information,
+address St. Martin’s Publishing Group, 120 Broadway, New York, NY 10271.
+www.stmartins.com
+Cover design by Rob Grom
+Cover art: Portrait of Napoleon Bonaparte by François Gérard © Peter Barritt / Alamy Stock
+Photo
+eISBN 9781250337757
+Our ebooks may be purchased in bulk for promotional, educational, or business use. Please
+contact the Macmillan Corporate and Premium Sales Department at 1-800-221-7945, extension
+5442, or by email at MacmillanSpecialMarkets@macmillan.com.
+First Edition: 2024
+
